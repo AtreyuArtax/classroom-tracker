@@ -175,12 +175,12 @@
     "semantic_hash": ""
   },
   "src/components/dossier/ProgressReport.vue": {
-    "mtime": 1792670025.7886167,
-    "ast_hash": "80b044b7ca3363e4abb52143b17adffa",
+    "mtime": 1795461809.7981117,
+    "ast_hash": "909613d45cfe8d11c545251e58d59053",
     "semantic_hash": ""
   },
   "src/components/dossier/Student360.vue": {
-    "mtime": 1793672070.2362974,
+    "mtime": 1795462199.2410367,
     "ast_hash": "acec855556ec6b80e56ae8c720a11433",
     "semantic_hash": ""
   },
@@ -470,8 +470,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/Student360PrintModal.vue": {
-    "mtime": 1791032296.0534282,
-    "ast_hash": "feaf3c92a1957bad9901c318d3a8b632",
+    "mtime": 1795461783.9268444,
+    "ast_hash": "5095ae360c658ab76bcbc0c699c1cd29",
     "semantic_hash": ""
   },
   "src/components/dossier/Student360ProfileTab.vue": {
@@ -480,8 +480,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsBatchPrintModal.vue": {
-    "mtime": 1791032317.1964848,
-    "ast_hash": "9bd07024523efd3b81cb5320a85d5af8",
+    "mtime": 1795461787.4016554,
+    "ast_hash": "584a78b41a005debb9db8036dc7a77b8",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsClassOverview.vue": {
@@ -795,8 +795,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/SBarProgressReport.vue": {
-    "mtime": 1791118672.1710274,
-    "ast_hash": "ce0c04f9abc77e0c2ff97139351a23fd",
+    "mtime": 1795461824.9118009,
+    "ast_hash": "166d769033eada17cc296f44bdf65bad",
     "semantic_hash": ""
   },
   "src/composables/useSBarPrintOptions.js": {
@@ -1900,13 +1900,13 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentCourseSummaryCard.vue": {
-    "mtime": 1793703141.6548877,
-    "ast_hash": "1e07cb0f2519311a11f2b72bf0391801",
+    "mtime": 1795462217.3853996,
+    "ast_hash": "d310815f84e111bfdd6295009239138a",
     "semantic_hash": ""
   },
   "src/utils/studentSummaryGenerator.js": {
-    "mtime": 1793703136.7466903,
-    "ast_hash": "48d82bba79a9f2d32e6ab087e8d82be2",
+    "mtime": 1795462207.5435305,
+    "ast_hash": "172761ea11eea487cf93631f9c335af5",
     "semantic_hash": ""
   },
   "tests/test_student_summary_generator.js": {
@@ -1927,6 +1927,11 @@
   "src/utils/folderSyncUtils.js": {
     "mtime": 1795445573.4215133,
     "ast_hash": "b1d5218d4ac29fee8ece68cea6c4ba0c",
+    "semantic_hash": ""
+  },
+  "src/utils/studentMindset.js": {
+    "mtime": 1795461722.7120855,
+    "ast_hash": "0036ede78578181ad67178da02668058",
     "semantic_hash": ""
   }
 }

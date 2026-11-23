@@ -16,6 +16,7 @@ import { enforceCanadianSpelling } from './canadianSpelling.js'
 import { isFormativeAssessment } from './gradeCalc.js'
 import { formatLostTime } from './studentRiskMath.js'
 import { detectStudentAttendancePatterns, getActiveClassDates } from './attendancePatterns.js'
+import { computeStudentMindsetProfile } from './studentMindset.js'
 
 /**
  * Generates an executive summary narrative for a student.
@@ -61,8 +62,14 @@ export function generateStudentCourseSummary(data = {}, options = {}) {
   } = data
 
   const audience = options.audience || 'parent'
-  const pronounMode = options.pronounMode || 'preferred'
-  const tokens = getPronounTokens(student, pronounMode)
+  const mindset = computeStudentMindsetProfile(student, overallGrade)
+  const effectivePronounMode = (audience === 'parent' && mindset.isClassOnlyComms)
+    ? 'name-only'
+    : (options.pronounMode || 'preferred')
+  const safeStudentForTokens = (audience === 'parent' && mindset.isClassOnlyComms)
+    ? { ...student, preferredName: undefined, pronouns: undefined }
+    : student
+  const tokens = getPronounTokens(safeStudentForTokens, effectivePronounMode)
   const name = tokens.name || 'The student'
 
   // 1. Core Metrics & Pre-calculations
@@ -167,6 +174,16 @@ export function generateStudentCourseSummary(data = {}, options = {}) {
     badges.push({ label: `${lates} Lates`, tone: 'warning' })
   }
 
+  if (mindset.hasMindsetData && mindset.targetGoal.label) {
+    const deltaStr = mindset.goalDelta !== null
+      ? ` (${mindset.goalDelta >= 0 ? '+' : ''}${mindset.goalDelta}%)`
+      : ''
+    badges.push({
+      label: `Goal: ${mindset.targetGoal.label}${deltaStr}`,
+      tone: mindset.friendlyStatus?.tone || 'neutral'
+    })
+  }
+
   // Headline
   let headline = ''
   if (hasGrade) {
@@ -251,6 +268,12 @@ export function generateStudentCourseSummary(data = {}, options = {}) {
 
   if (retestCount > 0) {
     academicSentences.push(`${tokens.subject} has shown commendable initiative by utilizing second-chance attempts and revision opportunities on ${retestCount} task${retestCount !== 1 ? 's' : ''}.`)
+  }
+
+  if (mindset.hasMindsetData && mindset.targetGoal.label) {
+    const confStr = mindset.confidence ? ` with an initial course confidence of ${mindset.confidence}/5` : ''
+    const statusStr = mindset.friendlyStatus ? ` (${mindset.friendlyStatus.label.toLowerCase()})` : ''
+    academicSentences.push(`At the start of the term, ${name} set a personal goal of ${mindset.targetGoal.label}${confStr}${statusStr}.`)
   }
 
   sections.push({
@@ -430,6 +453,29 @@ export function generateStudentCourseSummary(data = {}, options = {}) {
       teacherBullets.push(`${qualitativeNotes.length} qualitative observation/conversation record${qualitativeNotes.length !== 1 ? 's' : ''} logged.`)
     }
 
+    if (mindset.hasMindsetData) {
+      const parts = []
+      if (mindset.targetGoal.label) {
+        const deltaStr = mindset.goalDelta !== null
+          ? ` (${mindset.goalDelta >= 0 ? '+' : ''}${mindset.goalDelta}% vs. goal · ${mindset.progressQuadrantLabel})`
+          : ''
+        parts.push(`Goal: ${mindset.targetGoal.label}${deltaStr}`)
+      }
+      if (mindset.day1QuadrantLabel) {
+        const confStr = mindset.confidenceLabel ? ` · ${mindset.confidenceLabel}` : ''
+        parts.push(`Day 1 Mindset: ${mindset.day1QuadrantLabel}${confStr}`)
+      }
+      if (parts.length > 0) {
+        teacherBullets.push(`Mindset & Goals: ${parts.join(' | ')}.`)
+      }
+      if (mindset.isSilentStruggler) {
+        teacherBullets.push(`⚠️ Silent Struggler: tends to hesitate or wait rather than ask for help when stuck.`)
+      }
+      if (mindset.isClassOnlyComms) {
+        teacherBullets.push(`🔒 Comms Boundary: preferred name/pronouns are for in-class use only — use official roster name with home.`)
+      }
+    }
+
     if (teacherBullets.length > 0) {
       sections.push({
         id: 'teacher',
@@ -453,11 +499,21 @@ export function generateStudentCourseSummary(data = {}, options = {}) {
 
   const plainText = plainTextParts.join('\n').trim()
 
+  const mindsetMeta = mindset.hasMindsetData
+    ? {
+        day1Label: mindset.day1QuadrantLabel
+          ? `Day 1: ${mindset.day1QuadrantLabel}${mindset.confidence ? ` · ${mindset.confidence}/5 conf.` : ''}`
+          : (mindset.confidence ? `Day 1 Confidence: ${mindset.confidence}/5` : ''),
+        isSilentStruggler: mindset.isSilentStruggler
+      }
+    : null
+
   return {
     headline: enforceCanadianSpelling(headline),
     tone,
     badges,
     sections,
-    plainText
+    plainText,
+    mindsetMeta
   }
 }

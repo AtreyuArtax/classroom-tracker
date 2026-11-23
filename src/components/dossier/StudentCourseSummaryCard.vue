@@ -27,7 +27,7 @@
             <span class="summary-card__title">Course Progress Summary</span>
             <div v-if="!isExpanded" class="summary-card__badges-mini">
               <span 
-                v-for="(b, idx) in summary.badges.slice(0, 3)" 
+                v-for="(b, idx) in summary.badges.slice(0, 4)" 
                 :key="idx" 
                 class="summary-pill"
                 :class="`summary-pill--${b.tone}`"
@@ -38,6 +38,12 @@
           </div>
           <p v-if="!isExpanded" class="summary-card__headline-preview">
             {{ summary.headline }}
+            <span
+              v-if="summary.mindsetMeta && (summary.mindsetMeta.day1Label || summary.mindsetMeta.isSilentStruggler)"
+              class="summary-card__mindset-inline"
+            >
+              · {{ summary.mindsetMeta.day1Label }}<template v-if="summary.mindsetMeta.isSilentStruggler"> · <strong class="mindset-inline-flag">Silent Struggler</strong></template>
+            </span>
           </p>
         </div>
       </div>
@@ -342,7 +348,17 @@ async function handleCopy() {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 650px;
+  max-width: 780px;
+}
+
+.summary-card__mindset-inline {
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.mindset-inline-flag {
+  color: #b45309;
+  font-weight: 700;
 }
 
 .summary-card__header-right {

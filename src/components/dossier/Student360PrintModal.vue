@@ -76,6 +76,10 @@
                 <input type="checkbox" v-model="printConfig.includeLearningSkills" />
                 Learning Skills &amp; Work Habits
               </label>
+              <label class="print-modal__option">
+                <input type="checkbox" v-model="printConfig.includeStudentGoals" />
+                Student Goal &amp; Baseline Mindset
+              </label>
             </template>
 
             <template v-else>
@@ -107,6 +111,10 @@
               <label class="print-modal__option">
                 <input type="checkbox" v-model="printConfig.includeLearningSkills" />
                 Learning Skills &amp; Work Habits
+              </label>
+              <label class="print-modal__option">
+                <input type="checkbox" v-model="printConfig.includeStudentGoals" />
+                Student Goal &amp; Baseline Mindset
               </label>
             </template>
           </div>
@@ -236,7 +244,8 @@ const printConfig = reactive({
   includeGradeTrend: true,
   includeTriangulation: false,
   includeCategorySummary: true,
-  includeLearningSkills: true
+  includeLearningSkills: true,
+  includeStudentGoals: false
 })
 
 async function triggerPrint() {

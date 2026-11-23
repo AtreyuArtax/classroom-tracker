@@ -198,6 +198,34 @@
       </div>
     </section>
 
+    <!-- Student Goal & Baseline Mindset (Optional, defaulted OFF) -->
+    <section
+      v-if="config.includeStudentGoals && mindsetProfile.hasMindsetData && (mindsetProfile.targetGoal.label || mindsetProfile.confidence)"
+      class="report-section report-section--goals-footer"
+    >
+      <div class="footer-card footer-card--goals">
+        <div class="goals-card-header">
+          <span class="footer-card-label">Student Goal &amp; Baseline Mindset:</span>
+          <span
+            v-if="mindsetProfile.friendlyStatus"
+            class="goals-status-badge"
+            :class="`goals-status-badge--${mindsetProfile.friendlyStatus.tone}`"
+          >
+            {{ mindsetProfile.friendlyStatus.label }}
+          </span>
+        </div>
+        <div class="footer-stats-inline">
+          <span v-if="mindsetProfile.targetGoal.label" class="f-stat-inline">
+            Start-of-Term Goal: <strong>{{ mindsetProfile.targetGoal.label }}</strong>
+          </span>
+          <span v-if="mindsetProfile.targetGoal.label && mindsetProfile.confidence" class="f-stat-divider">•</span>
+          <span v-if="mindsetProfile.confidence" class="f-stat-inline">
+            Initial Course Confidence: <strong>{{ mindsetProfile.confidenceLabel }}</strong>
+          </span>
+        </div>
+      </div>
+    </section>
+
     <!-- Page Footer -->
     <footer class="report-page-footer">
       <p>Values reflect data currently on record.</p>
@@ -227,6 +255,7 @@ import SBarProgressReport from './SBarProgressReport.vue'
 import { getEffectiveClassRecord, getStudentEffectiveGrade } from '../../composables/useElementary.js'
 import { activeSubjectId } from '../../composables/useClassroomState.js'
 import { LEARNING_SKILL_CATEGORIES, getLearningSkillsByStudent, hasLearningSkillsData } from '../../composables/useLearningSkills.js'
+import { computeStudentMindsetProfile } from '../../utils/studentMindset.js'
 
 const effectiveClass = computed(() => {
   return getEffectiveClassRecord(activeClassRecord.value, activeSubjectId.value)
@@ -247,7 +276,8 @@ const props = defineProps({
     includeGradeTrend: true,
     includeTriangulation: false,
     includeCategorySummary: true,
-    includeLearningSkills: true
+    includeLearningSkills: true,
+    includeStudentGoals: false
   }) },
   stats:     { type: Object, default: null },
   isBatch:   { type: Boolean, default: false }
@@ -304,6 +334,7 @@ const learningSkillComment = computed(() => {
 const student = computed(() => students.value[props.studentId] || {})
 const studentGrades = computed(() => classGrades.value?.[props.studentId] || {})
 const overallGrade  = computed(() => studentGrades.value.overallGrade ?? null)
+const mindsetProfile = computed(() => computeStudentMindsetProfile(student.value, overallGrade.value))
 const formattedGrade = computed(() => overallGrade.value !== null ? `${Math.round(overallGrade.value)}%` : 'N/A')
 
 const overallWeightedMedian = computed(() => studentGrades.value.median ?? null)
@@ -752,6 +783,45 @@ const categoryPerformance = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.footer-card--goals {
+  padding: 6px 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid var(--print-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.goals-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.goals-status-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--print-border);
+  background: #ffffff;
+  color: var(--print-text);
+}
+
+.goals-status-badge--positive {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.goals-status-badge--warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
 }
 
 .skills-card-header {
