@@ -27,10 +27,44 @@ import { getDB } from './index.js'
 import { getClass } from './classService.js'
 import { getSettings } from './settingsService.js'
 import { migrateData, CURRENT_SCHEMA } from './migrations.js'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { formatLocalDate } from '../utils/dates.js'
+import {
+    SYNC_TIMEOUTS,
+    SyncTimeoutError,
+    buildSyncHealthFromError,
+    readPersistedUnsynced,
+    writePersistedUnsynced,
+    probeBackupHandleHealth,
+    scanDirectoryBackups,
+    executeBackupHandleWrite
+} from '../utils/folderSyncUtils.js'
 
-export const hasUnsyncedChanges = ref(false)
+export const hasUnsyncedChanges = ref(readPersistedUnsynced())
+watch(hasUnsyncedChanges, (dirty) => writePersistedUnsynced(dirty), { flush: 'sync' })
+
+export const syncHealth = ref({
+    status: 'unknown', // 'unknown' | 'unlinked' | 'healthy' | 'needs-permission' | 'stalled' | 'broken'
+    reason: null,
+    message: '',
+    updatedAt: null
+})
+
+let _activeSyncPromise = null
+
+function setSyncHealth(next) {
+    syncHealth.value = {
+        status: next?.status || 'unknown',
+        reason: next?.reason ?? null,
+        message: next?.message || '',
+        updatedAt: new Date().toISOString()
+    }
+    return syncHealth.value
+}
+
+export function resetSyncHealth(status = 'unlinked') {
+    return setSyncHealth({ status, reason: null, message: '' })
+}
 
 // ─── duration normalization & date ranges (extracted to src/utils/timeUtils.js)
 export { toMinutes, getDateRangeForPeriod, getDateRangeForClassPeriod } from '../utils/timeUtils.js'
@@ -433,173 +467,127 @@ export async function deleteSafetySnapshot(snapshotId) {
 }
 
 /**
- * Helper to write a JSON payload to a file handle with exponential backoff retry.
- * Handles transient file locks from external cloud sync daemons (e.g. OneDrive).
+ * Probes the currently linked backup handle to verify permissions and responsiveness.
+ * Updates and returns the reactive `syncHealth` object.
+ *
+ * @returns {Promise<{ status: string, reason: string|null, message: string, updatedAt: string|null }>}
  */
-async function writeWithRetry(fileHandle, json, maxAttempts = 3) {
-    let lastErr = null
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-        try {
-            const writable = await fileHandle.createWritable()
-            await writable.write(json)
-            await writable.close()
-            return true
-        } catch (err) {
-            lastErr = err
-            console.warn(`Write attempt ${attempt} failed:`, err?.message)
-            if (attempt < maxAttempts) {
-                await new Promise(resolve => setTimeout(resolve, attempt * 500))
-            }
-        }
-    }
-    throw lastErr
-}
-
-/**
- * Retains the 10 most recent auto_ snapshots and daily_ snapshots within 14 days.
- */
-async function pruneDirectorySnapshots(dirHandle) {
+export async function checkSyncHealth() {
     try {
-        const autoFiles = []
-        const dailyFiles = []
-
-        for await (const entry of dirHandle.values()) {
-            if (entry.kind === 'file') {
-                if (entry.name.startsWith('auto_') && entry.name.endsWith('.json')) {
-                    autoFiles.push(entry.name)
-                } else if (entry.name.startsWith('daily_') && entry.name.endsWith('.json')) {
-                    dailyFiles.push(entry.name)
-                }
-            }
-        }
-
-        // 1. Retain 10 most recent auto_ snapshots (ISO timestamp filename sort descending)
-        autoFiles.sort().reverse()
-        if (autoFiles.length > 10) {
-            const toRemove = autoFiles.slice(10)
-            for (const name of toRemove) {
-                try {
-                    await dirHandle.removeEntry(name)
-                } catch (e) {
-                    console.warn(`Could not prune ${name}:`, e?.message)
-                }
-            }
-        }
-
-        // 2. Retain daily snapshots from the last 14 days
-        const fourteenDaysAgo = new Date()
-        fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14)
-        const cutoffDateStr = formatLocalDate(fourteenDaysAgo)
-
-        for (const name of dailyFiles) {
-            const datePart = name.replace(/^daily_/, '').replace(/\.json$/, '')
-            if (datePart < cutoffDateStr) {
-                try {
-                    await dirHandle.removeEntry(name)
-                } catch (e) {
-                    console.warn(`Could not prune daily file ${name}:`, e?.message)
-                }
-            }
-        }
+        const db = await getDB()
+        const settings = await db.get('settings', 'singleton')
+        const result = await probeBackupHandleHealth({
+            dirHandle: settings?.backupDirHandle || null,
+            fileHandle: settings?.backupFileHandle || null
+        })
+        return setSyncHealth(result)
     } catch (err) {
-        console.warn('Pruning routine encountered an error:', err)
+        console.warn('Could not check sync health:', err)
+        return setSyncHealth(buildSyncHealthFromError(err, 'probe'))
     }
 }
 
 /**
  * Uses the File System Access API to write rolling backup JSON snapshots into a linked directory.
  * Falls back to single file handle if only legacy file link exists.
- * Returns the ISO timestamp string if successful, false if user denied permission or no handle exists.
+ * Concurrent calls share the active sync promise so auto-sync and manual clicks cannot race.
+ * Returns the ISO timestamp string if successful, false if permission/handle fails or times out.
  *
+ * @param {{ allowPrompt?: boolean }} [options]
  * @returns {Promise<string|boolean>}
  */
-export async function quickSyncBackup() {
-    if (!window.showDirectoryPicker && !window.showSaveFilePicker) return false
+export function quickSyncBackup(options = {}) {
+    if (_activeSyncPromise) {
+        return _activeSyncPromise
+    }
+    _activeSyncPromise = _performQuickSync(options).finally(() => {
+        _activeSyncPromise = null
+    })
+    return _activeSyncPromise
+}
+
+async function _performQuickSync({ allowPrompt = true } = {}) {
+    if (typeof window === 'undefined' || (!window.showDirectoryPicker && !window.showSaveFilePicker)) {
+        return false
+    }
 
     const db = await getDB()
     const settings = await db.get('settings', 'singleton')
-    if (!settings) return false
+    if (!settings) {
+        resetSyncHealth('unlinked')
+        return false
+    }
 
     const dirHandle = settings.backupDirHandle || null
     const fileHandle = settings.backupFileHandle || null
-
-    if (!dirHandle && !fileHandle) return false
-
-    try {
-        const handle = dirHandle || fileHandle
-
-        // Request write permission if we don't already have it
-        if (handle.queryPermission && (await handle.queryPermission({ mode: 'readwrite' })) !== 'granted') {
-            const permission = await handle.requestPermission({ mode: 'readwrite' })
-            if (permission !== 'granted') return false
-        }
-
-        const data = await exportAllData()
-        const json = JSON.stringify(data, null, 2)
-        const now = new Date()
-        const nowISO = now.toISOString()
-        const todayStr = formatLocalDate(now)
-
-        if (dirHandle) {
-            if (typeof dirHandle.getFileHandle !== 'function') {
-                console.warn('Backup directory handle is invalid or stale. Clearing from settings.')
-                const freshSettings = await db.get('settings', 'singleton')
-                if (freshSettings) {
-                    delete freshSettings.backupDirHandle
-                    await db.put('settings', freshSettings, 'singleton')
-                }
-                return false
-            }
-
-            // 1. Write rolling auto snapshot (colon and period free for full OS filesystem compatibility)
-            const autoFilename = `auto_${nowISO.replace(/[:.]/g, '-')}.json`
-            const targetFileHandle = await dirHandle.getFileHandle(autoFilename, { create: true })
-            await writeWithRetry(targetFileHandle, json)
-
-            // 2. Check and create daily backup if not already present for today
-            const dailyFilename = `daily_${todayStr}.json`
-            let dailyExists = false
-            try {
-                await dirHandle.getFileHandle(dailyFilename, { create: false })
-                dailyExists = true
-            } catch {
-                dailyExists = false
-            }
-
-            if (!dailyExists) {
-                const dailyFileHandle = await dirHandle.getFileHandle(dailyFilename, { create: true })
-                await writeWithRetry(dailyFileHandle, json)
-            }
-
-            // 3. Automated retention pruning (10 auto saves + 14 daily saves)
-            await pruneDirectorySnapshots(dirHandle)
-
-        } else if (fileHandle) {
-            if (typeof fileHandle.createWritable !== 'function') {
-                console.warn('Backup file handle is invalid or stale. Clearing from settings.')
-                const freshSettings = await db.get('settings', 'singleton')
-                if (freshSettings) {
-                    delete freshSettings.backupFileHandle
-                    await db.put('settings', freshSettings, 'singleton')
-                }
-                return false
-            }
-            await writeWithRetry(fileHandle, json)
-        }
-
-        // Persist the sync timestamp so page reloads know we're up to date
-        const freshSettings = await db.get('settings', 'singleton')
-        if (freshSettings) {
-            freshSettings.lastSyncedAt = nowISO
-            await db.put('settings', freshSettings, 'singleton')
-        }
-
-        hasUnsyncedChanges.value = false
-        return nowISO
-    } catch (err) {
-        console.error('Quick sync failed:', err)
-        return false // e.g. folder/file moved, permission denied, or lock error
+    if (!dirHandle && !fileHandle) {
+        resetSyncHealth('unlinked')
+        return false
     }
+
+    const result = await executeBackupHandleWrite({
+        dirHandle,
+        fileHandle,
+        allowPrompt,
+        getPayloadJson: async () => JSON.stringify(await exportAllData(), null, 2)
+    })
+
+    if (!result.ok) {
+        if (result.clearDirHandle || result.clearFileHandle) {
+            console.warn('Backup handle is invalid or stale. Clearing from settings.')
+            const freshSettings = await db.get('settings', 'singleton')
+            if (freshSettings) {
+                if (result.clearDirHandle) delete freshSettings.backupDirHandle
+                if (result.clearFileHandle) delete freshSettings.backupFileHandle
+                await db.put('settings', freshSettings, 'singleton')
+            }
+        }
+        setSyncHealth(result.health)
+        return false
+    }
+
+    // Persist the sync timestamp so page reloads know we're up to date
+    const freshSettings = await db.get('settings', 'singleton')
+    if (freshSettings) {
+        freshSettings.lastSyncedAt = result.nowISO
+        await db.put('settings', freshSettings, 'singleton')
+    }
+
+    hasUnsyncedChanges.value = false
+    setSyncHealth(result.health)
+    return result.nowISO
+}
+
+/**
+ * Inspects the linked backup directory and returns both detected backups and scan status.
+ *
+ * @returns {Promise<{ backups: Array<Object>, status: string, errorMessage: string|null }>}
+ */
+export async function listDirectoryBackupsWithStatus() {
+    const db = await getDB()
+    const settings = await db.get('settings', 'singleton')
+    const dirHandle = settings?.backupDirHandle
+    const result = await scanDirectoryBackups(dirHandle)
+
+    if (result.status === 'stalled') {
+        setSyncHealth(buildSyncHealthFromError(new SyncTimeoutError('scanDirectoryBackups', SYNC_TIMEOUTS.LIST_BACKUPS_MS), 'scan'))
+    } else if (result.status === 'needs-permission') {
+        setSyncHealth({
+            status: 'needs-permission',
+            reason: 'permission-prompt',
+            message: 'Folder backup permission needs confirmation to resume automatic saves.'
+        })
+    } else if (result.status === 'error') {
+        setSyncHealth({
+            status: 'broken',
+            reason: 'scan-error',
+            message:
+                result.errorMessage ||
+                'Local folder backup failed — your recent changes are only saved in this browser. Re-select your sync folder.'
+        })
+    }
+
+    return result
 }
 
 /**
@@ -608,47 +596,8 @@ export async function quickSyncBackup() {
  * @returns {Promise<Array<{ name: string, type: 'auto'|'daily'|'legacy', size: number, lastModified: number, lastModifiedISO: string }>>}
  */
 export async function listDirectoryBackups() {
-    const db = await getDB()
-    const settings = await db.get('settings', 'singleton')
-    const dirHandle = settings?.backupDirHandle
-    if (!dirHandle || typeof dirHandle.getFileHandle !== 'function') return []
-
-    try {
-        if (dirHandle.queryPermission && (await dirHandle.queryPermission({ mode: 'read' })) !== 'granted') {
-            return []
-        }
-
-        const backups = []
-        for await (const entry of dirHandle.values()) {
-            if (entry.kind === 'file' && entry.name.endsWith('.json')) {
-                const isAuto = entry.name.startsWith('auto_')
-                const isDaily = entry.name.startsWith('daily_')
-                const isLegacy = entry.name === 'classroom-tracker-live-backup.json'
-
-                if (isAuto || isDaily || isLegacy) {
-                    try {
-                        const file = await entry.getFile()
-                        backups.push({
-                            name: entry.name,
-                            type: isAuto ? 'auto' : (isDaily ? 'daily' : 'legacy'),
-                            size: file.size,
-                            lastModified: file.lastModified,
-                            lastModifiedISO: new Date(file.lastModified).toISOString()
-                        })
-                    } catch (e) {
-                        console.warn(`Could not inspect backup file ${entry.name}:`, e)
-                    }
-                }
-            }
-        }
-
-        // Sort newest first
-        backups.sort((a, b) => b.lastModified - a.lastModified)
-        return backups
-    } catch (err) {
-        console.warn('Could not list directory backups:', err)
-        return []
-    }
+    const { backups } = await listDirectoryBackupsWithStatus()
+    return backups
 }
 
 /**

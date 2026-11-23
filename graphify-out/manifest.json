@@ -55,8 +55,8 @@
     "semantic_hash": "292ba809cdc87ea16d7beff21d110324"
   },
   "src/App.vue": {
-    "mtime": 1792361091.1038632,
-    "ast_hash": "ba2bd6c19ecceab023d64be9e252fc0f",
+    "mtime": 1795445669.8047276,
+    "ast_hash": "8dcec828abc0f01e74a6d9e92c729836",
     "semantic_hash": ""
   },
   "src/components/AssessmentConversationModal.vue": {
@@ -190,8 +190,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentGradeTrend.vue": {
-    "mtime": 1791531549.5776298,
-    "ast_hash": "599fb28c37373fd1f1d1405a75b616b7",
+    "mtime": 1795025209.2175827,
+    "ast_hash": "6175b932b6b9d7d1177c4464d706026e",
     "semantic_hash": ""
   },
   "src/components/dossier/StudentStatCard.vue": {
@@ -280,8 +280,8 @@
     "semantic_hash": ""
   },
   "src/db/eventService.js": {
-    "mtime": 1793647493.1851203,
-    "ast_hash": "3ddb31f622c8a1280fd14b0b255fb90c",
+    "mtime": 1795445596.759497,
+    "ast_hash": "6a15839b132304d8ae2ee4e56dfa1e57",
     "semantic_hash": ""
   },
   "src/db/exportService.js": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "src/views/Grades.vue": {
-    "mtime": 1794940719.743881,
-    "ast_hash": "db16b0a24238f1272b67390918144456",
+    "mtime": 1795025213.8017948,
+    "ast_hash": "fd14d1744d876d0aaf7758f029925a9c",
     "semantic_hash": ""
   },
   "src/views/Reports.vue": {
@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "src/components/GradesAnalyticsPanel.vue": {
-    "mtime": 1791990116.4630826,
-    "ast_hash": "a0066819346638cbe70552ad5f9a78c7",
+    "mtime": 1795025212.4007323,
+    "ast_hash": "da3386dee0caf78b62471846fdbafc51",
     "semantic_hash": ""
   },
   "src/components/GradesGrid.vue": {
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentAcademicsTab.vue": {
-    "mtime": 1792670029.699678,
-    "ast_hash": "db4370fbacb3b5818aa7e45439937ff4",
+    "mtime": 1795025203.7260926,
+    "ast_hash": "91f96eb4aeb6debff62938da0cc00de7",
     "semantic_hash": ""
   },
   "src/components/setup/AssessmentFrameworkSettings.vue": {
@@ -445,8 +445,8 @@
     "semantic_hash": ""
   },
   "src/components/setup/DatabaseMaintenanceSettings.vue": {
-    "mtime": 1793664123.3245764,
-    "ast_hash": "ee04e7b0c56a25e6fa34496cbb8e4a53",
+    "mtime": 1795445730.4903924,
+    "ast_hash": "f5b7e70b3fbc1b94c4eec9a4356924d6",
     "semantic_hash": ""
   },
   "src/components/setup/ExpectationImportModal.vue": {
@@ -1495,8 +1495,8 @@
     "semantic_hash": ""
   },
   "src/utils/dossierActivityFeed.js": {
-    "mtime": 1791531575.786597,
-    "ast_hash": "fb83c0835d27e9dc110e5154a6816d2f",
+    "mtime": 1795025210.6790943,
+    "ast_hash": "e577fa79c226166f927a9a957ccf71da",
     "semantic_hash": ""
   },
   "src/test_email_formatter.js": {
@@ -1810,8 +1810,8 @@
     "semantic_hash": ""
   },
   "src/components/duties/AddDutyModal.vue": {
-    "mtime": 1793016060.4615567,
-    "ast_hash": "1a28627ef936a4d16e0f229a81371e2a",
+    "mtime": 1795113586.0472312,
+    "ast_hash": "dfc47b73b1dba5e37b43be5335f5bf1d",
     "semantic_hash": ""
   },
   "src/components/duties/DutyAnalytics.vue": {
@@ -1825,8 +1825,8 @@
     "semantic_hash": ""
   },
   "src/components/duties/EditDutyModal.vue": {
-    "mtime": 1793016096.7254183,
-    "ast_hash": "3c5fa87b043abd88ce025c586fe5712a",
+    "mtime": 1795113587.3991868,
+    "ast_hash": "827ffb687e34334c32bd90b06d79e8b3",
     "semantic_hash": ""
   },
   "src/components/duties/ExportDutyCalendarModal.vue": {
@@ -1840,8 +1840,8 @@
     "semantic_hash": ""
   },
   "src/components/setup/DutySettings.vue": {
-    "mtime": 1793015438.9881563,
-    "ast_hash": "4d237e9305a15e267c428767ea879f92",
+    "mtime": 1795113584.7437584,
+    "ast_hash": "d6533c9d5a0505b0829e5f4617641115",
     "semantic_hash": ""
   },
   "src/composables/useDutyTracker.js": {
@@ -1850,13 +1850,13 @@
     "semantic_hash": ""
   },
   "src/db/dutyService.js": {
-    "mtime": 1793015373.16886,
-    "ast_hash": "a72c8e1538df41c384f58a4544b47ab6",
+    "mtime": 1795113728.5632064,
+    "ast_hash": "68921e554341cf197ff505484cb77d16",
     "semantic_hash": ""
   },
   "src/test_duties.js": {
-    "mtime": 1793016200.434051,
-    "ast_hash": "1b94a05f6af3c7e24e9fb785723e5677",
+    "mtime": 1795113558.1480548,
+    "ast_hash": "3408d6eb7ae8245d2e5251ea0f873a9b",
     "semantic_hash": ""
   },
   "src/test_duties_import.js": {
@@ -1912,6 +1912,21 @@
   "tests/test_student_summary_generator.js": {
     "mtime": 1793702437.109108,
     "ast_hash": "547d62bdaa0585a8dbaa9c7502ea7639",
+    "semantic_hash": ""
+  },
+  "src/test_folder_sync.js": {
+    "mtime": 1795445758.6787333,
+    "ast_hash": "b078b4a359ff0992dee46952644860ba",
+    "semantic_hash": ""
+  },
+  "src/utils/dutyTimeUtils.js": {
+    "mtime": 1795113572.568371,
+    "ast_hash": "bd665bb6b504f49bdc30009805a6839e",
+    "semantic_hash": ""
+  },
+  "src/utils/folderSyncUtils.js": {
+    "mtime": 1795445573.4215133,
+    "ast_hash": "b1d5218d4ac29fee8ece68cea6c4ba0c",
     "semantic_hash": ""
   }
 }

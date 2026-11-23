@@ -8,25 +8,26 @@
         <span class="app-nav__title">Classroom Tracker</span>
         <button 
           v-if="isSyncLinked" 
+          type="button"
           class="app-nav__sync-btn" 
           :class="{
-            'app-nav__sync-btn--synced':   !isUnsynced && !isSyncing && !syncBroken,
-            'app-nav__sync-btn--unsynced': isUnsynced && !isSyncing && !syncBroken,
+            'app-nav__sync-btn--synced':   !isUnsynced && !isSyncing && !syncBroken && !syncNeedsPermission,
+            'app-nav__sync-btn--unsynced': isUnsynced && !isSyncing && !syncBroken && !syncNeedsPermission,
+            'app-nav__sync-btn--warn':     syncNeedsPermission && !isSyncing,
             'app-nav__sync-btn--broken':   syncBroken && !isSyncing,
             'app-nav__sync-btn--success':  syncSuccess 
           }"
           @click="doQuickSync" 
-          :title="isSyncing ? 'Syncing…'
-            : syncBroken   ? 'Sync failed — click to retry, or re-link file in Setup → Data Backup'
-            : isUnsynced   ? 'Unsaved changes — click to backup now'
-            : lastSyncedAt ? `All changes backed up · Last sync: ${formatSyncTime(lastSyncedAt)}`
-            : 'All changes backed up'"
-          :disabled="isSyncing"
+          :title="syncButtonLabel"
+          :aria-label="syncButtonLabel"
+          :aria-busy="isSyncing"
+          :aria-disabled="isSyncing"
         >
-          <CloudOff     v-if="syncBroken && !isSyncing"   :size="20" />
-          <CloudUpload  v-else-if="isUnsynced && !isSyncing" :size="20" class="app-nav__sync-icon--pulse" />
-          <Cloud        v-else-if="isSyncing"              :size="20" class="app-nav__sync-icon--syncing" />
-          <CloudCheck   v-else                             :size="20" />
+          <CloudOff     v-if="syncBroken && !isSyncing"          :size="20" aria-hidden="true" />
+          <CloudAlert   v-else-if="syncNeedsPermission && !isSyncing" :size="20" aria-hidden="true" />
+          <CloudUpload  v-else-if="isUnsynced && !isSyncing"     :size="20" class="app-nav__sync-icon--pulse" aria-hidden="true" />
+          <Cloud        v-else-if="isSyncing"                    :size="20" class="app-nav__sync-icon--syncing" aria-hidden="true" />
+          <CloudCheck   v-else                                   :size="20" aria-hidden="true" />
         </button>
       </div>
 
@@ -52,6 +53,64 @@
         </button>
       </div>
     </nav>
+
+    <!-- ── Slim Local Folder Sync Warning Banner ──────────────────────── -->
+    <div
+      v-if="showSyncBanner"
+      class="app-sync-banner"
+      :class="isSyncWarningCritical ? 'app-sync-banner--danger' : 'app-sync-banner--warn'"
+      :role="isSyncWarningCritical ? 'alert' : 'status'"
+      :aria-live="isSyncWarningCritical ? 'assertive' : 'polite'"
+    >
+      <div class="app-sync-banner__info">
+        <AlertTriangle :size="16" class="app-sync-banner__icon" aria-hidden="true" />
+        <span>{{ activeSyncWarning.message }}</span>
+      </div>
+      <div class="app-sync-banner__actions">
+        <template v-if="syncNeedsPermission">
+          <button
+            type="button"
+            class="app-sync-banner__btn app-sync-banner__btn--primary"
+            :aria-busy="isSyncing"
+            :aria-disabled="isSyncing"
+            @click="doQuickSync"
+          >
+            Allow Access
+          </button>
+          <button
+            type="button"
+            class="app-sync-banner__btn app-sync-banner__btn--ghost"
+            @click="relinkSyncFolderFromBanner"
+          >
+            Re-link Folder
+          </button>
+        </template>
+        <template v-else>
+          <button
+            type="button"
+            class="app-sync-banner__btn app-sync-banner__btn--primary"
+            @click="relinkSyncFolderFromBanner"
+          >
+            Re-link Folder
+          </button>
+          <button
+            type="button"
+            class="app-sync-banner__btn app-sync-banner__btn--ghost"
+            @click="openBackupSettings"
+          >
+            Backup Settings
+          </button>
+        </template>
+        <button
+          type="button"
+          class="app-sync-banner__close"
+          aria-label="Dismiss backup warning"
+          @click="dismissSyncBanner"
+        >
+          <X :size="15" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
 
     <!-- ── Main content — dynamic component (CLAUDE.md: no vue-router) ── -->
     <main class="app-main" role="main">
@@ -83,7 +142,7 @@
  */
 
 import { ref, computed, onMounted, onUnmounted, watch, defineAsyncComponent } from 'vue'
-import { ClipboardList, LayoutDashboard, Settings, BarChart2, Cloud, CloudUpload, CloudCheck, CloudOff, GraduationCap, CalendarCheck } from 'lucide-vue-next'
+import { ClipboardList, LayoutDashboard, Settings, BarChart2, Cloud, CloudUpload, CloudCheck, CloudOff, CloudAlert, AlertTriangle, X, GraduationCap, CalendarCheck } from 'lucide-vue-next'
 
 // Lazy-load views to reduce initial bundle size
 const Dashboard = defineAsyncComponent(() => import('./views/Dashboard.vue'))
@@ -103,7 +162,7 @@ import ActiveStudentsOutCapsule from './components/ActiveStudentsOutCapsule.vue'
 import MessageOverlay      from './components/MessageOverlay.vue'
 import * as settingsService from './db/settingsService.js'
 import * as eventService from './db/eventService.js'
-import { hasUnsyncedChanges, getLastSyncedAt, isSyncActive } from './db/eventService.js'
+import { hasUnsyncedChanges, syncHealth, checkSyncHealth, resetSyncHealth, getLastSyncedAt, isSyncActive } from './db/eventService.js'
 
 // Wrap external ref in computed to guarantee template unwrapping inside object literals
 const isUnsynced = computed(() => hasUnsyncedChanges.value)
@@ -211,9 +270,40 @@ async function navigateTo(viewId, params = {}) {
 const isSyncLinked   = ref(false)
 const isSyncing      = ref(false)
 const syncSuccess    = ref(false)
-const syncBroken     = ref(false)  // true when last sync failed (file moved / permission revoked)
 const lastSyncedAt   = ref(null)   // ISO string, persisted across reloads via IndexedDB
+const dismissedIssueKey = ref(null)
 let   autoSyncTimer  = null        // debounce handle for auto-sync
+
+const syncStatus = computed(() => syncHealth.value.status)
+const syncBroken = computed(() => syncStatus.value === 'stalled' || syncStatus.value === 'broken')
+const syncNeedsPermission = computed(() => syncStatus.value === 'needs-permission')
+const activeSyncWarning = computed(() => (syncBroken.value || syncNeedsPermission.value) ? syncHealth.value : null)
+const isSyncWarningCritical = computed(() => syncBroken.value)
+const showSyncBanner = computed(() => (
+  currentView.value !== 'ScanStation' &&
+  isSyncLinked.value &&
+  !!activeSyncWarning.value &&
+  dismissedIssueKey.value !== activeSyncWarning.value.status
+))
+
+const syncButtonLabel = computed(() => {
+  if (isSyncing.value) return 'Syncing backup to local folder…'
+  if (syncBroken.value) {
+    return syncHealth.value.message || 'Sync failed — click to retry, or re-link folder in Setup → Backup & Data'
+  }
+  if (syncNeedsPermission.value) {
+    return syncHealth.value.message || 'Folder backup permission needed — click to allow access'
+  }
+  if (isUnsynced.value) return 'Unsaved changes — click to backup now'
+  if (lastSyncedAt.value) return `All changes backed up · Last sync: ${formatSyncTime(lastSyncedAt.value)}`
+  return 'All changes backed up'
+})
+
+watch(syncStatus, (status) => {
+  if (status === 'healthy' || status === 'unlinked') {
+    dismissedIssueKey.value = null
+  }
+})
 
 const { computeSuggestedClass } = useClassroom()
 
@@ -227,20 +317,55 @@ async function checkSyncStatus() {
   isSyncLinked.value = await isSyncActive()
 }
 
+function scheduleAutoSync() {
+  if (!hasUnsyncedChanges.value || !isSyncLinked.value) return
+  clearTimeout(autoSyncTimer)
+  autoSyncTimer = setTimeout(async () => {
+    if (!hasUnsyncedChanges.value || !isSyncLinked.value || isSyncing.value) return
+    const result = await eventService.quickSyncBackup({ allowPrompt: false })
+    if (result) {
+      lastSyncedAt.value = result
+    }
+  }, 6000)
+}
+
+async function runStartupSyncCheck() {
+  if (!isSyncLinked.value) {
+    resetSyncHealth('unlinked')
+    return
+  }
+  const health = await checkSyncHealth()
+  if (health.status === 'healthy' && hasUnsyncedChanges.value) {
+    scheduleAutoSync()
+  }
+}
+
+async function handleBackupLinked() {
+  await checkSyncStatus()
+  dismissedIssueKey.value = null
+  if (isSyncLinked.value) {
+    if (!isSyncing.value) {
+      await checkSyncHealth()
+    }
+  } else {
+    resetSyncHealth('unlinked')
+  }
+}
+
 onMounted(async () => {
   await init()
   await checkSyncStatus()
 
-  // Bootstrap sync display from persisted timestamp — avoids false "needs sync" on reload
+  // Bootstrap sync display from persisted timestamp
   const stored = await getLastSyncedAt()
   if (stored) {
     lastSyncedAt.value = stored
-    // hasUnsyncedChanges starts false (set in eventService), so no extra work needed
   }
 
-  window.addEventListener('backup-linked', checkSyncStatus)
+  window.addEventListener('backup-linked', handleBackupLinked)
 
   if (updateNotice) showUpdateNotice(updateNotice)
+  void runStartupSyncCheck()
 })
 
 function showUpdateNotice({ kind, fromVersion, fromBuild }) {
@@ -256,24 +381,14 @@ function showUpdateNotice({ kind, fromVersion, fromBuild }) {
 }
 
 onUnmounted(() => {
-  window.removeEventListener('backup-linked', checkSyncStatus)
+  window.removeEventListener('backup-linked', handleBackupLinked)
   clearTimeout(autoSyncTimer)
 })
 
 // ─── auto-sync watcher (6-second debounce) ────────────────────────────────
 watch(hasUnsyncedChanges, (dirty) => {
   if (!dirty || !isSyncLinked.value) return
-  clearTimeout(autoSyncTimer)
-  autoSyncTimer = setTimeout(async () => {
-    if (!hasUnsyncedChanges.value) return // already synced by manual click
-    const result = await eventService.quickSyncBackup()
-    if (result) {
-      lastSyncedAt.value = result
-      syncBroken.value = false
-    } else {
-      syncBroken.value = true  // show CloudOff — user can click to retry or re-link
-    }
-  }, 6000)
+  scheduleAutoSync()
 })
 
 function formatSyncTime(iso) {
@@ -281,19 +396,51 @@ function formatSyncTime(iso) {
   return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
 
+function dismissSyncBanner() {
+  if (activeSyncWarning.value?.status) {
+    dismissedIssueKey.value = activeSyncWarning.value.status
+  }
+}
+
+async function openBackupSettings() {
+  await navigateTo('Setup', { tab: 'data' })
+  if (currentView.value === 'Setup') {
+    window.dispatchEvent(new CustomEvent('switch-setup-tab', { detail: 'data' }))
+  }
+}
+
+async function relinkSyncFolderFromBanner() {
+  if (typeof window === 'undefined' || !window.showDirectoryPicker) {
+    await openBackupSettings()
+    return
+  }
+  try {
+    const handle = await window.showDirectoryPicker({ mode: 'readwrite' })
+    const settings = await settingsService.getSettings()
+    await settingsService.saveSettings({ ...settings, backupDirHandle: handle, backupFileHandle: null })
+    dismissedIssueKey.value = null
+    await checkSyncStatus()
+    await doQuickSync()
+    window.dispatchEvent(new Event('backup-linked'))
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      await openBackupSettings()
+    }
+  }
+}
+
 async function doQuickSync() {
   if (isSyncing.value) return
   clearTimeout(autoSyncTimer)  // cancel pending auto-sync if user clicked manually
   isSyncing.value = true
   try {
-    const result = await eventService.quickSyncBackup()
+    const result = await eventService.quickSyncBackup({ allowPrompt: true })
     if (result) {
       lastSyncedAt.value = result
-      syncBroken.value = false
       syncSuccess.value = true
-      setTimeout(() => syncSuccess.value = false, 2500)
+      setTimeout(() => { syncSuccess.value = false }, 2500)
     } else {
-      syncBroken.value = true
+      dismissedIssueKey.value = null
     }
   } finally {
     isSyncing.value = false
@@ -375,6 +522,130 @@ async function doQuickSync() {
 .app-nav__sync-btn--broken {
   color: var(--state-danger);
   animation: brokenPulse 2s ease-in-out infinite;
+}
+
+.app-nav__sync-btn--warn {
+  color: var(--color-warn);
+}
+
+.app-nav__sync-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ── Slim Local Folder Sync Warning Banner ───────────────────────────── */
+.app-sync-banner {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             12px;
+  flex-wrap:       wrap;
+  padding:         6px 16px;
+  font-size:       0.82rem;
+  border-bottom:   1px solid var(--border);
+  flex-shrink:     0;
+}
+
+.app-sync-banner--danger {
+  background:          var(--color-danger-bg);
+  border-bottom-color: color-mix(in srgb, var(--color-danger) 35%, transparent);
+  color:               var(--color-danger-text);
+}
+
+.app-sync-banner--warn {
+  background:          var(--color-warn-bg);
+  border-bottom-color: color-mix(in srgb, var(--color-warn) 35%, transparent);
+  color:               var(--color-warn-text);
+}
+
+.app-sync-banner__info {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  min-width:   0;
+  flex:        1 1 280px;
+}
+
+.app-sync-banner__icon {
+  flex-shrink: 0;
+}
+
+.app-sync-banner__actions {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  flex-wrap:   wrap;
+}
+
+.app-sync-banner__btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  min-block-size:  32px;
+  padding:         4px 12px;
+  border-radius:   var(--radius-sm);
+  font-size:       0.78rem;
+  font-weight:     600;
+  cursor:          pointer;
+  border:          1px solid transparent;
+  transition:      opacity 0.15s ease, background 0.15s ease;
+}
+
+.app-sync-banner--danger .app-sync-banner__btn--primary {
+  background:   color-mix(in srgb, var(--color-danger) 78%, black);
+  border-color: color-mix(in srgb, var(--color-danger) 78%, black);
+  color:        #ffffff;
+}
+
+.app-sync-banner--warn .app-sync-banner__btn--primary {
+  background:   color-mix(in srgb, var(--color-warn) 62%, black);
+  border-color: color-mix(in srgb, var(--color-warn) 62%, black);
+  color:        #ffffff;
+}
+
+.app-sync-banner__btn--ghost {
+  background:   var(--surface);
+  border-color: var(--border);
+  color:        var(--text-primary);
+}
+
+.app-sync-banner__btn:hover {
+  opacity: 0.9;
+}
+
+.app-sync-banner__btn:focus-visible,
+.app-sync-banner__close:focus-visible {
+  outline:        2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.app-sync-banner__close {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  min-block-size:  32px;
+  min-inline-size: 32px;
+  padding:         4px;
+  border:          none;
+  border-radius:   var(--radius-sm);
+  background:      transparent;
+  color:           currentColor;
+  cursor:          pointer;
+  opacity:         0.8;
+}
+
+.app-sync-banner__close:hover {
+  background: var(--surface-hover);
+  opacity:    1;
+}
+
+@media (pointer: coarse) {
+  .app-nav__sync-btn,
+  .app-sync-banner__btn,
+  .app-sync-banner__close {
+    min-block-size:  44px;
+    min-inline-size: 44px;
+  }
 }
 
 @keyframes brokenPulse {

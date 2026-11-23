@@ -10,14 +10,28 @@
       </p>
       
       <div class="setup__sync-status" style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <span v-if="isSyncLinked && !isLegacyFileSync" class="setup__badge setup__badge--new" style="display: flex; align-items: center; gap: 4px;">
-          <FolderCheck :size="14" /> Folder Linked
+        <span
+          v-if="isSyncLinked && (syncHealth.status === 'stalled' || syncHealth.status === 'broken')"
+          class="setup__badge"
+          style="background: var(--color-danger-bg); color: var(--color-danger-text); display: flex; align-items: center; gap: 4px;"
+        >
+          <AlertTriangle :size="14" aria-hidden="true" /> Folder Not Responding — Re-link Needed
+        </span>
+        <span
+          v-else-if="isSyncLinked && syncHealth.status === 'needs-permission'"
+          class="setup__badge"
+          style="background: var(--color-warn-bg); color: var(--color-warn-text); display: flex; align-items: center; gap: 4px;"
+        >
+          <AlertTriangle :size="14" aria-hidden="true" /> Permission Needed
+        </span>
+        <span v-else-if="isSyncLinked && !isLegacyFileSync" class="setup__badge setup__badge--new" style="display: flex; align-items: center; gap: 4px;">
+          <FolderCheck :size="14" aria-hidden="true" /> Folder Linked
         </span>
         <span v-else-if="isSyncLinked && isLegacyFileSync" class="setup__badge" style="background: rgba(251, 191, 36, 0.15); color: #f59e0b; display: flex; align-items: center; gap: 4px;">
-          <AlertTriangle :size="14" /> Legacy File Sync — Upgrade to Folder
+          <AlertTriangle :size="14" aria-hidden="true" /> Legacy File Sync — Upgrade to Folder
         </span>
         <span v-else class="setup__badge" style="background: rgba(255,255,255,0.06); color: var(--text-secondary); display: flex; align-items: center; gap: 4px;">
-          <X :size="14" /> No Folder Linked
+          <X :size="14" aria-hidden="true" /> No Folder Linked
         </span>
       </div>
 
@@ -50,16 +64,47 @@
           <Unlink :size="14" /> Unlink Folder
         </button>
       </div>
-      <p v-if="syncMsg" class="setup__result-ok" style="margin-top: 8px;">{{ syncMsg }}</p>
+      <p v-if="syncMsg" :class="syncMsg.startsWith('❌') ? 'setup__error' : 'setup__result-ok'" style="margin-top: 8px; text-align: left;">{{ syncMsg }}</p>
 
       <!-- Linked Directory Snapshots List -->
       <div v-if="isSyncLinked && !isLegacyFileSync" style="margin-top: 16px; border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.08)); padding-top: 16px;">
         <h3 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
-          <Folder :size="16" /> Directory Snapshots (Revision History)
+          <Folder :size="16" aria-hidden="true" /> Directory Snapshots (Revision History)
         </h3>
         
         <div v-if="isLoadingBackups" style="padding: 12px; font-size: 0.88rem; color: var(--text-secondary);">
           Scanning folder for snapshots...
+        </div>
+
+        <div
+          v-else-if="directoryScanStatus === 'stalled' || directoryScanStatus === 'error' || directoryScanStatus === 'needs-permission'"
+          :role="directoryScanStatus === 'needs-permission' ? 'status' : 'alert'"
+          :aria-live="directoryScanStatus === 'needs-permission' ? 'polite' : 'assertive'"
+          :style="directoryScanStatus === 'needs-permission'
+            ? 'padding: 12px 14px; background: var(--color-warn-bg); border: 1px solid color-mix(in srgb, var(--color-warn) 40%, transparent); border-radius: 8px; color: var(--color-warn-text); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px;'
+            : 'padding: 12px 14px; background: var(--color-danger-bg); border: 1px solid color-mix(in srgb, var(--color-danger) 40%, transparent); border-radius: 8px; color: var(--color-danger-text); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px;'"
+        >
+          <div style="display: flex; align-items: flex-start; gap: 8px;">
+            <AlertTriangle :size="16" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true" />
+            <span>{{ directoryScanError }}</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button
+              v-if="directoryScanStatus === 'needs-permission'"
+              type="button"
+              class="setup__btn-primary"
+              @click="onQuickSyncNow"
+            >
+              Allow Access &amp; Sync
+            </button>
+            <button
+              type="button"
+              :class="directoryScanStatus === 'needs-permission' ? 'setup__btn-ghost' : 'setup__btn-primary'"
+              @click="linkBackupDirectory"
+            >
+              Re-select Folder
+            </button>
+          </div>
         </div>
         
         <div v-else-if="directoryBackups.length === 0" style="padding: 14px; background: rgba(255,255,255,0.02); border: 1px dashed var(--border-subtle, rgba(255,255,255,0.1)); border-radius: 8px; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
@@ -292,7 +337,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { useClassroom } from '../../composables/useClassroom.js'
 import { useMessage } from '../../composables/useMessage.js'
 import * as classService from '../../db/classService.js'
@@ -330,8 +375,12 @@ const importPreview = ref(null)
 const isSyncLinked = ref(false)
 const isLegacyFileSync = ref(false)
 const directoryBackups = ref([])
+const directoryScanStatus = ref('idle')
+const directoryScanError = ref('')
 const isLoadingBackups = ref(false)
 const safetySnapshots = ref([])
+const syncHealth = eventService.syncHealth
+let isUpdatingSyncLocally = false
 
 function formatFileSize(bytes) {
   if (!bytes || bytes === 0) return '0 B'
@@ -347,23 +396,48 @@ async function loadSafetySnapshots() {
 async function loadDirectoryBackups() {
   if (!isSyncLinked.value || isLegacyFileSync.value) return
   isLoadingBackups.value = true
+  directoryScanError.value = ''
   try {
-    directoryBackups.value = await eventService.listDirectoryBackups()
+    const result = await eventService.listDirectoryBackupsWithStatus()
+    directoryBackups.value = result.backups || []
+    directoryScanStatus.value = result.status || 'ok'
+    directoryScanError.value = result.errorMessage || ''
   } catch (e) {
     console.warn('Could not load directory backups:', e)
+    directoryBackups.value = []
+    directoryScanStatus.value = 'error'
+    directoryScanError.value = e?.message || 'Could not scan folder for snapshots.'
   } finally {
     isLoadingBackups.value = false
   }
 }
 
-onMounted(async () => {
+async function refreshSyncStateFromSettings() {
   const settings = await settingsService.getSettings()
   isSyncLinked.value = !!(settings.backupDirHandle || settings.backupFileHandle)
   isLegacyFileSync.value = !settings.backupDirHandle && !!settings.backupFileHandle
-  await loadSafetySnapshots()
   if (settings.backupDirHandle) {
     await loadDirectoryBackups()
+  } else {
+    directoryBackups.value = []
+    directoryScanStatus.value = 'idle'
+    directoryScanError.value = ''
   }
+}
+
+function handleExternalBackupLinked() {
+  if (isUpdatingSyncLocally) return
+  void refreshSyncStateFromSettings()
+}
+
+onMounted(async () => {
+  window.addEventListener('backup-linked', handleExternalBackupLinked)
+  await loadSafetySnapshots()
+  await refreshSyncStateFromSettings()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('backup-linked', handleExternalBackupLinked)
 })
 
 async function onTakeSafetySnapshot() {
@@ -422,8 +496,16 @@ async function linkBackupDirectory() {
     await settingsService.saveSettings({ ...settings, backupDirHandle: handle, backupFileHandle: null })
     isSyncLinked.value = true
     isLegacyFileSync.value = false
+    directoryScanStatus.value = 'idle'
+    directoryScanError.value = ''
     syncMsg.value = '✅ Folder linked successfully! You are now using rolling folder backups.'
-    window.dispatchEvent(new Event('backup-linked'))
+    await eventService.checkSyncHealth()
+    isUpdatingSyncLocally = true
+    try {
+      window.dispatchEvent(new Event('backup-linked'))
+    } finally {
+      isUpdatingSyncLocally = false
+    }
     await loadDirectoryBackups()
 
     // If the database is currently empty and the linked directory has backups, offer to restore the latest one
@@ -487,8 +569,16 @@ async function unlinkBackupDirectory() {
     isSyncLinked.value = false
     isLegacyFileSync.value = false
     directoryBackups.value = []
+    directoryScanStatus.value = 'idle'
+    directoryScanError.value = ''
+    eventService.resetSyncHealth('unlinked')
     syncMsg.value = '✅ Sync folder unlinked successfully.'
-    window.dispatchEvent(new Event('backup-linked'))
+    isUpdatingSyncLocally = true
+    try {
+      window.dispatchEvent(new Event('backup-linked'))
+    } finally {
+      isUpdatingSyncLocally = false
+    }
     setTimeout(() => { if (syncMsg.value.startsWith('✅')) syncMsg.value = '' }, 3000)
   } catch (err) {
     syncMsg.value = `❌ Failed to unlink folder: ${err.message}`
@@ -497,13 +587,24 @@ async function unlinkBackupDirectory() {
 
 async function onQuickSyncNow() {
   syncMsg.value = 'Syncing...'
-  const success = await eventService.quickSyncBackup()
+  const success = await eventService.quickSyncBackup({ allowPrompt: true })
   if (success) {
     syncMsg.value = `✅ Synced to linked folder at ${new Date().toLocaleTimeString()}`
     await loadDirectoryBackups()
     setTimeout(() => { if (syncMsg.value.startsWith('✅')) syncMsg.value = '' }, 3000)
   } else {
-    syncMsg.value = '❌ Sync failed. Permissions may have been denied or folder moved.'
+    const message = syncHealth.value.message || 'Sync failed. Permissions may have been denied or folder moved.'
+    syncMsg.value = `❌ ${message}`
+    if (syncHealth.value.status === 'stalled') {
+      directoryScanStatus.value = 'stalled'
+      directoryScanError.value = message
+    } else if (syncHealth.value.status === 'broken') {
+      directoryScanStatus.value = 'error'
+      directoryScanError.value = message
+    } else if (syncHealth.value.status === 'needs-permission') {
+      directoryScanStatus.value = 'needs-permission'
+      directoryScanError.value = message
+    }
   }
 }
 
