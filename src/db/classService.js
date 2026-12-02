@@ -21,7 +21,7 @@ import { getDB } from './index.js'
 import { hasUnsyncedChanges, createSafetySnapshot } from './eventService.js'
 import { getCurrentSchoolYear, getCurrentSemester } from '../utils/dates.js'
 import { CURRENT_SCHEMA } from './migrations.js'
-import { classMatchesGroup } from '../utils/rosterCsvImport.js'
+import { classMatchesGroup, resolveSingleElementaryGrade } from '../utils/rosterCsvImport.js'
 
 // ─── public API ───────────────────────────────────────────────────────────────
 
@@ -78,6 +78,20 @@ export async function getAllClasses() {
             syncClassSections(cls)
             if (cls.isSplitClass !== prevSplit || JSON.stringify(cls.courseSections || []) !== prevSecs || cls.courseCode !== prevCode) {
                 await db.put('classes', JSON.parse(JSON.stringify(cls)))
+            }
+        } else if (cls && cls.students && cls.classType === 'elementary') {
+            const singleGrade = resolveSingleElementaryGrade(cls)
+            if (singleGrade) {
+                let changed = false
+                for (const s of Object.values(cls.students)) {
+                    if (s && !s.archived && !(s.gradeLevel || '').toString().trim()) {
+                        s.gradeLevel = singleGrade
+                        changed = true
+                    }
+                }
+                if (changed) {
+                    await db.put('classes', JSON.parse(JSON.stringify(cls)))
+                }
             }
         }
     }
@@ -332,6 +346,7 @@ export async function importRoster(classId, studentsArray) {
 
     let inserted = 0
     let updated = 0
+    const defaultGrade = resolveSingleElementaryGrade(cls)
 
     for (const row of studentsArray) {
         const { studentId, firstName, lastName, parentContacts, studentEmail, custody, livingWith, birthDate, rfidTag, gradeLevel, grade, courseCode } = row
@@ -349,7 +364,7 @@ export async function importRoster(classId, studentsArray) {
             continue
         }
 
-        const rawG = (gradeLevel || grade || '').toString().trim()
+        const rawG = (gradeLevel || grade || defaultGrade || '').toString().trim()
         const parsedG = rawG ? (rawG.toLowerCase().startsWith('grade') ? rawG : `Grade ${parseInt(rawG, 10) || rawG}`) : ''
 
         if (cls.students[cleanId]) {

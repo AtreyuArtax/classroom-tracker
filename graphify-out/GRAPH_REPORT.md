@@ -1,16 +1,16 @@
-# Graph Report - classroom-tracker  (2026-11-23)
+# Graph Report - classroom-tracker  (2026-12-02)
 
 ## Corpus Check
-- 387 files · ~735,031 words
+- 387 files · ~735,375 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2869 nodes · 5039 edges · 227 communities (210 shown, 17 thin omitted)
+- 2871 nodes · 5047 edges · 224 communities (207 shown, 17 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `59babbff`
+- Built from commit: `dce9f6cc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -153,12 +153,9 @@
 - [[_COMMUNITY_Community 198|Community 198]]
 - [[_COMMUNITY_Community 199|Community 199]]
 - [[_COMMUNITY_Community 202|Community 202]]
-- [[_COMMUNITY_Community 204|Community 204]]
-- [[_COMMUNITY_Community 205|Community 205]]
 - [[_COMMUNITY_Community 206|Community 206]]
 - [[_COMMUNITY_Community 207|Community 207]]
 - [[_COMMUNITY_Community 208|Community 208]]
-- [[_COMMUNITY_Community 210|Community 210]]
 - [[_COMMUNITY_Community 211|Community 211]]
 - [[_COMMUNITY_Community 212|Community 212]]
 - [[_COMMUNITY_Community 213|Community 213]]
@@ -195,15 +192,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (227 total, 17 thin omitted)
+## Communities (224 total, 17 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.04
-Nodes (42): archivedRoster, dismissedSuggestions, dismissSuggestion(), filteredArchivedClasses, filteredClassList, generateUniqueUserCode(), globalStudentsOut, modeAllArchivedClasses (+34 more)
+Nodes (41): initializeRfidAttendance(), _activateClass(), archiveClass(), archivedRoster, checkResize(), clearAllClassRfids(), computeSuggestedClass(), confirmResize() (+33 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
-Nodes (42): notifyGradeMutated(), getUnitGradeLevel(), addAssessment(), adjustStudentGrade(), analyticsEvidenceScope, assessmentSortOrder, assessmentStats, assessmentTypes (+34 more)
+Nodes (48): notifyGradeMutated(), getUnitGradeLevel(), addAssessment(), adjustStudentGrade(), analyticsEvidenceScope, assessmentSortOrder, assessmentStats, assessmentTypes (+40 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.13
@@ -211,7 +208,7 @@ Nodes (14): csvContent, csvPath, groupKeys, groups, matchP2T1, matchP4, matchT1,
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05
-Nodes (41): isSyncActive(), syncHealth, activeSyncWarning, AddAssessmentModal, checkSyncStatus(), { clear: clearUndo }, { computeSuggestedClass }, currentComponent (+33 more)
+Nodes (45): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, isSyncActive(), syncHealth, activeSyncWarning, AddAssessmentModal (+37 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.08
@@ -238,8 +235,8 @@ Cohesion: 0.07
 Nodes (27): { activeClass, teacherName, init }, auditMsg, auditReport, backupMsg, { confirm, alert }, directoryBackups, directoryScanError, directoryScanStatus (+19 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.19
-Nodes (19): clearGrade(), enqueueDBSave(), enterGrade(), enterGradeSBAR(), enterGradeSBARBulk(), filteredMilestones, globalMilestones, markExcluded() (+11 more)
+Cohesion: 0.31
+Nodes (15): clearGrade(), enqueueDBSave(), enterGrade(), enterGradeSBAR(), enterGradeSBARBulk(), markExcluded(), markMissing(), refreshSingleAssessmentStats() (+7 more)
 
 ### Community 11 - "Community 11"
 Cohesion: 0.10
@@ -263,7 +260,7 @@ Nodes (12): cacheDonePromiseForTransaction(), get(), getCursorAdvanceMethods(), 
 
 ### Community 16 - "Community 16"
 Cohesion: 0.12
-Nodes (15): alexMathGrade, baseClass, effMath, effMathPopulated, effSci, g7ExpB1, g8ExpB1, hasGrade8Math (+7 more)
+Nodes (16): alexMathGrade, baseClass, effMath, effMathPopulated, effSci, g7ExpB1, g8ExpB1, hasGrade8Math (+8 more)
 
 ### Community 17 - "Community 17"
 Cohesion: 0.08
@@ -290,8 +287,8 @@ Cohesion: 0.08
 Nodes (32): ackKey(), acksByClass, alertPeriod, codeOptions(), ensureAcks(), filterPeriodEvents(), inFlight, itemsFor() (+24 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.08
-Nodes (36): saveGradebookSettings(), auditSettingsIntegrity(), DEFAULT_THRESHOLDS, deleteBehaviorCode(), deleteLayoutPreset(), getAcademicTerms(), getAppTheme(), getAttendanceConfig() (+28 more)
+Cohesion: 0.09
+Nodes (33): getGradebookSettings(), saveGradebookSettings(), DEFAULT_THRESHOLDS, deleteBehaviorCode(), deleteCustomCurriculumPreset(), deleteLayoutPreset(), getAcademicTerms(), getAppTheme() (+25 more)
 
 ### Community 22 - "Community 22"
 Cohesion: 0.20
@@ -299,11 +296,11 @@ Nodes (9): background_color, description, display, icons, name, orientation, sho
 
 ### Community 23 - "Community 23"
 Cohesion: 0.10
-Nodes (35): saveStudentDemographics(), saveStudentGradebookNote(), saveStudentOverride(), archiveClass(), archiveStudent(), bulkImportClasses(), clearStudentAbsent(), clearStudentActiveState() (+27 more)
+Nodes (35): saveStudentDemographics(), archiveClass(), archiveStudent(), bulkImportClasses(), clearStudentAbsent(), clearStudentActiveState(), clearStudentLate(), getAllClasses() (+27 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.11
-Nodes (27): confirmBtnRef, inputRef, isConfirmDisabled, { state, handleAction, handleSelectChoice }, logAssessmentEvent(), updateMultipleStudentSeats(), activeClassRecord, gridSize (+19 more)
+Cohesion: 0.14
+Nodes (24): useClassDeletion(), logAssessmentEvent(), updateMultipleStudentSeats(), gridSize, syncStudentAcrossRefs(), state, useMessage(), archiveStudent() (+16 more)
 
 ### Community 25 - "Community 25"
 Cohesion: 0.22
@@ -318,8 +315,8 @@ Cohesion: 0.25
 Nodes (7): list_raw_input_devices(), list_serial_ports(), find_rfid.py — RFID Scanner Diagnostic Utility =================================, On Windows, use ctypes to enumerate Raw Input devices and print keyboard paths., Print all available serial ports on this machine., Listen for rapid keyboard bursts using pynput.     When a burst of ≥6 characters, sniff_keyboard_device()
 
 ### Community 28 - "Community 28"
-Cohesion: 0.19
-Nodes (19): runAllTests(), runTest(), _calculateCategoryGrade(), calculateMostConsistent(), calculateStudentGrade(), calculateWeightedMedian(), filterAssessmentsForSubject(), getAssessmentPercentage() (+11 more)
+Cohesion: 0.23
+Nodes (12): runAllTests(), runTest(), isCohortMatch(), calculateDecayingAverage(), calculateMode(), calculatePowerLaw(), calculateSBARExpectationMastery(), calculateSBARStudentOverallMastery() (+4 more)
 
 ### Community 29 - "Community 29"
 Cohesion: 0.33
@@ -339,7 +336,7 @@ Nodes (32): deleteClass(), _applyDateRange(), createSafetySnapshot(), dataUrlToB
 
 ### Community 36 - "Community 36"
 Cohesion: 0.07
-Nodes (27): bucketChartData, categoryBreakdowns, conversationCount, observationCount, productCount, sortedByHighSD, sortedBySD, sortedRoster (+19 more)
+Nodes (31): bucketChartData, categoryBreakdowns, conversationCount, observationCount, productCount, sortedByHighSD, sortedBySD, sortedRoster (+23 more)
 
 ### Community 38 - "Community 38"
 Cohesion: 0.03
@@ -356,8 +353,8 @@ Nodes (58): activeGradeFilter, {
 }, activeClassType, activeSubCohortFilter, activeVisualTab, aggregates, allClassEvents, assessmentsList (+50 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.15
-Nodes (27): codingTopic, expectedCourses, extracted, mathTool, opticsTool, opticsTopic, vanAssessment, vanResult (+19 more)
+Cohesion: 0.27
+Nodes (10): logAttendanceEvent(), markAllPresentToday(), reconcileStaleTrips(), syncLateActiveState(), syncStudentState(), computeWeeklyStats(), editEvent(), logStandardEvent() (+2 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.04
@@ -392,12 +389,12 @@ Cohesion: 0.05
 Nodes (43): activeDates, classResults, consecLatePattern, consecPattern, customPattern, customWindowPattern, dowPattern, eightAbsEvents (+35 more)
 
 ### Community 64 - "Community 64"
-Cohesion: 0.15
-Nodes (25): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations() (+17 more)
+Cohesion: 0.19
+Nodes (20): customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations(), findMatchingClassesForPreset(), getCourseBlueprints(), getMergedCurriculumPresets(), initCurriculumLibrary() (+12 more)
 
 ### Community 72 - "Community 72"
-Cohesion: 0.16
-Nodes (28): ACHIEVEMENT_LEVELS, buildSecondaryBlueprintCandidate(), capitalizeFirst(), CATEGORY_NORMALIZER, computeStudentVariantSeed(), condenseTopicForNextStep(), deriveStudentProfileFocus(), formatCurriculumTopic() (+20 more)
+Cohesion: 0.06
+Nodes (65): COURSE_COMPETENCIES, DEPARTMENT_FALLBACKS, MPM2D_COMPETENCIES, MTH1W_COMPETENCIES, SBI3U_COMPETENCIES, SCH3U_COMPETENCIES, SNC1W_COMPETENCIES, SNC2D_COMPETENCIES (+57 more)
 
 ### Community 78 - "Community 78"
 Cohesion: 0.13
@@ -412,7 +409,7 @@ Cohesion: 0.08
 Nodes (38): deleteLearningSkillsRecord(), getLearningSkillsByClassAndTerm(), saveBatchLearningSkills(), saveLearningSkillsRecord(), deleteLearningSkillsByTerm(), deleteLearningSkillsRecord(), escapeCsvCell(), exportAllLearningSkillsCsv() (+30 more)
 
 ### Community 85 - "Community 85"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (10): migrateData(), repairExpectationHtmlEntities(), CURRICULUM_DIR, __dirname, __filename, INDEX_FILE, ROOT_DIR, shouldFix (+2 more)
 
 ### Community 87 - "Community 87"
@@ -463,8 +460,8 @@ Cohesion: 0.05
 Nodes (38): body, bodyAdminFiltered, bodyNoMissing, bodyWithMissing, briefBody, briefData, elevatedBody, elevatedData (+30 more)
 
 ### Community 112 - "Community 112"
-Cohesion: 0.10
-Nodes (27): calculateAssessmentAnalytics(), calculateClassAnalytics(), getExclusionResults(), mockAssessments, mockClassWithStrings, mockGrades, mockMasteryPreRef, mockSbarAssessments (+19 more)
+Cohesion: 0.08
+Nodes (43): auditGradebookData(), calculateAssessmentAnalytics(), calculateClassAnalytics(), deleteAssessments(), deleteGradebookTemplate(), getExclusionResults(), getGradebookTemplates(), repairGradebookOrphans() (+35 more)
 
 ### Community 113 - "Community 113"
 Cohesion: 0.08
@@ -499,8 +496,8 @@ Cohesion: 0.50
 Nodes (4): region, default, description, type
 
 ### Community 123 - "Community 123"
-Cohesion: 0.12
-Nodes (20): handleRfidAttendanceScan(), logAttendanceEvent(), markAllPresentToday(), masterTimestamp, { push: pushUndo }, reconcileStaleTrips(), syncLateActiveState(), syncStudentState() (+12 more)
+Cohesion: 0.07
+Nodes (33): handleRfidAttendanceScan(), masterTimestamp, { push: pushUndo }, toggleTestDay(), academicTerms, activeClass, activeClassRecord, activeStudentEvents (+25 more)
 
 ### Community 127 - "Community 127"
 Cohesion: 0.50
@@ -575,7 +572,7 @@ Cohesion: 0.23
 Nodes (13): DAY_NAMES, detectClassAttendancePatterns(), detectStudentAttendancePatterns(), getActiveClassDates(), getDayOfWeek(), normalizeDate(), toMinutes(), computeStudentMindsetProfile() (+5 more)
 
 ### Community 158 - "Community 158"
-Cohesion: 0.44
+Cohesion: 0.62
 Nodes (6): formatExcelDateIfSerial(), cleanOptionText(), normalizeConfidence(), normalizeHelpSeeking(), parseStudentInfoRows(), sanitizeTextField()
 
 ### Community 159 - "Community 159"
@@ -591,8 +588,8 @@ Cohesion: 0.50
 Nodes (4): handleSecretKeydown(), onToggleNoteComplete(), runReport(), switchPillar()
 
 ### Community 162 - "Community 162"
-Cohesion: 0.20
-Nodes (9): executePrint(), effectiveClass, emit, isSBAR, isSystemPrinting, printConfig, props, showPrintPreview (+1 more)
+Cohesion: 0.15
+Nodes (12): getStudentEffectiveGrade(), isAssessmentApplicableToStudent(), isStudentInSubCohort(), executePrint(), effectiveClass, emit, isSBAR, isSystemPrinting (+4 more)
 
 ### Community 163 - "Community 163"
 Cohesion: 0.18
@@ -603,8 +600,8 @@ Cohesion: 0.13
 Nodes (12): academicAssessment, adminAscSorted, adminGradeMap, adminTextAssessment, ascSorted, descSorted, descSortedNoNote, gradeMap (+4 more)
 
 ### Community 165 - "Community 165"
-Cohesion: 0.15
-Nodes (13): activeSubjectId, getEffectiveClassRecord(), getStudentEffectiveGrade(), assessments, classGrades, gradeMap, isAssessmentApplicableToStudent(), isAssessmentInSubCohort() (+5 more)
+Cohesion: 0.11
+Nodes (14): useClassroom(), activeSubjectId, assessments, classGrades, filteredMilestones, globalMilestones, gradeMap, isAssessmentInSubCohort() (+6 more)
 
 ### Community 166 - "Community 166"
 Cohesion: 0.83
@@ -641,16 +638,16 @@ Cohesion: 0.22
 Nodes (6): cache, inFlightRequests, mockDbStore, pendingBatch, photoCache, promises
 
 ### Community 172 - "Community 172"
-Cohesion: 0.22
-Nodes (12): autoPopulateAllElementarySubjects(), cleanUnitName(), detectGradeFromClassName(), ensureIEPPresetsForClass(), formatUnitPillLabel(), getEffectiveGradeLevel(), parseGradesFromClass(), populateSubjectFromPreset() (+4 more)
+Cohesion: 0.19
+Nodes (14): teachingMode, autoPopulateAllElementarySubjects(), cleanUnitName(), detectGradeFromClassName(), ensureIEPPresetsForClass(), formatUnitPillLabel(), getEffectiveClassRecord(), getEffectiveGradeLevel() (+6 more)
 
 ### Community 173 - "Community 173"
 Cohesion: 0.40
 Nodes (4): elemClass, mockClass, mockStudent, storage
 
 ### Community 174 - "Community 174"
-Cohesion: 0.13
-Nodes (15): resolveSubjectPreset(), curriculumPresets, findElementaryPreset(), findElementaryPresets(), getPresetsByPanel(), elemBlueprints, expectedCodes, g8Sci (+7 more)
+Cohesion: 0.47
+Nodes (3): curriculumPresets, findElementaryPresets(), getPresetsByPanel()
 
 ### Community 177 - "Community 177"
 Cohesion: 0.20
@@ -669,8 +666,8 @@ Cohesion: 0.16
 Nodes (12): addClassMode, classError, createNewClass(), emit, isCsvHelpOpen, isDraggingRoster, newClass, newClassGradeLevel (+4 more)
 
 ### Community 182 - "Community 182"
-Cohesion: 0.10
-Nodes (22): initializeRfidAttendance(), _activateClass(), archiveClass(), checkResize(), clearAllClassRfids(), computeSuggestedClass(), confirmResize(), createClass() (+14 more)
+Cohesion: 0.33
+Nodes (4): confirmBtnRef, inputRef, isConfirmDisabled, { state, handleAction, handleSelectChoice }
 
 ### Community 183 - "Community 183"
 Cohesion: 0.22
@@ -689,16 +686,16 @@ Cohesion: 0.22
 Nodes (12): addMissingPeriodTimes(), cleanPeriod(), extractCourseCode(), extractGradeFromRow(), extractTerm(), extractYearFromPeriod(), formatGradeVal(), mapRosterRow() (+4 more)
 
 ### Community 188 - "Community 188"
-Cohesion: 0.15
-Nodes (13): deriveOverallPreset(), deriveSpecificPreset(), getMasterPreset(), getSuccessCriteriaPreset(), allBlueprints, { customPresets }, derivedOveralls, icsBlueprint (+5 more)
+Cohesion: 0.09
+Nodes (23): deriveOverallPreset(), deriveSpecificPreset(), getMasterPreset(), getSuccessCriteriaPreset(), elemBlueprints, expectedCodes, g8Sci, overallCodes (+15 more)
 
 ### Community 189 - "Community 189"
 Cohesion: 0.33
 Nodes (5): availableSemesters, isAllSelected, isSemesterAllSelected(), selectedCount, toggleSemester()
 
 ### Community 190 - "Community 190"
-Cohesion: 0.10
-Nodes (28): addDutiesBatch(), addDuty(), clearDutiesForYear(), deleteDuty(), getAllDuties(), getDutiesByYear(), getDutySettings(), saveDutySettings() (+20 more)
+Cohesion: 0.08
+Nodes (41): addDutiesBatch(), addDuty(), clearDutiesForYear(), deleteDuty(), getAllDuties(), getDutiesByYear(), getDutySettings(), saveDutySettings() (+33 more)
 
 ### Community 191 - "Community 191"
 Cohesion: 0.18
@@ -728,29 +725,17 @@ Nodes (8): removeEvent(), openAddAssessment(), jumpToPrevSchoolDayFrom(), format
 Cohesion: 0.03
 Nodes (59): activeGrowthDisplay, activeHabitDisplay, activeLevel, activeStrengthDisplay, activeStudent, activeStudentMark, allTermsSkillsMap, autoEvidence (+51 more)
 
-### Community 204 - "Community 204"
-Cohesion: 0.15
-Nodes (10): COURSE_COMPETENCIES, DEPARTMENT_FALLBACKS, MPM2D_COMPETENCIES, MTH1W_COMPETENCIES, SBI3U_COMPETENCIES, SCH3U_COMPETENCIES, SNC1W_COMPETENCIES, SNC2D_COMPETENCIES (+2 more)
-
-### Community 205 - "Community 205"
-Cohesion: 0.22
-Nodes (4): useClassDeletion(), useClassroom(), useStudentDossier(), getClassDataCounts()
-
 ### Community 206 - "Community 206"
 Cohesion: 0.19
 Nodes (15): map, meetingDates, prevDay, resultCapped, resultSem1, sampleCalendar, sampleEvents, simulatePrevSchoolDay() (+7 more)
 
 ### Community 207 - "Community 207"
-Cohesion: 0.12
-Nodes (25): getGradebookSettings(), hasUnsyncedChanges, getSettings(), cascadeRenameExpectation(), createAssessment(), deleteAssessment(), detachExpectationFromAssessmentsAndGrades(), ensureSbarComponentAssessments() (+17 more)
+Cohesion: 0.16
+Nodes (9): hasUnsyncedChanges, cascadeRenameExpectation(), createAssessment(), deleteAssessment(), detachExpectationFromAssessmentsAndGrades(), ensureSbarComponentAssessments(), getAssessmentUsage(), getExpectationUsageCounts() (+1 more)
 
 ### Community 208 - "Community 208"
 Cohesion: 0.33
 Nodes (5): INITIAL_DUTY_SETTINGS, emergencyEntry, onCallEntry, result, snowDayEntry
-
-### Community 210 - "Community 210"
-Cohesion: 0.25
-Nodes (9): clearGradebook(), loadGradebook(), refreshAllAssessmentStats(), resetAnalyticsState(), setActiveSubject(), getGlobalMilestones(), getGradeBuckets(), handleDownloadComments() (+1 more)
 
 ### Community 211 - "Community 211"
 Cohesion: 0.19
@@ -777,8 +762,8 @@ Cohesion: 0.29
 Nodes (6): aliceGrades, allAssessments, attendanceAssessment, baseClass, finalExamAssessment, sbarCourseworkAssessments
 
 ### Community 226 - "Community 226"
-Cohesion: 0.60
-Nodes (4): main(), mockStorage, runAsyncTest(), runTest()
+Cohesion: 0.47
+Nodes (5): resetMasterPreset(), main(), mockStorage, runAsyncTest(), runTest()
 
 ## Knowledge Gaps
 - **1193 isolated node(s):** `scanBuffer`, `manifest_version`, `name`, `version`, `description` (+1188 more)
@@ -788,7 +773,7 @@ Nodes (4): main(), mockStorage, runAsyncTest(), runTest()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getDB()` connect `Community 190` to `Community 0`, `Community 3`, `Community 9`, `Community 21`, `Community 23`, `Community 26`, `Community 35`, `Community 64`, `Community 197`, `Community 199`, `Community 205`, `Community 206`, `Community 207`, `Community 81`, `Community 211`, `Community 85`, `Community 94`, `Community 112`, `Community 123`?**
+- **Why does `getDB()` connect `Community 190` to `Community 0`, `Community 35`, `Community 3`, `Community 197`, `Community 199`, `Community 41`, `Community 9`, `Community 206`, `Community 207`, `Community 112`, `Community 81`, `Community 211`, `Community 21`, `Community 85`, `Community 23`, `Community 24`, `Community 26`, `Community 94`?**
   _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Why does `openDB()` connect `Community 94` to `Community 5`, `Community 190`, `Community 15`?**
   _High betweenness centrality (0.066) - this node is a cross-community bridge._
@@ -797,8 +782,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `scanBuffer`, `manifest_version`, `name` to the rest of the system?**
   _1209 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.04195804195804196 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04365079365079365 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.06205673758865248 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05660377358490566 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

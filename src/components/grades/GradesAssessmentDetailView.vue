@@ -447,7 +447,9 @@ import {
 } from 'lucide-vue-next'
 import { getHeatTextColor } from '../../utils/gradeColors.js'
 import { formatLocalDisplay } from '../../utils/dates.js'
-import { getGradeSmartBadge } from '../../utils/gradeCalc.js'
+import { getGradeSmartBadge, isCohortMatch } from '../../utils/gradeCalc.js'
+import { getStudentEffectiveGrade } from '../../composables/useElementary.js'
+import { activeSubjectId } from '../../composables/useClassroomState.js'
 import { removeAttempt, updateAttemptComment, setPrimaryAttempt, toggleAdminChecklist, saveAdminText, enterGrade, markMissing, markExcluded, toggleAssessmentExcluded } from '../../composables/useGradebook.js'
 import { useMessage } from '../../composables/useMessage.js'
 import GradesAttemptHistoryModal from './GradesAttemptHistoryModal.vue'
@@ -726,8 +728,10 @@ const targetCourseRoster = computed(() => {
   }
 
   return (props.sortedRoster || []).filter(s => {
-    const sTag = isElem ? (s.gradeLevel || s.courseCode) : (s.courseCode || s.gradeLevel)
-    return sTag && sTag.toLowerCase() === targetCode.toLowerCase()
+    const sTag = isElem
+      ? (getStudentEffectiveGrade(s, activeSubjectId.value) || s.gradeLevel || s.courseCode)
+      : (s.courseCode || s.gradeLevel)
+    return !sTag || isCohortMatch(targetCode, sTag)
   })
 })
 

@@ -370,7 +370,8 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { ArrowLeft, Edit2, Trash2, Zap, Keyboard, Users, UserMinus, AlertTriangle, Info, Eye, EyeOff } from 'lucide-vue-next'
 import { enterGradeSBAR, enterGradeSBARBulk, gradeMap, activeClassRecord, toggleAssessmentExcluded } from '../../composables/useGradebook.js'
 import { getSBARLevelBadge } from '../../utils/gradeCalcSBAR.js'
-import { getEffectiveClassRecord, getUnitGradeLevel } from '../../composables/useElementary.js'
+import { isCohortMatch } from '../../utils/gradeCalc.js'
+import { getEffectiveClassRecord, getUnitGradeLevel, getStudentEffectiveGrade } from '../../composables/useElementary.js'
 import { activeSubjectId } from '../../composables/useClassroomState.js'
 import UndoButton from '../UndoButton.vue'
 
@@ -431,8 +432,14 @@ const displayedRoster = computed(() => {
 
   const targetGrade = astGrade ? astGrade.toLowerCase() : (taggedGrades.size === 1 ? Array.from(taggedGrades)[0] : null)
 
-  if (targetGrade) {
-    const filtered = roster.filter(s => s.gradeLevel && s.gradeLevel.toLowerCase() === targetGrade)
+  if (targetGrade && targetGrade !== 'all') {
+    const isElem = activeClassRecord.value?.classType === 'elementary'
+    const filtered = roster.filter(s => {
+      const sCohort = isElem
+        ? (getStudentEffectiveGrade(s, activeSubjectId.value) || s.gradeLevel)
+        : (s.courseCode || s.gradeLevel)
+      return !sCohort || isCohortMatch(targetGrade, sCohort)
+    })
     if (filtered.length > 0) return filtered
   }
 

@@ -26,7 +26,7 @@ import { autoPopulateAllElementarySubjects } from './useElementary.js'
 import { formatLocalDate, isSameSchoolYear } from '../utils/dates.js'
 import { getBoardCalendar } from '../utils/calendarLoader.js'
 import { autoClassifyCalendarLabel } from '../utils/schoolDayUtils.js'
-import { mergeRosterRows, findConflictingHomeroom } from '../utils/rosterCsvImport.js'
+import { mergeRosterRows, findConflictingHomeroom, resolveSingleElementaryGrade } from '../utils/rosterCsvImport.js'
 import {
   moveStudentFromClass,
   removeStudent,
@@ -984,7 +984,7 @@ async function importRoster(parsedRows, targetClassId = null) {
     // Update local reactive state (enrolled students keep their edits; see mergeRosterRows)
     const isActive = classId === activeClass.value?.classId
     if (!cls.students) cls.students = {}
-    mergeRosterRows(cls.students, validRows)
+    mergeRosterRows(cls.students, validRows, resolveSingleElementaryGrade(cls))
 
     classService.syncClassSections(cls)
     await classService.saveClass(cls)

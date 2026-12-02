@@ -426,6 +426,60 @@ function summarize(items, skippedRows) {
 // ── Applying a roster to a class ─────────────────────────────────────────────
 
 /**
+ * Extracts canonical elementary grade labels from a grade or class name string.
+ * Split labels like "7/8" return two entries so callers never guess a single grade.
+ */
+function parseElementaryGrades(str = '') {
+  if (!str) return []
+  const s = String(str).trim()
+  if (!s) return []
+  const splitMatch = s.match(/(?:Grade|Gr)?\s*([1-8])\s*[\/\-&]\s*(?:Grade|Gr)?\s*([1-8])/i)
+  if (splitMatch) {
+    return [`Grade ${splitMatch[1]}`, `Grade ${splitMatch[2]}`]
+  }
+  const single = s.match(/Grade\s*([1-8])|Gr\s*([1-8])|\b([1-8])[A-Z]?\b/i)
+  if (single) {
+    const grNum = single[1] || single[2] || single[3]
+    return [`Grade ${grNum}`]
+  }
+  if (s.toLowerCase().includes('kindergarten') || /\b(jk|sk)\b/i.test(s)) {
+    return ['Kindergarten']
+  }
+  return []
+}
+
+/**
+ * Resolves the single unambiguous grade level for an elementary homeroom class.
+ * Returns '' for secondary classes, split-grade classes, or when indeterminate.
+ *
+ * @param {Object|null} cls
+ * @returns {string}
+ */
+export function resolveSingleElementaryGrade(cls) {
+  if (!cls || cls.classType !== 'elementary') return ''
+
+  if (cls.gradeLevel) {
+    const classGrades = parseElementaryGrades(cls.gradeLevel)
+    if (classGrades.length === 1) return classGrades[0]
+    if (classGrades.length > 1) return ''
+  }
+
+  if (cls.students && typeof cls.students === 'object') {
+    const uniqueGrades = new Set()
+    for (const s of Object.values(cls.students)) {
+      if (!s || s.archived) continue
+      const parsed = parseElementaryGrades(s.gradeLevel || '')
+      for (const g of parsed) uniqueGrades.add(g)
+    }
+    if (uniqueGrades.size === 1) return Array.from(uniqueGrades)[0]
+    if (uniqueGrades.size > 1) return ''
+  }
+
+  const nameGrades = parseElementaryGrades(cls.name || '')
+  return nameGrades.length === 1 ? nameGrades[0] : ''
+}
+
+/**
  * Upsert roster rows into a class's `students` map, in place.
  *
  * Students already enrolled keep everything the teacher has edited (names,
@@ -435,15 +489,16 @@ function summarize(items, skippedRows) {
  *
  * @param {Object<string, Object>} studentMap  class.students
  * @param {Array<Object>} rows                 validated roster rows
+ * @param {string} [defaultGradeLevel]         fallback grade when row omits it
  */
-export function mergeRosterRows(studentMap, rows) {
+export function mergeRosterRows(studentMap, rows, defaultGradeLevel = '') {
   for (const row of rows) {
     const existing = studentMap[row.studentId]
     if (existing) {
       existing.archived = false
       continue
     }
-    const rawG = (row.gradeLevel || row.grade || '').toString().trim()
+    const rawG = (row.gradeLevel || row.grade || defaultGradeLevel || '').toString().trim()
     studentMap[row.studentId] = {
       firstName: row.firstName,
       lastName: row.lastName,
