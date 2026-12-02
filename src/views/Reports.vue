@@ -269,7 +269,8 @@ import { ref, reactive, computed, watch, onMounted, onUnmounted, defineAsyncComp
 import { BarChart2, Printer, User, Award, Send, MessageSquareText } from 'lucide-vue-next'
 
 import { useClassroom } from '../composables/useClassroom.js'
-import { getEffectiveClassRecord } from '../composables/useElementary.js'
+import { getEffectiveClassRecord, getStudentEffectiveGrade } from '../composables/useElementary.js'
+import { isCohortMatch } from '../utils/gradeCalc.js'
 import { activeSubjectId, gradeMutationSignal, activeClassRecord } from '../composables/useClassroomState.js'
 import { useStudentDossier } from '../composables/useStudentDossier.js'
 import { refreshActionAlerts } from '../composables/useActionAlerts.js'
@@ -540,11 +541,12 @@ const availableSubCohortFilters = computed(() => {
 const filteredSidebarStudents = computed(() => {
   let list = sidebarStudents.value || []
   if (activeSubCohortFilter.value !== 'all' && availableSubCohortFilters.value.length > 1) {
-    const filterLower = activeSubCohortFilter.value.toLowerCase()
     const isElem = activeClassType.value === 'elementary'
     list = list.filter(s => {
-      const tag = isElem ? s.gradeLevel : s.courseCode
-      return tag && tag.toLowerCase() === filterLower
+      const tag = isElem
+        ? (getStudentEffectiveGrade(s, activeSubjectId.value) || s.gradeLevel)
+        : s.courseCode
+      return isCohortMatch(tag, activeSubCohortFilter.value)
     })
   }
   return list

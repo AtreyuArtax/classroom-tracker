@@ -21,7 +21,7 @@ import { getDB } from './index.js'
 import { hasUnsyncedChanges, createSafetySnapshot } from './eventService.js'
 import { getCurrentSchoolYear, getCurrentSemester } from '../utils/dates.js'
 import { CURRENT_SCHEMA } from './migrations.js'
-import { classMatchesGroup, resolveSingleElementaryGrade } from '../utils/rosterCsvImport.js'
+import { classMatchesGroup, resolveSingleElementaryGrade, resolveSingleSecondaryCourseCode } from '../utils/rosterCsvImport.js'
 
 // ─── public API ───────────────────────────────────────────────────────────────
 
@@ -347,6 +347,7 @@ export async function importRoster(classId, studentsArray) {
     let inserted = 0
     let updated = 0
     const defaultGrade = resolveSingleElementaryGrade(cls)
+    const defaultCourseCode = resolveSingleSecondaryCourseCode(cls)
 
     for (const row of studentsArray) {
         const { studentId, firstName, lastName, parentContacts, studentEmail, custody, livingWith, birthDate, rfidTag, gradeLevel, grade, courseCode } = row
@@ -378,7 +379,7 @@ export async function importRoster(classId, studentsArray) {
                 firstName,
                 lastName,
                 gradeLevel: parsedG,
-                courseCode: courseCode || '',
+                courseCode: courseCode || defaultCourseCode || '',
                 parentContacts: parentContacts || [],
                 studentEmail: studentEmail || '',
                 custody: custody || '',

@@ -312,6 +312,33 @@ export function findMatchingClass(classList, group) {
 
 const fullName = (s, fallback) => `${s.firstName || ''} ${s.lastName || ''}`.trim() || fallback
 
+function reconcileStudents(existing, incomingStudents, className) {
+  const existingStudents = existing?.students || {}
+  const incomingIds = new Set(incomingStudents.map(s => String(s.studentId).trim()))
+
+  const adding = []
+  const updating = []
+  for (const s of incomingStudents) {
+    const cleanId = String(s.studentId).trim()
+    const ex = existingStudents[cleanId]
+    const name = fullName(ex || s, cleanId)
+    if (!ex || ex.archived) {
+      adding.push({ studentId: cleanId, name, grade: s.gradeLevel || s.grade || '', wasArchived: !!ex?.archived })
+    } else {
+      updating.push({ studentId: cleanId, name })
+    }
+  }
+
+  const missing = []
+  for (const [cleanId, s] of Object.entries(existingStudents)) {
+    if (!s.archived && !incomingIds.has(cleanId)) {
+      missing.push({ studentId: cleanId, name: fullName(s, cleanId), grade: s.gradeLevel || s.grade || '', selectedForArchive: true })
+    }
+  }
+
+  return { existingClass: existing, isExisting: !!existing, className, adding, updating, missing }
+}
+
 /**
  * For each selected group, work out which students are being added, which are
  * already enrolled, and which enrolled students are missing from the CSV
@@ -320,32 +347,17 @@ const fullName = (s, fallback) => `${s.firstName || ''} ${s.lastName || ''}`.tri
 export function buildReconciliationItems(selectedGroups, classList) {
   const items = selectedGroups.map(group => {
     const existing = findMatchingClass(classList, group)
-    const existingStudents = existing?.students || {}
-    const incomingIds = new Set(group.students.map(s => String(s.studentId).trim()))
-
-    const adding = []
-    const updating = []
-    for (const s of group.students) {
-      const cleanId = String(s.studentId).trim()
-      const ex = existingStudents[cleanId]
-      const name = fullName(ex || s, cleanId)
-      if (!ex || ex.archived) {
-        adding.push({ studentId: cleanId, name, grade: s.gradeLevel || s.grade || '', wasArchived: !!ex?.archived })
-      } else {
-        updating.push({ studentId: cleanId, name })
-      }
-    }
-
-    const missing = []
-    for (const [cleanId, s] of Object.entries(existingStudents)) {
-      if (!s.archived && !incomingIds.has(cleanId)) {
-        missing.push({ studentId: cleanId, name: fullName(s, cleanId), grade: s.gradeLevel || s.grade || '', selectedForArchive: true })
-      }
-    }
-
-    return { group, existingClass: existing, isExisting: !!existing, className: group.name, adding, updating, missing }
+    return { group, ...reconcileStudents(existing, group.students, group.name) }
   })
   return { items, anyMissing: items.some(i => i.missing.length > 0) }
+}
+
+/**
+ * Compute added, kept, and missing-from-CSV students for an existing
+ * elementary homeroom re-import.
+ */
+export function buildElementaryReconciliationItem(existingHomeroom, validRows) {
+  return reconcileStudents(existingHomeroom, validRows, existingHomeroom?.name || 'Homeroom')
 }
 
 /**
@@ -382,9 +394,10 @@ export function buildBulkImportSummary(items, archived, skippedRows = []) {
  * @param {Object} opts.existingStudents    homeroom roster before the import
  * @param {Array} opts.conflicts            crossClassConflicts from importRoster
  * @param {boolean} opts.moved              conflicting students were moved into the homeroom
+ * @param {Array<string>} [opts.archivedNames] students archived during import
  * @param {Array} opts.skippedRows          from parseRosterRows
  */
-export function buildElementaryImportSummary({ homeroomName, isNew, validRows, existingStudents = {}, conflicts = [], moved = false, skippedRows = [] }) {
+export function buildElementaryImportSummary({ homeroomName, isNew, validRows, existingStudents = {}, conflicts = [], moved = false, archivedNames = [], skippedRows = [] }) {
   const conflictIds = new Set(conflicts.map(c => String(c.studentId).trim()))
   const added = []
   const notImported = []
@@ -403,8 +416,8 @@ export function buildElementaryImportSummary({ homeroomName, isNew, validRows, e
     addedCount: added.length,
     addedNames: added,
     updatedCount,
-    archivedCount: 0,
-    archivedNames: [],
+    archivedCount: archivedNames.length,
+    archivedNames,
     notImportedNames: notImported
   }], skippedRows)
 }
@@ -480,6 +493,19 @@ export function resolveSingleElementaryGrade(cls) {
 }
 
 /**
+ * Resolves the single unambiguous courseCode for a non-split secondary class.
+ * Returns '' for elementary classes, split classes, or classes without a courseCode.
+ *
+ * @param {Object|null} cls
+ * @returns {string}
+ */
+export function resolveSingleSecondaryCourseCode(cls) {
+  if (!cls || cls.classType === 'elementary' || cls.isSplitClass) return ''
+  if (Array.isArray(cls.courseSections) && cls.courseSections.length > 1) return ''
+  return (cls.courseCode || '').toString().trim()
+}
+
+/**
  * Upsert roster rows into a class's `students` map, in place.
  *
  * Students already enrolled keep everything the teacher has edited (names,
@@ -490,8 +516,9 @@ export function resolveSingleElementaryGrade(cls) {
  * @param {Object<string, Object>} studentMap  class.students
  * @param {Array<Object>} rows                 validated roster rows
  * @param {string} [defaultGradeLevel]         fallback grade when row omits it
+ * @param {string} [defaultCourseCode]         fallback courseCode when row omits it
  */
-export function mergeRosterRows(studentMap, rows, defaultGradeLevel = '') {
+export function mergeRosterRows(studentMap, rows, defaultGradeLevel = '', defaultCourseCode = '') {
   for (const row of rows) {
     const existing = studentMap[row.studentId]
     if (existing) {
@@ -503,7 +530,7 @@ export function mergeRosterRows(studentMap, rows, defaultGradeLevel = '') {
       firstName: row.firstName,
       lastName: row.lastName,
       gradeLevel: rawG ? (rawG.toLowerCase().startsWith('grade') ? rawG : `Grade ${parseInt(rawG, 10) || rawG}`) : '',
-      courseCode: row.courseCode || '',
+      courseCode: row.courseCode || defaultCourseCode || '',
       parentContacts: row.parentContacts || [],
       studentEmail: row.studentEmail || '',
       custody: row.custody || '',
@@ -555,12 +582,38 @@ export function detectElementaryHomeroom(rawRows, fallbackYear) {
   }
 }
 
-export function findExistingHomeroom(classList, homeroomName, year) {
-  return classList.find(c =>
+export function findExistingHomeroom(classList, homeroomName, year, validRows = []) {
+  const exact = classList.find(c =>
     c.classType === 'elementary' &&
+    !c.archived &&
     c.year === year &&
     (c.name === homeroomName || c.courseCode === homeroomName)
-  ) || null
+  )
+  if (exact) return exact
+
+  if (!Array.isArray(validRows) || validRows.length === 0) return null
+  const csvIds = new Set(validRows.map(r => String(r.studentId).trim()).filter(Boolean))
+  if (csvIds.size === 0) return null
+
+  const threshold = Math.min(3, Math.ceil(csvIds.size / 2))
+  let bestMatch = null
+  let bestOverlap = 0
+
+  for (const c of classList) {
+    if (c.classType !== 'elementary' || c.archived || c.year !== year || !c.students) continue
+    let overlap = 0
+    for (const [id, s] of Object.entries(c.students)) {
+      if (s && !s.archived && csvIds.has(String(id).trim())) {
+        overlap++
+      }
+    }
+    if (overlap >= threshold && overlap > bestOverlap) {
+      bestOverlap = overlap
+      bestMatch = c
+    }
+  }
+
+  return bestMatch
 }
 
 /** Distinct grades (or course codes, when no grade column) among homeroom rows. */

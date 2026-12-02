@@ -993,7 +993,7 @@ function getClassSubheader(cls) {
   if (cls?.year) parts.push(cls.year)
   if (cls?.semester) parts.push(`Sem ${cls.semester}`)
   if (cls?.periodNumber) parts.push(`Period ${cls.periodNumber}`)
-  if (cls?.gradeLevel) parts.push(`Grade ${cls.gradeLevel}`)
+  if (cls?.gradeLevel) parts.push(/^grade\b/i.test(cls.gradeLevel) ? cls.gradeLevel : `Grade ${cls.gradeLevel}`)
   return parts.join(' · ')
 }
 

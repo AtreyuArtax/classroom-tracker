@@ -39,7 +39,10 @@
         </div>
       </div>
 
-      <p class="setup__dialog-body" style="margin-top: 0.5rem; color: #64748b; font-size: 0.875rem; line-height: 1.45;">
+      <p v-if="preview.existingHomeroom" class="setup__dialog-body" style="margin-top: 0.5rem; color: #64748b; font-size: 0.875rem; line-height: 1.45;">
+        Only new students will be added to <strong>{{ preview.existingHomeroom.name }}</strong> (and any previously archived students who reappear will be restored). Existing students' edits, seats, grades, notes, and your customized curriculum expectations will <strong>not</strong> be overwritten.
+      </p>
+      <p v-else class="setup__dialog-body" style="margin-top: 0.5rem; color: #64748b; font-size: 0.875rem; line-height: 1.45;">
         The following students will be added to your homeroom roster. All standard curriculum expectations for your grade will be auto-imported into each subject. You can customize, swap (to Overall Expectations / Success Criteria), or clear them anytime in <strong>Class Settings</strong>.
       </p>
 

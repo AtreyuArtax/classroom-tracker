@@ -685,16 +685,6 @@
       </div>
     </BaseModal>
 
-    <!-- ── Elementary / Roster CSV Importer Modal ─── -->
-    <BaseModal
-      :show="isElementaryImporterOpen"
-      @close="isElementaryImporterOpen = false"
-      max-width="700px"
-      title="Import Roster from CSV"
-    >
-      <ElementaryCsvImporter @imported="handleElementaryImport" />
-    </BaseModal>
-
     <!-- ── Grading System & SBAR Mastery Guide Modal ─── -->
     <BaseModal
       :show="isGradingInfoModalOpen"
@@ -869,7 +859,6 @@ import { useMessage } from '../../composables/useMessage.js'
 import BaseModal from '../BaseModal.vue'
 import AssessmentFrameworkSettings from './AssessmentFrameworkSettings.vue'
 import ElementarySubjectManager from './ElementarySubjectManager.vue'
-import ElementaryCsvImporter from './ElementaryCsvImporter.vue'
 import CrossClassConflictDialog from './CrossClassConflictDialog.vue'
 import SetupQuickJumpNav from './SetupQuickJumpNav.vue'
 import QrCodeGeneratorModal from './QrCodeGeneratorModal.vue'
@@ -1102,7 +1091,6 @@ async function saveSectionTagRename(oldTag) {
   }
 }
 
-const isElementaryImporterOpen = ref(false)
 const isGradingInfoModalOpen = ref(false)
 const isQrModalOpen = ref(false)
 
@@ -1111,16 +1099,6 @@ const isRosterExpanded = ref(localStorage.getItem('classroom_tracker_roster_expa
 function toggleRoster() {
   isRosterExpanded.value = !isRosterExpanded.value
   localStorage.setItem('classroom_tracker_roster_expanded', isRosterExpanded.value ? 'true' : 'false')
-}
-
-async function handleElementaryImport({ students: importedStudents, subjects: importedSubjects }) {
-  if (!activeClass.value) return
-  await importRoster(importedStudents)
-  if (activeClass.value.classType === 'elementary' && importedSubjects && importedSubjects.length > 0) {
-    await updateActiveClass({ subjects: importedSubjects })
-  }
-  isElementaryImporterOpen.value = false
-  await alert(`Successfully imported ${importedStudents.length} students into ${activeClass.value.name}!`)
 }
 
 // Local copy of class name to prevent resetting mid-type

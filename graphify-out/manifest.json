@@ -240,8 +240,8 @@
     "semantic_hash": ""
   },
   "src/composables/useClassroom.js": {
-    "mtime": 1796224319.2474942,
-    "ast_hash": "709c73ae7723e035a8f77917654bda77",
+    "mtime": 1796226018.38487,
+    "ast_hash": "f5b299c50fd87405d3e1be4e4a66c218",
     "semantic_hash": ""
   },
   "src/composables/useGradebook.js": {
@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   "src/db/classService.js": {
-    "mtime": 1796224312.835434,
-    "ast_hash": "12f38374fef7fa14f654e93e605dddd9",
+    "mtime": 1796226026.5530143,
+    "ast_hash": "120e55e8714be0ec12bb8db2a9ed3aaa",
     "semantic_hash": ""
   },
   "src/db/eventService.js": {
@@ -345,8 +345,8 @@
     "semantic_hash": ""
   },
   "src/views/Reports.vue": {
-    "mtime": 1795005340.677959,
-    "ast_hash": "3e2d14f3764d633ee42a69a1e755c5dc",
+    "mtime": 1796226069.0366566,
+    "ast_hash": "e6bbcae53bfb8d667663d668a0d7a721",
     "semantic_hash": ""
   },
   "src/views/ScanStation.vue": {
@@ -440,8 +440,8 @@
     "semantic_hash": ""
   },
   "src/components/setup/ClassLogisticsSettings.vue": {
-    "mtime": 1791136557.4573855,
-    "ast_hash": "8fc23f5c76b50e181bb302c2ac244744",
+    "mtime": 1796225979.5502496,
+    "ast_hash": "9f7745df0e85f896ef0ac1993990c19b",
     "semantic_hash": ""
   },
   "src/components/setup/DatabaseMaintenanceSettings.vue": {
@@ -480,8 +480,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsBatchPrintModal.vue": {
-    "mtime": 1795461787.4016554,
-    "ast_hash": "584a78b41a005debb9db8036dc7a77b8",
+    "mtime": 1796226067.280347,
+    "ast_hash": "96526345de648c2b095e82ea38c2c1ee",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsClassOverview.vue": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/PrintExpectationsModal.vue": {
-    "mtime": 1791118378.6586535,
-    "ast_hash": "22642e67825efcae7043f9813e61ee8f",
+    "mtime": 1796226065.0132039,
+    "ast_hash": "6c9e81410c493d36ab78297048abcb5e",
     "semantic_hash": ""
   },
   "src/components/reports/PrintCalendarModal.vue": {
@@ -592,11 +592,6 @@
   "src/components/grades/GradesAnalyticsPanelSBAR.vue": {
     "mtime": 1790263788.5653303,
     "ast_hash": "29dfaeedc401d116b8ccfd02ffea4231",
-    "semantic_hash": ""
-  },
-  "src/components/setup/ElementaryCsvImporter.vue": {
-    "mtime": 1788795756.83708,
-    "ast_hash": "80ce6794b6f95875e46ce049067a6291",
     "semantic_hash": ""
   },
   "src/components/setup/ElementarySubjectManager.vue": {
@@ -995,8 +990,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/PrintSeatingChartModal.vue": {
-    "mtime": 1791118391.391098,
-    "ast_hash": "cd830fd45a0ea0abd2c87cfb7d731c71",
+    "mtime": 1796226062.8690534,
+    "ast_hash": "b0a251091e545a3bd246e61dcffbf5c5",
     "semantic_hash": ""
   },
   "src/components/photos/PhotoBatchImportModal.vue": {
@@ -1545,8 +1540,8 @@
     "semantic_hash": ""
   },
   "src/components/setup/ElementaryImportPreviewDialog.vue": {
-    "mtime": 1791135307.0210369,
-    "ast_hash": "339a1c913a0f382ce5991908b74d1ffb",
+    "mtime": 1796226043.4643981,
+    "ast_hash": "033fdaa14eea07aad98d046677391742",
     "semantic_hash": ""
   },
   "src/components/setup/ImportSummaryDialog.vue": {
@@ -1560,8 +1555,8 @@
     "semantic_hash": ""
   },
   "src/components/setup/RosterImportFlow.vue": {
-    "mtime": 1791136557.457692,
-    "ast_hash": "de9f64987171c2de980446dd27c3fb67",
+    "mtime": 1796226061.6346276,
+    "ast_hash": "906c83700e76f3f0463c8a191490658a",
     "semantic_hash": ""
   },
   "src/components/setup/RosterReconciliationDialog.vue": {
@@ -1590,8 +1585,8 @@
     "semantic_hash": ""
   },
   "src/utils/rosterCsvImport.js": {
-    "mtime": 1796224302.820864,
-    "ast_hash": "4c232370fa71786e1b6960d047a0d4fc",
+    "mtime": 1796226006.6766987,
+    "ast_hash": "b0b0fb8abfc27e77f3a15aabdeb84377",
     "semantic_hash": ""
   },
   "src/components/setup/AppPreferencesSettings.vue": {

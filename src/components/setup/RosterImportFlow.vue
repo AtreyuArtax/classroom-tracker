@@ -11,8 +11,8 @@
   <RosterReconciliationDialog
     v-if="reconciliationItems"
     :items="reconciliationItems"
-    @confirm="executeBulkImport(reconciliationItems, true)"
-    @cancel="reconciliationItems = null"
+    @confirm="confirmReconciliation"
+    @cancel="cancelReconciliation"
   />
 
   <ElementaryImportPreviewDialog
@@ -61,6 +61,7 @@ import {
   addMissingPeriodTimes,
   groupRosterRows,
   buildReconciliationItems,
+  buildElementaryReconciliationItem,
   buildBulkImportSummary,
   buildElementaryImportSummary,
   detectElementaryHomeroom,
@@ -88,6 +89,8 @@ const skippedRows = ref([])
 const bulkGroups = ref(null)
 const newPeriods = ref([])
 const reconciliationItems = ref(null)
+const reconciliationMode = ref('bulk')
+const elementaryPendingPreview = ref(null)
 const elementaryPreview = ref(null)
 const conflicts = ref([])
 const summary = ref(null)
@@ -125,7 +128,7 @@ async function handleParsedRows(rawRows) {
       homeroomName,
       csvYear,
       validRows,
-      existingHomeroom: findExistingHomeroom(classList.value, homeroomName, csvYear)
+      existingHomeroom: findExistingHomeroom(classList.value, homeroomName, csvYear, validRows)
     }
     return
   }
@@ -145,10 +148,28 @@ async function confirmBulkImport() {
 
   const { items, anyMissing } = buildReconciliationItems(selected, classList.value)
   if (anyMissing) {
+    reconciliationMode.value = 'bulk'
     reconciliationItems.value = items
   } else {
     await executeBulkImport(items, false)
   }
+}
+
+async function confirmReconciliation() {
+  if (reconciliationMode.value === 'elementary') {
+    const preview = elementaryPendingPreview.value
+    const toArchive = reconciliationItems.value?.[0]?.missing?.filter(m => m.selectedForArchive) || []
+    reconciliationItems.value = null
+    elementaryPendingPreview.value = null
+    if (preview) await executeElementaryImport(preview, toArchive)
+    return
+  }
+  await executeBulkImport(reconciliationItems.value, true)
+}
+
+function cancelReconciliation() {
+  reconciliationItems.value = null
+  elementaryPendingPreview.value = null
 }
 
 async function executeBulkImport(items, archiveMissing) {
@@ -183,8 +204,25 @@ async function executeBulkImport(items, archiveMissing) {
 // ── Elementary: homeroom import ──────────────────────────────────────────────
 
 async function confirmElementaryImport() {
-  const { homeroomName, csvYear, validRows, existingHomeroom } = elementaryPreview.value
+  const preview = elementaryPreview.value
   elementaryPreview.value = null
+  if (!preview) return
+
+  if (preview.existingHomeroom) {
+    const item = buildElementaryReconciliationItem(preview.existingHomeroom, preview.validRows)
+    if (item.missing.length > 0) {
+      elementaryPendingPreview.value = preview
+      reconciliationMode.value = 'elementary'
+      reconciliationItems.value = [item]
+      return
+    }
+  }
+
+  await executeElementaryImport(preview, [])
+}
+
+async function executeElementaryImport(preview, toArchive = []) {
+  const { homeroomName, csvYear, validRows, existingHomeroom } = preview
 
   // Snapshot the roster before importRoster mutates it, so the summary can tell added from kept
   const existingStudents = Object.fromEntries(
@@ -213,13 +251,26 @@ async function confirmElementaryImport() {
       })
     }
     result = await importRoster(validRows)
+    if (existingHomeroom && toArchive.length > 0) {
+      for (const m of toArchive) {
+        await archiveStudentInClass(existingHomeroom.classId, m.studentId)
+      }
+      await reloadClasses()
+    }
   } catch (err) {
     console.error('[RosterImportFlow] Homeroom import failed:', err)
     await alert(`The import did not finish: ${err.message}`, 'Import Failed')
     return
   }
 
-  pendingElementary = { homeroomName, isNew: !existingHomeroom, validRows, existingStudents, conflicts: result.crossClassConflicts }
+  pendingElementary = {
+    homeroomName: existingHomeroom ? existingHomeroom.name : homeroomName,
+    isNew: !existingHomeroom,
+    validRows,
+    existingStudents,
+    conflicts: result.crossClassConflicts,
+    archivedNames: toArchive.map(m => m.name)
+  }
   if (result.crossClassConflicts.length > 0) {
     conflicts.value = result.crossClassConflicts
   } else {
