@@ -550,7 +550,7 @@ import { formatLocalDisplay } from '../../utils/dates.js'
 import { getEffectiveClassRecord, getUnitGradeLevel, cleanUnitName, formatUnitPillLabel, getStudentEffectiveGrade } from '../../composables/useElementary.js'
 import { activeSubjectId } from '../../composables/useClassroomState.js'
 import { UNIT_COLORS, getSectionColor } from '../../utils/gradeColors.js'
-import { isCohortMatch } from '../../utils/gradeCalc.js'
+import { isCohortMatch, getStudentCohortTag, filterRosterForAssessment } from '../../utils/gradeCalc.js'
 import TestDayWarning from '../TestDayWarning.vue'
 
 const props = defineProps({
@@ -637,10 +637,7 @@ function isExpectationApplicableToStudent(exp, student) {
   if (!exp || !student) return true
   const expCohort = exp.gradeLevel || exp.courseCode
   if (!expCohort || String(expCohort).toLowerCase() === 'all') return true
-  const isElem = activeClassRecord.value?.classType === 'elementary'
-  const studentCohort = isElem 
-    ? (getStudentEffectiveGrade(student, activeSubjectId.value) || student.gradeLevel)
-    : (student.courseCode || student.gradeLevel)
+  const studentCohort = getStudentCohortTag(student, activeClassRecord.value, activeSubjectId.value)
   if (!studentCohort) return true
   return isCohortMatch(expCohort, studentCohort)
 }
@@ -654,20 +651,7 @@ function getAssessmentTargetRoster(ast) {
   if (!ast) return allStudents
 
   const aGrade = getAssessmentGradeLevel(ast)
-  if (aGrade) {
-    const isElem = activeClassRecord.value?.classType === 'elementary'
-    const matchingStudents = allStudents.filter(s => {
-      const sCohort = isElem 
-        ? (getStudentEffectiveGrade(s, activeSubjectId.value) || s.gradeLevel)
-        : (s.courseCode || s.gradeLevel)
-      return !sCohort || isCohortMatch(aGrade, sCohort)
-    })
-    if (matchingStudents.length > 0) {
-      return matchingStudents
-    }
-  }
-
-  return allStudents
+  return filterRosterForAssessment(allStudents, activeClassRecord.value, ast, activeSubjectId.value, aGrade)
 }
 
 function getAssessmentStats(astId) {

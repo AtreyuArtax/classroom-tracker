@@ -167,8 +167,7 @@ import { ref, computed, nextTick } from 'vue'
 import { BookOpen, Printer, X, Activity } from 'lucide-vue-next'
 import { usePrintOptions, executePrint } from '../../composables/usePrintOptions.js'
 import { calculateSBARExpectationMastery, getSBARLevelBadge } from '../../utils/gradeCalcSBAR.js'
-import { isCohortMatch } from '../../utils/gradeCalc.js'
-import { getStudentEffectiveGrade } from '../../composables/useElementary.js'
+import { isStudentMatchingCohortFilter } from '../../utils/gradeCalc.js'
 import { schoolName } from '../../composables/useClassroomState.js'
 
 const props = defineProps({
@@ -241,10 +240,7 @@ const unitsData = computed(() => {
       const st = studentsMap[studentId]
       if (st && st.archived) return
       if (selectedCohort.value && selectedCohort.value !== 'all' && st) {
-        const tag = isElem
-          ? (getStudentEffectiveGrade(st, props.reportClass?.activeSubjectId) || st.gradeLevel)
-          : st.courseCode
-        if (!isCohortMatch(tag, selectedCohort.value)) return
+        if (!isStudentMatchingCohortFilter(st, props.reportClass, selectedCohort.value, props.reportClass?.activeSubjectId)) return
       }
 
       Object.entries(studentExpMap).forEach(([expCode, mObj]) => {
@@ -261,10 +257,7 @@ const unitsData = computed(() => {
       const st = studentsMap[studentId]
       if (st && st.archived) return
       if (selectedCohort.value && selectedCohort.value !== 'all' && st) {
-        const tag = isElem
-          ? (getStudentEffectiveGrade(st, props.reportClass?.activeSubjectId) || st.gradeLevel)
-          : st.courseCode
-        if (!isCohortMatch(tag, selectedCohort.value)) return
+        if (!isStudentMatchingCohortFilter(st, props.reportClass, selectedCohort.value, props.reportClass?.activeSubjectId)) return
       }
 
       Object.entries(studentGradeObj.assessmentGrades).forEach(([assId, markObj]) => {

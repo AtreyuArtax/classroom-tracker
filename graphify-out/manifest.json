@@ -245,8 +245,8 @@
     "semantic_hash": ""
   },
   "src/composables/useGradebook.js": {
-    "mtime": 1792698136.9768696,
-    "ast_hash": "a8bcde239b824c76d363d57c1c401560",
+    "mtime": 1796228017.7712977,
+    "ast_hash": "4d8b1bd1abb34737ab0e66ea440c409b",
     "semantic_hash": ""
   },
   "src/composables/useKeyboardWedge.js": {
@@ -345,8 +345,8 @@
     "semantic_hash": ""
   },
   "src/views/Reports.vue": {
-    "mtime": 1796226069.0366566,
-    "ast_hash": "e6bbcae53bfb8d667663d668a0d7a721",
+    "mtime": 1796228041.7013886,
+    "ast_hash": "7502dd734eaaaa9cb7af967409734e71",
     "semantic_hash": ""
   },
   "src/views/ScanStation.vue": {
@@ -480,8 +480,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsBatchPrintModal.vue": {
-    "mtime": 1796226067.280347,
-    "ast_hash": "96526345de648c2b095e82ea38c2c1ee",
+    "mtime": 1796228039.387668,
+    "ast_hash": "d0999215cbf6c788b21838437566d072",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsClassOverview.vue": {
@@ -495,8 +495,8 @@
     "semantic_hash": ""
   },
   "src/components/grades/GradesAssessmentDetailView.vue": {
-    "mtime": 1796224336.3770044,
-    "ast_hash": "3a707e8d52c60cc4d2cf10725c6a1ca7",
+    "mtime": 1796228015.7348437,
+    "ast_hash": "6c9a644d2df1ba7081f599f2b889c1ac",
     "semantic_hash": ""
   },
   "src/components/grades/GradesContextMenu.vue": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/PrintExpectationsModal.vue": {
-    "mtime": 1796226065.0132039,
-    "ast_hash": "6c9e81410c493d36ab78297048abcb5e",
+    "mtime": 1796228037.0935452,
+    "ast_hash": "e5b11d6a727ea283813846afff18de69",
     "semantic_hash": ""
   },
   "src/components/reports/PrintCalendarModal.vue": {
@@ -570,13 +570,13 @@
     "semantic_hash": ""
   },
   "src/components/grades/GradesAssessmentDetailSBAR.vue": {
-    "mtime": 1796224329.3053765,
-    "ast_hash": "780c0ba050dcb3d160dd7bd9222fadb9",
+    "mtime": 1796228013.3437064,
+    "ast_hash": "54dca0ea60b1d2d0c6bc4f744b7243d2",
     "semantic_hash": ""
   },
   "src/components/grades/GradesGridSBAR.vue": {
-    "mtime": 1792677580.4968336,
-    "ast_hash": "6fe87415236cbe2f26e4d19287ac774b",
+    "mtime": 1796228011.3595157,
+    "ast_hash": "32d3313ecb722a228622b06680038583",
     "semantic_hash": ""
   },
   "src/db/gradebook/gradeCalcSBAR.js": {
@@ -745,8 +745,8 @@
     "semantic_hash": ""
   },
   "src/composables/usePrintOptions.js": {
-    "mtime": 1788313659.7237325,
-    "ast_hash": "74f5410b3e955098e2fd99f25e1c5742",
+    "mtime": 1796228034.3430235,
+    "ast_hash": "cb563dbe9063d1843ad080684c51ec6e",
     "semantic_hash": ""
   },
   "new_expectations/ontario-sch3u-success-criteria.json": {
@@ -1400,8 +1400,8 @@
     "semantic_hash": ""
   },
   "src/utils/gradeCalc.js": {
-    "mtime": 1792888676.825933,
-    "ast_hash": "c2fc04ded5c9859494d61cea666ddbec",
+    "mtime": 1796227983.7400706,
+    "ast_hash": "72a09ecd957c012a763c449321f3ad29",
     "semantic_hash": ""
   },
   "src/utils/gradeCalcSBAR.js": {
@@ -1927,6 +1927,11 @@
   "src/utils/studentMindset.js": {
     "mtime": 1795461722.7120855,
     "ast_hash": "0036ede78578181ad67178da02668058",
+    "semantic_hash": ""
+  },
+  "src/test_cohort_filtering.js": {
+    "mtime": 1796228054.5329635,
+    "ast_hash": "568d7fcca4e058af08ce010aefdf2bbb",
     "semantic_hash": ""
   }
 }

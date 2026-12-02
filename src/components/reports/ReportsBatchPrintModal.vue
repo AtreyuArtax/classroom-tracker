@@ -178,8 +178,7 @@ import { Printer, X, Activity } from 'lucide-vue-next'
 import ProgressReport from '../dossier/ProgressReport.vue'
 import { loadGradebook } from '../../composables/useGradebook.js'
 import { usePrintOptions, executePrint } from '../../composables/usePrintOptions.js'
-import { isCohortMatch } from '../../utils/gradeCalc.js'
-import { getStudentEffectiveGrade } from '../../composables/useElementary.js'
+import { isStudentMatchingCohortFilter } from '../../utils/gradeCalc.js'
 
 const props = defineProps({
   show: { type: Boolean, default: false },
@@ -199,13 +198,9 @@ const cohortOptionsOnly = computed(() => {
 })
 
 function countForCohort(cohortTag) {
-  const isElem = isElementary.value
-  return props.sidebarStudents.filter(s => {
-    const tag = isElem
-      ? (getStudentEffectiveGrade(s, props.reportClass?.activeSubjectId) || s.gradeLevel)
-      : s.courseCode
-    return isCohortMatch(tag, cohortTag)
-  }).length
+  return props.sidebarStudents.filter(s =>
+    isStudentMatchingCohortFilter(s, props.reportClass, cohortTag, props.reportClass?.activeSubjectId)
+  ).length
 }
 
 const filteredBatchStudents = computed(() => {

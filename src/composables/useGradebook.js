@@ -12,7 +12,7 @@ import { getGlobalMilestones, getGradeBuckets, saveGlobalMilestones, saveGradeBu
 import { useUndo } from './useUndo.js'
 import { activeClass, activeSubjectId, selectedYear, selectedSemester, academicTerms, activeClassRecord, syncStudentAcrossRefs, notifyGradeMutated } from './useClassroomState.js'
 import { getEffectiveClassRecord, getStudentEffectiveGrade, getUnitGradeLevel, ensureIEPPresetsForClass, autoPopulateAllElementarySubjects, filterAssessmentsForSubject } from './useElementary.js'
-import { isCohortMatch } from '../utils/gradeCalc.js'
+import { isCohortMatch, getStudentCohortTag, getAssessmentCohortTag, isStudentMatchingCohortFilter } from '../utils/gradeCalc.js'
 import { formatLocalDate, getSchoolYearFromDate } from '../utils/dates.js'
 
 const { push: pushUndo } = useUndo()
@@ -138,27 +138,10 @@ export const availableGradeFilters = computed(() => availableSubCohorts.value)
  * Check if a student belongs to the active sub-cohort filter
  */
 export function isStudentInSubCohort(student, filterVal = activeSubCohortFilter.value, classType = activeClassRecord.value?.classType) {
-  if (!filterVal || String(filterVal).toLowerCase() === 'all') return true
-  if (!student) return false
-  const isElem = classType === 'elementary'
-  const curSubId = activeClassRecord.value?.activeSubjectId
-
-  let baseGrade = isElem 
-    ? getStudentEffectiveGrade(student, curSubId)
-    : (student.courseCode || student.gradeLevel || '')
-  if (!baseGrade) return false
-  baseGrade = baseGrade.trim()
-
-  const hasIEPForSubject = isElem && Boolean(student.accommodations?.modifiedSubjectGrades?.[curSubId])
-  const fullStudentTag = hasIEPForSubject ? `${baseGrade} (IEP)` : baseGrade
-
-  const filterIsIEPSpecific = String(filterVal).toLowerCase().includes('(iep)')
-
-  if (filterIsIEPSpecific) {
-    return fullStudentTag.toLowerCase() === String(filterVal).trim().toLowerCase()
-  }
-
-  return isCohortMatch(baseGrade, filterVal) || isCohortMatch(fullStudentTag, filterVal)
+  return isStudentMatchingCohortFilter(student, {
+    classType,
+    activeSubjectId: activeClassRecord.value?.activeSubjectId
+  }, filterVal)
 }
 
 
@@ -168,10 +151,8 @@ export function isStudentInSubCohort(student, filterVal = activeSubCohortFilter.
 export function isAssessmentInSubCohort(assessment, filterVal = activeSubCohortFilter.value, classType = activeClassRecord.value?.classType) {
   if (!filterVal || String(filterVal).toLowerCase() === 'all') return true
   if (!assessment) return true
-  const tag = classType === 'elementary'
-    ? (assessment.gradeLevel || assessment.targetCourseCode)
-    : (assessment.targetCourseCode || assessment.gradeLevel)
-  if (!tag || String(tag).toLowerCase() === 'all') return true
+  const tag = getAssessmentCohortTag(assessment, { classType })
+  if (!tag) return true
   return isCohortMatch(tag, filterVal)
 }
 
@@ -180,16 +161,13 @@ export function isAssessmentInSubCohort(assessment, filterVal = activeSubCohortF
  */
 export function isAssessmentApplicableToStudent(assessment, student, classType = activeClassRecord.value?.classType) {
   if (!assessment) return true
-  const isElem = classType === 'elementary'
-  const aTag = isElem 
-    ? (assessment.gradeLevel || assessment.targetCourseCode)
-    : (assessment.targetCourseCode || assessment.gradeLevel)
-  if (!aTag || aTag.toLowerCase() === 'all') return true
+  const aTag = getAssessmentCohortTag(assessment, { classType })
+  if (!aTag) return true
   if (!student) return true
-  const curSubId = activeClassRecord.value?.activeSubjectId
-  const sTag = isElem 
-    ? getStudentEffectiveGrade(student, curSubId)
-    : (student.courseCode || student.gradeLevel)
+  const sTag = getStudentCohortTag(student, {
+    classType,
+    activeSubjectId: activeClassRecord.value?.activeSubjectId
+  })
   if (!sTag) return true
   return isCohortMatch(aTag, sTag)
 }

@@ -587,6 +587,70 @@ export function isCohortMatch(targetTag, studentCohort) {
 }
 
 /**
+ * Resolves a student's canonical cohort tag for a class (and optional elementary subject).
+ * Elementary: per-subject IEP modified grade -> student gradeLevel.
+ * Secondary: student courseCode -> student gradeLevel.
+ */
+export function getStudentCohortTag(student, classRecord, subjectId = null) {
+  if (!student) return ''
+  if (classRecord?.classType === 'elementary') {
+    const subId = subjectId || classRecord?.activeSubjectId || null
+    return (subId && student.accommodations?.modifiedSubjectGrades?.[subId]) || student.gradeLevel || ''
+  }
+  return student.courseCode || student.gradeLevel || ''
+}
+
+/**
+ * Resolves an assessment's target cohort tag, normalizing 'all' to ''.
+ */
+export function getAssessmentCohortTag(assessment, classRecord) {
+  if (!assessment) return ''
+  const isElem = classRecord?.classType === 'elementary'
+  const raw = isElem
+    ? (assessment.gradeLevel || assessment.targetCourseCode)
+    : (assessment.targetCourseCode || assessment.gradeLevel)
+  if (!raw || String(raw).trim().toLowerCase() === 'all') return ''
+  return String(raw).trim()
+}
+
+/**
+ * Filters a class roster to the students applicable for an assessment.
+ * Always keeps students whose cohort tag is unset so nobody silently disappears.
+ */
+export function filterRosterForAssessment(roster, classRecord, assessment, subjectId = null, targetOverride = null) {
+  if (!Array.isArray(roster) || roster.length === 0) return []
+  const rawTarget = targetOverride != null ? targetOverride : getAssessmentCohortTag(assessment, classRecord)
+  const target = (rawTarget && String(rawTarget).trim().toLowerCase() !== 'all') ? String(rawTarget).trim() : ''
+  if (!target) return roster
+  const filtered = roster.filter(s => {
+    const sCohort = getStudentCohortTag(s, classRecord, subjectId)
+    return !sCohort || isCohortMatch(target, sCohort)
+  })
+  return filtered.length > 0 ? filtered : roster
+}
+
+/**
+ * Checks whether a student matches an explicit UI cohort filter pill
+ * (e.g. 'all', 'Grade 7', 'Grade 6 (IEP)', 'SPH4U').
+ */
+export function isStudentMatchingCohortFilter(student, classRecord, cohortFilter, subjectId = null) {
+  if (!cohortFilter || String(cohortFilter).trim().toLowerCase() === 'all') return true
+  if (!student) return false
+  const baseTag = String(getStudentCohortTag(student, classRecord, subjectId) || '').trim()
+  if (!baseTag) return false
+
+  const isElem = classRecord?.classType === 'elementary'
+  const subId = subjectId || classRecord?.activeSubjectId || null
+  const hasIEPForSubject = isElem && Boolean(subId && student.accommodations?.modifiedSubjectGrades?.[subId])
+  const fullTag = hasIEPForSubject ? `${baseTag} (IEP)` : baseTag
+
+  if (String(cohortFilter).toLowerCase().includes('(iep)')) {
+    return fullTag.toLowerCase() === String(cohortFilter).trim().toLowerCase()
+  }
+  return isCohortMatch(baseTag, cohortFilter) || isCohortMatch(fullTag, cohortFilter)
+}
+
+/**
  * Scopes an assessments list to an active elementary subject.
  * Returns the full assessments list untouched for non-elementary classes or when no subject is scoped.
  * Uses exact parity across calculation engines:

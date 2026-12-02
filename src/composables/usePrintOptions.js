@@ -1,6 +1,5 @@
 import { ref, computed } from 'vue'
-import { isCohortMatch } from '../db/gradebook/gradeCalc.js'
-import { getStudentEffectiveGrade } from './useElementary.js'
+import { getStudentCohortTag, isStudentMatchingCohortFilter } from '../db/gradebook/gradeCalc.js'
 
 /**
  * Composable for standardized print options, sub-cohort (split class/section) extraction,
@@ -35,13 +34,10 @@ export function usePrintOptions(classRecordRef, initialCohortRef = 'all') {
     if (!cls || !cls.students) return ['all']
 
     const cohorts = new Set()
-    const isElem = isElementary.value
 
     Object.values(cls.students).forEach(st => {
       if (st.archived) return
-      const tag = isElem 
-        ? (getStudentEffectiveGrade(st, cls.activeSubjectId) || st.gradeLevel)
-        : st.courseCode
+      const tag = getStudentCohortTag(st, cls, cls?.activeSubjectId)
       if (tag && tag.trim()) cohorts.add(tag.trim())
     })
 
@@ -63,18 +59,11 @@ export function usePrintOptions(classRecordRef, initialCohortRef = 'all') {
    */
   const filterStudents = (studentsList, cohortFilter = selectedCohort.value) => {
     if (!Array.isArray(studentsList)) return []
-    const isElem = isElementary.value
     const cls = getClassRecord()
 
     return studentsList
       .filter(s => !s.archived)
-      .filter(s => {
-        if (!cohortFilter || cohortFilter === 'all') return true
-        const tag = isElem 
-          ? (getStudentEffectiveGrade(s, cls?.activeSubjectId) || s.gradeLevel)
-          : s.courseCode
-        return isCohortMatch(tag, cohortFilter)
-      })
+      .filter(s => isStudentMatchingCohortFilter(s, cls, cohortFilter, cls?.activeSubjectId))
       .sort((a, b) => (a.lastName || '').localeCompare(b.lastName || ''))
   }
 

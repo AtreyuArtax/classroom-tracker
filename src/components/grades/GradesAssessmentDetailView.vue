@@ -447,8 +447,7 @@ import {
 } from 'lucide-vue-next'
 import { getHeatTextColor } from '../../utils/gradeColors.js'
 import { formatLocalDisplay } from '../../utils/dates.js'
-import { getGradeSmartBadge, isCohortMatch } from '../../utils/gradeCalc.js'
-import { getStudentEffectiveGrade } from '../../composables/useElementary.js'
+import { getGradeSmartBadge, filterRosterForAssessment } from '../../utils/gradeCalc.js'
 import { activeSubjectId } from '../../composables/useClassroomState.js'
 import { removeAttempt, updateAttemptComment, setPrimaryAttempt, toggleAdminChecklist, saveAdminText, enterGrade, markMissing, markExcluded, toggleAssessmentExcluded } from '../../composables/useGradebook.js'
 import { useMessage } from '../../composables/useMessage.js'
@@ -718,21 +717,7 @@ function getGradeBadgeStyle(percent) {
 }
 
 const targetCourseRoster = computed(() => {
-  const isElem = props.activeClassRecord?.classType === 'elementary'
-  const targetCode = isElem 
-    ? (props.currentAssessment?.gradeLevel || props.currentAssessment?.targetCourseCode)
-    : (props.currentAssessment?.targetCourseCode || props.currentAssessment?.gradeLevel)
-
-  if (!targetCode || targetCode === 'all') {
-    return props.sortedRoster || []
-  }
-
-  return (props.sortedRoster || []).filter(s => {
-    const sTag = isElem
-      ? (getStudentEffectiveGrade(s, activeSubjectId.value) || s.gradeLevel || s.courseCode)
-      : (s.courseCode || s.gradeLevel)
-    return !sTag || isCohortMatch(targetCode, sTag)
-  })
+  return filterRosterForAssessment(props.sortedRoster || [], props.activeClassRecord, props.currentAssessment, activeSubjectId.value)
 })
 
 const levelBreakdown = computed(() => {
