@@ -2,12 +2,13 @@
   <BaseModal
     :show="show"
     title="Log Assigned Duty"
-    maxWidth="560px"
+    maxWidth="820px"
+    compact
     @close="$emit('close')"
   >
     <form @submit.prevent="handleSubmit" class="add-duty-form">
       
-      <!-- Duty Selector -->
+      <!-- Duty Selector & Week / Start Date -->
       <div class="add-duty-form__group">
         <label class="add-duty-form__label" for="duty-type-select">Duty Type</label>
         <select
@@ -28,7 +29,6 @@
         </select>
       </div>
 
-      <!-- Week / Start Date & Quick Week Range -->
       <div class="add-duty-form__group">
         <div class="add-duty-form__label-row">
           <label class="add-duty-form__label" for="duty-start-date">Week of / Start Date</label>
@@ -45,7 +45,7 @@
       </div>
 
       <!-- Days on Duty Selector -->
-      <div class="add-duty-form__group">
+      <div class="add-duty-form__group add-duty-form__full">
         <div class="add-duty-form__days-header">
           <label class="add-duty-form__label">
             Days on Duty ({{ selectedDays.length }} {{ selectedDays.length === 1 ? 'day' : 'days' }})
@@ -77,19 +77,9 @@
         </div>
       </div>
 
-      <!-- Preview of dates -->
-      <div v-if="datePreviewText" class="add-duty-form__preview-pill">
-        <CalendarDays :size="14" />
-        <span>{{ datePreviewText }}</span>
-      </div>
-      <div v-else class="add-duty-form__preview-pill add-duty-form__preview-pill--muted">
-        <CalendarDays :size="14" />
-        <span>No days selected — click a day button above (Mon–Fri) to schedule</span>
-      </div>
-
-      <!-- Duration & Time -->
+      <!-- Duration & Time | Location / Room -->
       <div class="add-duty-form__row">
-        <div class="add-duty-form__group" style="flex: 1;">
+        <div class="add-duty-form__group" style="flex: 1; min-width: 0;">
           <label class="add-duty-form__label" for="duty-duration">Duration (Per Day)</label>
           <div class="add-duty-form__unit-input">
             <input
@@ -105,7 +95,7 @@
           </div>
         </div>
 
-        <div class="add-duty-form__group" style="flex: 1;">
+        <div class="add-duty-form__group" style="flex: 1; min-width: 0;">
           <label class="add-duty-form__label" for="duty-time">Time Slot (Optional)</label>
           <input
             id="duty-time"
@@ -117,8 +107,19 @@
         </div>
       </div>
 
+      <div class="add-duty-form__group">
+        <label class="add-duty-form__label" for="duty-location">Location / Room (Optional)</label>
+        <input
+          id="duty-location"
+          v-model="form.location"
+          type="text"
+          class="setup__input"
+          placeholder="e.g. Rm 151, Gym, 252, Bus Loop"
+        />
+      </div>
+
       <!-- Preset Start Times -->
-      <div v-if="selectedDutyPresetTimes.length > 0" class="add-duty-form__preset-times">
+      <div v-if="selectedDutyPresetTimes.length > 0" class="add-duty-form__preset-times add-duty-form__full">
         <span class="add-duty-form__preset-label">Preset Times</span>
         <div class="add-duty-form__preset-pills" role="group" aria-label="Preset start times">
           <button
@@ -134,26 +135,8 @@
         </div>
       </div>
 
-      <!-- Total minutes pill -->
-      <div class="add-duty-form__summary-pill">
-        <span>Total Duty Time to Log:</span>
-        <strong>{{ totalMinutesCalculated }} minutes</strong>
-      </div>
-
-      <!-- Location / Room -->
-      <div class="add-duty-form__group">
-        <label class="add-duty-form__label" for="duty-location">Location / Room (Optional)</label>
-        <input
-          id="duty-location"
-          v-model="form.location"
-          type="text"
-          class="setup__input"
-          placeholder="e.g. Rm 151, Gym, 252, Bus Loop"
-        />
-      </div>
-
       <!-- Additional Notes -->
-      <div class="add-duty-form__group">
+      <div class="add-duty-form__group add-duty-form__full">
         <label class="add-duty-form__label" for="duty-notes">Additional Notes (Optional)</label>
         <input
           id="duty-notes"
@@ -164,8 +147,23 @@
         />
       </div>
 
+      <!-- Combined Preview & Total Minutes Bar -->
+      <div class="add-duty-form__summary-bar add-duty-form__full">
+        <div
+          class="add-duty-form__preview-inline"
+          :class="{ 'add-duty-form__preview-inline--muted': !datePreviewText }"
+        >
+          <CalendarDays :size="14" />
+          <span>{{ datePreviewText || 'No days selected — click a day button above (Mon–Fri) to schedule' }}</span>
+        </div>
+        <div class="add-duty-form__total-inline">
+          <span>Total Duty Time to Log:</span>
+          <strong>{{ totalMinutesCalculated }} minutes</strong>
+        </div>
+      </div>
+
       <!-- Options: Emergency & Outlook Export -->
-      <div class="add-duty-form__checkboxes">
+      <div class="add-duty-form__checkboxes add-duty-form__full">
         <label class="add-duty-form__checkbox-label">
           <input
             v-model="form.isEmergency"
@@ -188,7 +186,7 @@
       </div>
 
       <!-- Actions -->
-      <div class="add-duty-form__footer">
+      <div class="add-duty-form__footer add-duty-form__full">
         <button
           type="button"
           class="setup__btn-ghost"
@@ -477,15 +475,21 @@ async function handleSubmit() {
 
 <style scoped>
 .add-duty-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.add-duty-form__full {
+  grid-column: 1 / -1;
 }
 
 .add-duty-form__group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  min-width: 0;
 }
 
 .add-duty-form__label {
@@ -514,45 +518,51 @@ async function handleSubmit() {
   color: var(--text-secondary);
 }
 
-.add-duty-form__preview-pill {
+.add-duty-form__summary-bar {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: var(--bg-secondary, #f2f2f7);
-  border-radius: var(--radius-sm, 8px);
-  font-size: 0.82rem;
-  color: var(--primary, #4663ac);
-  font-weight: 500;
-}
-
-.add-duty-form__preview-pill--muted {
-  background: var(--bg-secondary, #f2f2f7);
-  color: var(--text-tertiary, #8e8e93);
-}
-
-.add-duty-form__summary-pill {
-  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
+  gap: 8px 16px;
+  padding: 9px 14px;
   background: rgba(70, 99, 172, 0.08);
   border: 1px solid rgba(70, 99, 172, 0.2);
   border-radius: var(--radius-sm, 8px);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text-primary);
 }
 
-.add-duty-form__summary-pill strong {
+.add-duty-form__preview-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--primary, #4663ac);
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+
+.add-duty-form__preview-inline--muted {
+  color: var(--text-tertiary, #8e8e93);
+}
+
+.add-duty-form__total-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.add-duty-form__total-inline strong {
+  color: var(--primary, #4663ac);
+  font-size: 0.98rem;
 }
 
 .add-duty-form__checkboxes {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding-top: 2px;
 }
 
 .add-duty-form__checkbox-label {
@@ -619,14 +629,14 @@ async function handleSubmit() {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 4px;
+  padding: 6px 4px;
   background: var(--bg-secondary, #f2f2f7);
   border: 1px solid var(--border);
   border-radius: var(--radius-md, 8px);
   cursor: pointer;
   transition: all 0.15s ease;
   user-select: none;
-  min-height: 52px;
+  min-height: 46px;
 }
 
 .add-duty-form__day-pill:hover {
@@ -676,9 +686,10 @@ body.dark-theme .add-duty-form__day-pill--active .add-duty-form__day-date {
 
 .add-duty-form__preset-times {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: -4px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
 }
 
 .add-duty-form__preset-label {
@@ -727,8 +738,19 @@ body.dark-theme .add-duty-form__day-pill--active .add-duty-form__day-date {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 8px;
-  padding-top: 14px;
+  margin-top: 2px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .add-duty-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .add-duty-form__total-inline {
+    margin-inline-start: 0;
+  }
 }
 </style>
