@@ -1,7 +1,7 @@
 # Graph Report - classroom-tracker  (2026-12-10)
 
 ## Corpus Check
-- 387 files · ~735,229 words
+- 387 files · ~735,232 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `82d8b16e`
+- Built from commit: `aacbab29`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -211,7 +211,7 @@ Nodes (14): csvContent, csvPath, groupKeys, groups, matchP2T1, matchP4, matchT1,
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05
-Nodes (45): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, isSyncActive(), syncHealth, activeSyncWarning, AddAssessmentModal (+37 more)
+Nodes (41): isSyncActive(), syncHealth, activeSyncWarning, AddAssessmentModal, checkSyncStatus(), { clear: clearUndo }, { computeSuggestedClass }, currentComponent (+33 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.08
@@ -388,8 +388,8 @@ Cohesion: 0.05
 Nodes (43): activeDates, classResults, consecLatePattern, consecPattern, customPattern, customWindowPattern, dowPattern, eightAbsEvents (+35 more)
 
 ### Community 64 - "Community 64"
-Cohesion: 0.19
-Nodes (20): customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations(), findMatchingClassesForPreset(), getCourseBlueprints(), getMergedCurriculumPresets(), initCurriculumLibrary() (+12 more)
+Cohesion: 0.17
+Nodes (21): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations() (+13 more)
 
 ### Community 72 - "Community 72"
 Cohesion: 0.16
@@ -645,8 +645,8 @@ Cohesion: 0.40
 Nodes (4): elemClass, mockClass, mockStudent, storage
 
 ### Community 174 - "Community 174"
-Cohesion: 0.09
-Nodes (23): deriveOverallPreset(), deriveSpecificPreset(), getMasterPreset(), getSuccessCriteriaPreset(), elemBlueprints, expectedCodes, g8Sci, overallCodes (+15 more)
+Cohesion: 0.12
+Nodes (17): deriveOverallPreset(), getMasterPreset(), resolveSubjectPreset(), curriculumPresets, findElementaryPreset(), findElementaryPresets(), getPresetsByPanel(), elemBlueprints (+9 more)
 
 ### Community 177 - "Community 177"
 Cohesion: 0.21
@@ -685,8 +685,8 @@ Cohesion: 0.19
 Nodes (16): buildBulkImportSummary(), buildElementaryImportSummary(), buildElementaryReconciliationItem(), cleanPeriod(), extractCourseCode(), extractGradeFromRow(), extractTerm(), extractYearFromPeriod() (+8 more)
 
 ### Community 188 - "Community 188"
-Cohesion: 0.47
-Nodes (3): curriculumPresets, findElementaryPresets(), getPresetsByPanel()
+Cohesion: 0.15
+Nodes (12): deriveSpecificPreset(), getSuccessCriteriaPreset(), useCurriculumLibrary(), allBlueprints, { customPresets }, derivedOveralls, icsBlueprint, sampleCustomCourse (+4 more)
 
 ### Community 189 - "Community 189"
 Cohesion: 0.33

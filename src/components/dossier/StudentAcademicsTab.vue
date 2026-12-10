@@ -1361,6 +1361,7 @@ async function updateGradebookNoteLocal() {
 .badge--product { background: var(--primary-light); color: var(--primary); }
 .badge--observation { background: #e0f7fa; color: #00838f; }
 .badge--conversation { background: #fce4ec; color: #c2185b; }
+.badge--other { background: #f1f5f9; color: #475569; }
 
 .impact-badge {
   padding: 2px 6px;

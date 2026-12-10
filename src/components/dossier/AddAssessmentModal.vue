@@ -137,6 +137,7 @@
                 <option value="product">Product (Test/Lab)</option>
                 <option value="observation">Observation (Practical)</option>
                 <option value="conversation">Conversation (Oral)</option>
+                <option value="other">Other (Participation/Misc)</option>
               </select>
             </div>
           </div>

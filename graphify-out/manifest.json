@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/AddAssessmentModal.vue": {
-    "mtime": 1792594477.803278,
-    "ast_hash": "fa5f737497e1e46c411a273a41139498",
+    "mtime": 1796914667.8544517,
+    "ast_hash": "f51058b568cd2e5326636c0e90d19bbc",
     "semantic_hash": ""
   },
   "src/components/dossier/AttendanceActivityReport.vue": {
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentAcademicsTab.vue": {
-    "mtime": 1796907337.5286262,
-    "ast_hash": "791dfdd0b450eb544395bc6a3cd9b17f",
+    "mtime": 1796914744.7097063,
+    "ast_hash": "c9a1deb3eae15f3cb1abc52333b243d3",
     "semantic_hash": ""
   },
   "src/components/setup/AssessmentFrameworkSettings.vue": {
