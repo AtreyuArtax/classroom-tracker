@@ -301,6 +301,7 @@ export async function calculateClassAnalytics(classRecord, assessments, grades, 
   const productAnalytics = {}
   const observationAnalytics = {}
   const conversationAnalytics = {}
+  const otherAnalytics = {}
   const assessmentBreakdowns = []
 
   const cohortStudentIdSet = new Set(studentIds)
@@ -331,6 +332,7 @@ export async function calculateClassAnalytics(classRecord, assessments, grades, 
 
       if (a.assessmentType === 'observation') observationAnalytics[a.assessmentId] = stats
       else if (a.assessmentType === 'conversation') conversationAnalytics[a.assessmentId] = stats
+      else if (a.assessmentType === 'other') otherAnalytics[a.assessmentId] = stats
       else productAnalytics[a.assessmentId] = stats // Default/Product
     }
   }
@@ -436,11 +438,13 @@ export async function calculateClassAnalytics(classRecord, assessments, grades, 
     productAnalytics,
     observationAnalytics,
     conversationAnalytics,
+    otherAnalytics,
     assessmentBreakdowns,
     categoryBreakdowns,
     productCount: Object.keys(productAnalytics).length,
     observationCount: Object.keys(observationAnalytics).length,
     conversationCount: Object.keys(conversationAnalytics).length,
+    otherCount: Object.keys(otherAnalytics).length,
     totalAssessmentsCount: filteredAssessments.length,
 
     // Triangulation coverage

@@ -211,7 +211,8 @@ export const newAssessment = ref({
 export const assessmentTypes = [
   { value: 'product', label: 'Product' },
   { value: 'conversation', label: 'Conversation' },
-  { value: 'observation', label: 'Observation' }
+  { value: 'observation', label: 'Observation' },
+  { value: 'other', label: 'Other' }
 ]
 
 export const sortedUnits = computed(() => {

@@ -711,6 +711,7 @@
 .type-badge--product { background: rgba(59, 130, 246, 0.12); color: #2563eb; }
 .type-badge--observation { background: rgba(6, 182, 212, 0.12); color: #0891b2; }
 .type-badge--conversation { background: rgba(236, 72, 153, 0.12); color: #db2777; }
+.type-badge--other { background: rgba(100, 116, 139, 0.12); color: #475569; }
 
 .purpose-badge {
   font-size: 0.62rem;

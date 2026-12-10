@@ -478,6 +478,13 @@
               >
                 Conversations ({{ conversationCount }})
               </button>
+              <button 
+                class="tab-btn" 
+                :class="{ 'tab-btn--active': activeAssessmentTab === 'other' }"
+                @click="activeAssessmentTab = 'other'"
+              >
+                Other ({{ otherCount }})
+              </button>
             </div>
           </div>
 
@@ -521,7 +528,7 @@
                   <td>
                     <div class="type-category-group">
                       <span class="type-pill" :class="'type-pill--' + (a.assessmentType || 'product')">
-                        {{ (a.assessmentType || 'product').slice(0, 4) }}
+                        {{ (a.assessmentType || 'product') === 'other' ? 'Other' : (a.assessmentType || 'product').slice(0, 4) }}
                       </span>
                       <span class="category-chip">{{ getCategoryName(a.categoryId) }}</span>
                     </div>
@@ -1051,6 +1058,9 @@ const observationCount = computed(() => {
 })
 const conversationCount = computed(() => {
   return (classAnalytics.value?.assessmentBreakdowns || []).filter(a => (a.assessmentType || 'product').toLowerCase() === 'conversation').length
+})
+const otherCount = computed(() => {
+  return (classAnalytics.value?.assessmentBreakdowns || []).filter(a => (a.assessmentType || 'product').toLowerCase() === 'other').length
 })
 
 // Unified Filtered Assessments

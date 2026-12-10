@@ -841,7 +841,11 @@ const orderedAssessmentsForNav = computed(() => {
 
 const evidenceMix = computed(() => {
   const mix = { product: 0, observation: 0, conversation: 0 }
-  const valid = allDossierAssessments.value.filter(a => a.score !== null)
+  const valid = allDossierAssessments.value.filter(a => {
+    if (a.score === null) return false
+    const type = (a.assessmentType || 'product').toLowerCase()
+    return type === 'product' || type === 'observation' || type === 'conversation'
+  })
   if (!valid.length) return mix
   
   valid.forEach(a => {

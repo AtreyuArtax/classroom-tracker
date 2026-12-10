@@ -625,8 +625,8 @@ const studentTrends = computed(() => {
     .filter(a => {
       if (a.purpose === 'administrative') return false
       if (a.excluded || a.target === 'individual' || a.isFormative || a.purpose === 'formative') return false
-      // If assessmentType is explicitly observation or conversation (qualitative check-in), exclude from product trend
-      if (a.assessmentType === 'observation' || a.assessmentType === 'conversation') return false
+      // If assessmentType is observation, conversation, or other, exclude from product trend
+      if (a.assessmentType === 'observation' || a.assessmentType === 'conversation' || a.assessmentType === 'other') return false
       const isSBARTask = a.categoryId === 'sbar_general' || a.isSbar || a.gradingFramework === 'sbar'
       const isSBAREligible = isSBARTask || (a.expectationIds && a.expectationIds.length > 0) || a.expectationId != null
       return isSBAR ? isSBAREligible : !isSBARTask

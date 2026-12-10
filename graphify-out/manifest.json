@@ -175,8 +175,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/ProgressReport.vue": {
-    "mtime": 1795461809.7981117,
-    "ast_hash": "909613d45cfe8d11c545251e58d59053",
+    "mtime": 1796907337.535501,
+    "ast_hash": "56b8c52a14332c625b6638ef8bdb7108",
     "semantic_hash": ""
   },
   "src/components/dossier/Student360.vue": {
@@ -245,8 +245,8 @@
     "semantic_hash": ""
   },
   "src/composables/useGradebook.js": {
-    "mtime": 1796228017.7712977,
-    "ast_hash": "4d8b1bd1abb34737ab0e66ea440c409b",
+    "mtime": 1796907328.4096537,
+    "ast_hash": "1f5deab00cf851ee8ed164e61bdcbd8e",
     "semantic_hash": ""
   },
   "src/composables/useKeyboardWedge.js": {
@@ -340,13 +340,13 @@
     "semantic_hash": ""
   },
   "src/views/Grades.vue": {
-    "mtime": 1795025213.8017948,
-    "ast_hash": "fd14d1744d876d0aaf7758f029925a9c",
+    "mtime": 1796907337.5412102,
+    "ast_hash": "da3ed4865f1868d19b1751b29865f096",
     "semantic_hash": ""
   },
   "src/views/Reports.vue": {
-    "mtime": 1796228041.7013886,
-    "ast_hash": "7502dd734eaaaa9cb7af967409734e71",
+    "mtime": 1796907337.5482047,
+    "ast_hash": "eb8e3f4ceced3a73ee947074825e8d81",
     "semantic_hash": ""
   },
   "src/views/ScanStation.vue": {
@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "src/components/GradesAnalyticsPanel.vue": {
-    "mtime": 1795025212.4007323,
-    "ast_hash": "da3386dee0caf78b62471846fdbafc51",
+    "mtime": 1796907328.423081,
+    "ast_hash": "bd7668c44bf8f502c364700a5adf786f",
     "semantic_hash": ""
   },
   "src/components/GradesGrid.vue": {
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentAcademicsTab.vue": {
-    "mtime": 1795025203.7260926,
-    "ast_hash": "91f96eb4aeb6debff62938da0cc00de7",
+    "mtime": 1796907337.5286262,
+    "ast_hash": "791dfdd0b450eb544395bc6a3cd9b17f",
     "semantic_hash": ""
   },
   "src/components/setup/AssessmentFrameworkSettings.vue": {
@@ -550,8 +550,8 @@
     "semantic_hash": ""
   },
   "src/db/gradebook/gradeAnalytics.js": {
-    "mtime": 1791990057.4411523,
-    "ast_hash": "6a70c43a052767344925f8a3f4577858",
+    "mtime": 1796907328.4165192,
+    "ast_hash": "339f62c0fa423574fbc5f4449e657cf1",
     "semantic_hash": ""
   },
   "src/db/gradebook/gradeCalc.js": {
@@ -590,8 +590,8 @@
     "semantic_hash": ""
   },
   "src/components/grades/GradesAnalyticsPanelSBAR.vue": {
-    "mtime": 1790263788.5653303,
-    "ast_hash": "29dfaeedc401d116b8ccfd02ffea4231",
+    "mtime": 1796907337.5170553,
+    "ast_hash": "a06314835d3b745adc7a9dc3a621c795",
     "semantic_hash": ""
   },
   "src/components/setup/ElementarySubjectManager.vue": {

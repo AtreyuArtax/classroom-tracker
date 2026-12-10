@@ -394,7 +394,7 @@ const studentTrends = computed(() => {
   const productAssessments = [...gbAssessments.value]
     .filter(a => {
       if (a.excluded || a.target === 'individual' || a.isFormative || a.purpose === 'formative') return false
-      if (a.assessmentType === 'observation' || a.assessmentType === 'conversation') return false
+      if (a.assessmentType === 'observation' || a.assessmentType === 'conversation' || a.assessmentType === 'other') return false
       return true
     })
     .sort((a, b) => new Date(a.date) - new Date(b.date))

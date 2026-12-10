@@ -442,7 +442,11 @@ const splitWorkColumns = computed(() => {
 
 const evidenceMix = computed(() => {
   const mix = { product: 0, observation: 0, conversation: 0 }
-  const valid = studentAssessments.value.filter(a => a.score !== null)
+  const valid = studentAssessments.value.filter(a => {
+    if (a.score === null) return false
+    const type = a.assessmentType?.toLowerCase() || 'product'
+    return type.includes('prod') || type.includes('obs') || type.includes('conv')
+  })
   if (!valid.length) return mix
   
   valid.forEach(a => {

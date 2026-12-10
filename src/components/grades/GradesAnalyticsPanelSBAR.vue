@@ -337,6 +337,13 @@
           >
             Conversations ({{ sbarAssessmentRows.filter(a => a.type === 'conversation').length }})
           </button>
+          <button 
+            class="matrix-tab" 
+            :class="{ 'matrix-tab--active': activeMatrixTab === 'other' }"
+            @click="activeMatrixTab = 'other'"
+          >
+            Other ({{ sbarAssessmentRows.filter(a => a.type === 'other').length }})
+          </button>
         </div>
       </div>
 
@@ -368,7 +375,7 @@
               <td>
                 <div class="type-purpose-group">
                   <span class="type-badge" :class="'type-badge--' + row.type">
-                    {{ row.type === 'observation' ? 'Obs' : row.type === 'conversation' ? 'Conv' : 'Prod' }}
+                    {{ row.type === 'observation' ? 'Obs' : row.type === 'conversation' ? 'Conv' : row.type === 'other' ? 'Other' : 'Prod' }}
                   </span>
                   <span class="purpose-badge" :class="'purpose-badge--' + row.purpose">
                     {{ row.purpose }}
@@ -892,7 +899,7 @@ const triangulation = computed(() => {
   asts.forEach(a => {
     if (a.assessmentType === 'observation') observationCount++
     else if (a.assessmentType === 'conversation') conversationCount++
-    else productCount++
+    else if (a.assessmentType !== 'other') productCount++
 
     if (a.isFormative || a.purpose === 'formative') formativeCount++
     else summativeCount++
