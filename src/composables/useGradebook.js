@@ -309,7 +309,7 @@ export async function loadGradebook(classRecord, targetSubjectId = null) {
     selectedStudentId.value = null
     selectedMilestone.value = null
     activeSubCohortFilter.value = 'all'
-    resetAnalyticsState()
+    resetAnalyticsState({ preserveMode: true })
   }
 
   let finalClassRecord = classRecord
@@ -348,6 +348,9 @@ export async function loadGradebook(classRecord, targetSubjectId = null) {
   // Compute student grades and stats
   await refreshGrades()
   refreshAllAssessmentStats()
+  if (analyticsMode.value) {
+    await refreshClassAnalytics()
+  }
 }
 
 /**
@@ -454,14 +457,18 @@ export async function toggleStudentFromAnalytics(studentId) {
 }
 
 /**
- * Reset analytics state when leaving the analytics panel.
+ * Reset analytics state when leaving the analytics panel or switching classes.
+ * @param {Object} [options]
+ * @param {boolean} [options.preserveMode=false] Keep analyticsMode active when switching classes.
  */
-export function resetAnalyticsState() {
+export function resetAnalyticsState({ preserveMode = false } = {}) {
   exclusionMode.value = 'none'
   distributionMode.value = 'buckets'
   analyticsEvidenceScope.value = 'all'
   classAnalytics.value = null
-  analyticsMode.value = false
+  if (!preserveMode) {
+    analyticsMode.value = false
+  }
 }
 
 /**

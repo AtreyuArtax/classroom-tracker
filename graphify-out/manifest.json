@@ -245,8 +245,8 @@
     "semantic_hash": ""
   },
   "src/composables/useGradebook.js": {
-    "mtime": 1796907328.4096537,
-    "ast_hash": "1f5deab00cf851ee8ed164e61bdcbd8e",
+    "mtime": 1796928321.3837657,
+    "ast_hash": "3e6dd036d874b8a6901c143e15387bbe",
     "semantic_hash": ""
   },
   "src/composables/useKeyboardWedge.js": {

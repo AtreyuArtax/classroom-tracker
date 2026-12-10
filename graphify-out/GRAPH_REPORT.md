@@ -1,16 +1,16 @@
 # Graph Report - classroom-tracker  (2026-12-10)
 
 ## Corpus Check
-- 387 files · ~735,232 words
+- 387 files · ~735,275 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2872 nodes · 5073 edges · 228 communities (211 shown, 17 thin omitted)
+- 2872 nodes · 5074 edges · 228 communities (211 shown, 17 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aacbab29`
+- Built from commit: `666739e6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -174,9 +174,9 @@
 3. `useMessage()` - 51 edges
 4. `_readSettings()` - 26 edges
 5. `useClassroom()` - 23 edges
-6. `calculateStudentGrade()` - 23 edges
-7. `generateReportComment()` - 23 edges
-8. `loadGradebook()` - 22 edges
+6. `loadGradebook()` - 23 edges
+7. `calculateStudentGrade()` - 23 edges
+8. `generateReportComment()` - 23 edges
 9. `calculateSBARExpectationMastery()` - 19 edges
 10. `calculateSBARStudentOverallMastery()` - 19 edges
 
@@ -203,7 +203,7 @@ Nodes (42): archivedRoster, dismissedSuggestions, dismissSuggestion(), filteredA
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
-Nodes (43): notifyGradeMutated(), getUnitGradeLevel(), addAssessment(), adjustStudentGrade(), analyticsEvidenceScope, assessmentSortOrder, assessmentStats, assessmentTypes (+35 more)
+Nodes (48): notifyGradeMutated(), getUnitGradeLevel(), addAssessment(), adjustStudentGrade(), analyticsEvidenceScope, assessmentSortOrder, assessmentStats, assessmentTypes (+40 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.13
@@ -238,8 +238,8 @@ Cohesion: 0.07
 Nodes (27): { activeClass, teacherName, init }, auditMsg, auditReport, backupMsg, { confirm, alert }, directoryBackups, directoryScanError, directoryScanStatus (+19 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.15
-Nodes (27): codingTopic, expectedCourses, extracted, mathTool, opticsTool, opticsTopic, vanAssessment, vanResult (+19 more)
+Cohesion: 0.16
+Nodes (25): codingTopic, expectedCourses, extracted, mathTool, opticsTool, opticsTopic, vanAssessment, vanResult (+17 more)
 
 ### Community 11 - "Community 11"
 Cohesion: 0.10
@@ -334,8 +334,8 @@ Cohesion: 0.09
 Nodes (32): deleteClass(), _applyDateRange(), createSafetySnapshot(), dataUrlToBlob(), deleteEvent(), deleteSafetySnapshot(), detachEventsForDeletedExpectation(), detachEventsForDeletedUnit() (+24 more)
 
 ### Community 36 - "Community 36"
-Cohesion: 0.07
-Nodes (28): bucketChartData, categoryBreakdowns, conversationCount, observationCount, otherCount, productCount, sortedByHighSD, sortedBySD (+20 more)
+Cohesion: 0.06
+Nodes (32): bucketChartData, categoryBreakdowns, conversationCount, observationCount, otherCount, productCount, sortedByHighSD, sortedBySD (+24 more)
 
 ### Community 38 - "Community 38"
 Cohesion: 0.03
@@ -392,12 +392,12 @@ Cohesion: 0.17
 Nodes (21): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations() (+13 more)
 
 ### Community 72 - "Community 72"
-Cohesion: 0.16
-Nodes (29): ACHIEVEMENT_LEVELS, buildSecondaryBlueprintCandidate(), capitalizeFirst(), CATEGORY_NORMALIZER, computeStudentVariantSeed(), condenseTopicForNextStep(), deriveStudentProfileFocus(), formatCurriculumTopic() (+21 more)
+Cohesion: 0.15
+Nodes (31): ACHIEVEMENT_LEVELS, buildSecondaryBlueprintCandidate(), capitalizeFirst(), CATEGORY_NORMALIZER, computeStudentVariantSeed(), condenseTopicForNextStep(), deriveStudentProfileFocus(), formatCurriculumTopic() (+23 more)
 
 ### Community 78 - "Community 78"
-Cohesion: 0.12
-Nodes (15): getSeatStatus(), jumpToPrevSchoolDayFrom(), mockClassRecord, mockEvents, presentNames, prevFromMonday, prevFromSunday, prevFromWed (+7 more)
+Cohesion: 0.13
+Nodes (14): getSeatStatus(), mockClassRecord, mockEvents, presentNames, prevFromMonday, prevFromSunday, prevFromWed, result (+6 more)
 
 ### Community 79 - "Community 79"
 Cohesion: 0.24
@@ -669,8 +669,8 @@ Cohesion: 0.10
 Nodes (25): handleRfidAttendanceScan(), logAttendanceEvent(), markAllPresentToday(), masterTimestamp, { push: pushUndo }, reconcileStaleTrips(), syncLateActiveState(), syncStudentState() (+17 more)
 
 ### Community 183 - "Community 183"
-Cohesion: 0.25
-Nodes (9): clearGradebook(), loadGradebook(), refreshAllAssessmentStats(), resetAnalyticsState(), setActiveSubject(), getGlobalMilestones(), getGradeBuckets(), handleDownloadComments() (+1 more)
+Cohesion: 0.44
+Nodes (7): openAddAssessment(), jumpToPrevSchoolDayFrom(), formatLocalDate(), parseLocal(), exportGradebookToExcel(), buildDailyTrend(), buildWeeklyTrend()
 
 ### Community 185 - "Community 185"
 Cohesion: 0.12
@@ -717,8 +717,8 @@ Cohesion: 0.14
 Nodes (20): artsRes, capConverted, converted, frenchRes, level2Res, lsRes, sciRes, formatSubjectNameForComment() (+12 more)
 
 ### Community 199 - "Community 199"
-Cohesion: 0.17
-Nodes (21): openAddAssessment(), map, meetingDates, prevDay, resultCapped, resultSem1, sampleCalendar, sampleEvents (+13 more)
+Cohesion: 0.19
+Nodes (15): map, meetingDates, prevDay, resultCapped, resultSem1, sampleCalendar, sampleEvents, simulatePrevSchoolDay() (+7 more)
 
 ### Community 202 - "Community 202"
 Cohesion: 0.03
@@ -799,6 +799,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.04195804195804196 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.061224489795918366 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05660377358490566 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
