@@ -781,11 +781,16 @@ const chartDataDaysYear = computed(() => {
   }
 })
 
-// Colleagues Covered in Selected Year
-const yearColleagues = computed(() => {
+function isOnCallDuty(duty) {
+  if (!duty || duty.isSnowDay) return false
+  if (duty.isEmergency) return true
+  return /on[\s-]?call/i.test(duty.dutyName || '')
+}
+
+function extractColleaguesCovered(dutiesList) {
   const map = {}
-  for (const d of yearDuties.value) {
-    if (!d.isEmergency || !d.notes) continue
+  for (const d of dutiesList) {
+    if (!isOnCallDuty(d) || !d.notes) continue
     const text = d.notes.trim()
     const clean = text.replace(/^(on-?call|coverage|for|sub)\s+/i, '').trim()
     if (clean && clean.length > 2 && !/^\d+$/.test(clean)) {
@@ -796,7 +801,10 @@ const yearColleagues = computed(() => {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 8)
-})
+}
+
+// Colleagues Covered in Selected Year
+const yearColleagues = computed(() => extractColleaguesCovered(yearDuties.value))
 
 const yearSemesterSchedule = computed(() => {
   return getSemesterSchedule(selectedYear.value, academicTerms.value || [])
@@ -1027,21 +1035,7 @@ const careerDutyBreakdown = computed(() => {
 })
 
 // Career Colleagues Covered
-const careerColleagues = computed(() => {
-  const map = {}
-  for (const d of allDuties.value) {
-    if (!d.isEmergency || !d.notes) continue
-    const text = d.notes.trim()
-    const clean = text.replace(/^(on-?call|coverage|for|sub)\s+/i, '').trim()
-    if (clean && clean.length > 2 && !/^\d+$/.test(clean)) {
-      map[clean] = (map[clean] || 0) + 1
-    }
-  }
-  return Object.entries(map)
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 8)
-})
+const careerColleagues = computed(() => extractColleaguesCovered(allDuties.value))
 
 // Career Semester Balance
 const careerSemesterPace = computed(() => {
