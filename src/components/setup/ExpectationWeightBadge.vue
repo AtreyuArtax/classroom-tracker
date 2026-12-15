@@ -65,13 +65,13 @@ const displayLabel = computed(() => {
 const tooltipText = computed(() => {
   const w = numWeight.value
   if (w === 0) {
-    return 'Weight: 0x (Diagnostic / Formative only • Excluded from overall course mastery)'
+    return 'Weight: 0x (Diagnostic / Formative only • Excluded from overall mastery)'
   }
   if (w > 1.0) {
-    return `Weight: ${w}x (High Priority standard • Counts ${w}x toward overall course mastery)`
+    return `Weight: ${w}x (High Priority standard • Counts ${w}x toward overall mastery)`
   }
   if (w < 1.0) {
-    return `Weight: ${w}x (Minor standard • Counts ${w}x toward overall course mastery)`
+    return `Weight: ${w}x (Minor standard • Counts ${w}x toward overall mastery)`
   }
   return 'Weight: 1.0x (Standard priority)'
 })

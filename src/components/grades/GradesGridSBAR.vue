@@ -288,7 +288,7 @@
               :class="{ 'exp-code-header--active': expectationPopover?.code === exp.code }"
               :title="`Click to view connected assessments for ${exp.code}`"
               @click.stop="toggleExpectationPopover(exp, $event)"
-            >     >
+            >
               <div class="exp-code-main">
                 <span>{{ exp.code }}</span>
                 <ExpectationWeightBadge v-if="exp.weight != null && exp.weight !== 1" :weight="exp.weight" />

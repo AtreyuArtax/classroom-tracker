@@ -62,7 +62,7 @@
               :class="{ 'period-btn--active': selectedPeriod === p }"
               @click="selectedPeriod = p"
             >
-              {{ p === 'last_week' ? 'Last Week' : p === 'semester' ? 'This Semester' : p.charAt(0).toUpperCase() + p.slice(1) }}
+              {{ p === 'last_week' ? 'Last Week' : p === 'semester' ? (activeClass?.classType === 'elementary' ? 'This Year' : 'This Semester') : p.charAt(0).toUpperCase() + p.slice(1) }}
             </button>
           </div>
         </div>
@@ -499,6 +499,7 @@ import {
 import { useStudentDossier } from '../../composables/useStudentDossier.js'
 import { getStudentEffectiveGrade, getEffectiveClassRecord } from '../../composables/useElementary.js'
 import { activeSubjectId } from '../../composables/useClassroomState.js'
+import { formatLocalDisplay } from '../../utils/dates.js'
 
 const props = defineProps({
   studentId:      { type: String,  required: true },
@@ -769,7 +770,7 @@ const recentActivityFeed = computed(() => {
 function formatDateShort(dStr) {
   if (!dStr) return ''
   try {
-    return new Date(dStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    return formatLocalDisplay(dStr)
   } catch (e) {
     return dStr
   }
@@ -1185,21 +1186,16 @@ onUnmounted(() => {
 }
 
 .student-360__trends-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-shrink: 0;
   gap: 12px;
   margin-bottom: 8px;
   min-width: 0;
   width: 100%;
 }
 
-@media (max-width: 1000px) {
-  .student-360__trends-row {
-    flex-direction: column;
-  }
-}
-
 .trend-item {
-  flex: 1 1 0px;
   min-width: 0;
   width: 100%;
   overflow: hidden;
@@ -1209,6 +1205,12 @@ onUnmounted(() => {
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
+}
+
+@media (max-width: 1000px) {
+  .student-360__trends-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .trend-item__title {

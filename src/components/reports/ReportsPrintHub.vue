@@ -75,7 +75,7 @@
           </div>
           <div>
             <h3 class="print-hub__card-title">Student Progress Reports</h3>
-            <p class="print-hub__card-desc">Individual performance summaries for parent-teacher interviews or midterm updates.</p>
+            <p class="print-hub__card-desc">Individual performance summaries for parent-teacher interviews or {{ effectiveClass?.classType === 'elementary' ? 'term updates' : 'midterm updates' }}.</p>
           </div>
         </div>
         
@@ -152,8 +152,8 @@
             <Calendar :size="22" />
           </div>
           <div>
-            <h3 class="print-hub__card-title">Semester Calendar Schedule</h3>
-            <p class="print-hub__card-desc">Printable 1-page or 2-page duplex semester calendar schedule for student binders or wall posting.</p>
+            <h3 class="print-hub__card-title">{{ effectiveClass?.classType === 'elementary' ? 'School Year Calendar Schedule' : 'Semester Calendar Schedule' }}</h3>
+            <p class="print-hub__card-desc">Printable 1-page or 2-page duplex {{ effectiveClass?.classType === 'elementary' ? 'school year' : 'semester' }} calendar schedule for student binders or wall posting.</p>
           </div>
         </div>
 
@@ -267,9 +267,14 @@ const emit = defineEmits([
 ])
 
 const totalExpectationsCount = computed(() => {
-  const units = effectiveClass.value?.gradebookUnits || props.reportClass?.gradebookUnits
-  if (!units || !Array.isArray(units)) return 0
-  return units.reduce((acc, u) => acc + (u.expectations?.length || 0), 0)
+  const cls = effectiveClass.value || props.reportClass
+  const units = cls?.gradebookUnits || []
+  const unitCount = Array.isArray(units)
+    ? units.reduce((acc, u) => acc + (u.expectations?.length || 0), 0)
+    : 0
+  if (unitCount > 0) return unitCount
+  const flatExps = cls?.expectations || cls?.curriculumExpectations || []
+  return Array.isArray(flatExps) ? flatExps.length : 0
 })
 
 const totalParentEmailsCount = computed(() => {

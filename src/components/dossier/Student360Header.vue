@@ -181,7 +181,7 @@
           v-if="isSBAR"
           class="dossier-header__pill dossier-header__pill--main dossier-header__pill--clickable"
           @click="toggleShowPct()"
-          :title="`Click to toggle calculated percentage mark (${formattedGrade} for Grade 7-12 report cards)`"
+          :title="`Click to toggle calculated percentage mark (${formattedGrade})`"
         >
           <span class="dossier-header__pill-label">Overall Mastery</span>
           <span class="dossier-header__pill-val" :style="{ color: sbarBadge.color }">

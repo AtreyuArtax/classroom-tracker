@@ -760,9 +760,14 @@ function formatDateShort(d) {
 
 .footer-stats-inline {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 4px 6px;
   color: var(--print-text-muted);
+}
+
+.f-stat-inline {
+  white-space: nowrap;
 }
 
 .footer-stats-inline strong {

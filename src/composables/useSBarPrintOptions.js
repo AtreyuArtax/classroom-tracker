@@ -210,7 +210,7 @@ export function useSBarPrintOptions() {
           if (!overallGroupMap[parentCode]) {
             overallGroupMap[parentCode] = {
               code: parentCode,
-              description: exp.overallTitle || exp.strandName || exp.description || `Overall Expectation ${parentCode}`,
+              description: exp.overallTitle || exp.overallDescription || expDescMap[parentCode.toLowerCase()] || '',
               childCodes: [],
               evaluations: []
             }
@@ -229,6 +229,11 @@ export function useSBarPrintOptions() {
         })
 
         const aggregatedExpectations = Object.values(overallGroupMap).map(ov => {
+          if (!ov.description) {
+            ov.description = ov.childCodes.length === 1
+              ? (expDescMap[ov.childCodes[0].toLowerCase()] || `Overall Expectation ${ov.code}`)
+              : `Overall Expectation ${ov.code} (${ov.childCodes.join(', ')})`
+          }
           // Sort evaluations chronologically
           ov.evaluations.sort((a, b) => new Date(a.date) - new Date(b.date))
           const scores = ov.evaluations.map(e => e.score)

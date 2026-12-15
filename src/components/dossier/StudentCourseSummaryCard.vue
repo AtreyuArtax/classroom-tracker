@@ -24,7 +24,7 @@
         </div>
         <div class="summary-card__title-group">
           <div class="summary-card__title-row">
-            <span class="summary-card__title">Course Progress Summary</span>
+            <span class="summary-card__title">{{ teachingMode === 'elementary' ? 'Subject Progress Summary' : 'Course Progress Summary' }}</span>
             <div v-if="!isExpanded" class="summary-card__badges-mini">
               <span 
                 v-for="(b, idx) in summary.badges.slice(0, 4)" 
@@ -161,6 +161,7 @@ import {
   Check 
 } from 'lucide-vue-next'
 import { generateStudentCourseSummary } from '../../utils/studentSummaryGenerator.js'
+import { teachingMode } from '../../composables/useClassroomState.js'
 
 const props = defineProps({
   student:               { type: Object, required: true },

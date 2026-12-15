@@ -597,6 +597,7 @@ import { curriculumPresets } from '../../data/curriculum/index.js'
 import { useMessage } from '../../composables/useMessage.js'
 import { useUndo } from '../../composables/useUndo.js'
 import { getAllClasses, saveClass } from '../../composables/useClassroom.js'
+import { teachingMode } from '../../composables/useClassroomState.js'
 import ExpectationWeightBadge from './ExpectationWeightBadge.vue'
 import { cleanExpectationText } from '../../utils/textUtils.js'
 
@@ -611,7 +612,7 @@ const {
   resetMasterPreset
 } = useCurriculumLibrary()
 
-const activePanel = ref('secondary')
+const activePanel = ref(teachingMode.value === 'elementary' ? 'elementary' : 'secondary')
 const activeGrade = ref('all')
 const activeVariant = ref('specific')
 const searchQuery = ref('')

@@ -299,6 +299,7 @@ import {
 } from '../../composables/useLearningSkills.js'
 import { saveAs } from 'file-saver'
 import { useMessage } from '../../composables/useMessage.js'
+import { teachingMode } from '../../composables/useClassroomState.js'
 import { 
   GraduationCap, 
   UploadCloud, 
@@ -316,9 +317,16 @@ const props = defineProps({
 })
 
 const SELECTED_TERM_STORAGE_KEY = 'learning_skills_selected_term'
-const terms = LEARNING_SKILL_TERMS
+const isElementaryMode = computed(() => props.reportClass?.classType === 'elementary' || teachingMode.value === 'elementary')
+const terms = computed(() => isElementaryMode.value ? ['Progress Report', 'Term 1', 'Term 2'] : LEARNING_SKILL_TERMS)
 const storedTerm = localStorage.getItem(SELECTED_TERM_STORAGE_KEY)
-const selectedTerm = ref(terms.includes(storedTerm) ? storedTerm : 'Progress Report')
+const selectedTerm = ref(terms.value.includes(storedTerm) ? storedTerm : 'Progress Report')
+
+watch(terms, (newTerms) => {
+  if (!newTerms.includes(selectedTerm.value)) {
+    selectedTerm.value = 'Progress Report'
+  }
+})
 
 watch(selectedTerm, (term) => {
   localStorage.setItem(SELECTED_TERM_STORAGE_KEY, term)
@@ -653,23 +661,23 @@ async function copyTableToClipboard() {
 .learning-skills__table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
 .learning-skills__table th {
   position: sticky; top: 0; background: var(--bg-secondary); color: var(--text);
-  font-weight: 700; padding: 8px 8px; text-align: left; border-bottom: 2px solid var(--border); z-index: 2;
+  font-weight: 700; padding: 8px 4px; text-align: left; border-bottom: 2px solid var(--border); z-index: 2;
 }
-.th-student { min-width: 140px; }
-.th-skill { min-width: 104px; text-align: center; }
+.th-student { min-width: 110px; }
+.th-skill { min-width: 0; text-align: center; }
 .th-skill-content { display: flex; flex-direction: column; align-items: center; gap: 1px; }
 .th-skill-short { font-size: 0.72rem; font-weight: 800; color: var(--primary); }
-.th-skill-label { font-size: 0.75rem; color: var(--text); font-weight: 600; }
-.th-actions { width: 36px; }
+.th-skill-label { font-size: 0.7rem; color: var(--text); font-weight: 600; }
+.th-actions { width: 30px; }
 .learning-skills__table td {
-  padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; background: var(--surface);
+  padding: 6px 4px; border-bottom: 1px solid var(--border); vertical-align: middle; background: var(--surface);
 }
 .matrix-row:hover td { background: var(--bg-secondary); }
-.student-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.student-cell { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .student-cell__info { display: flex; flex-direction: column; min-width: 0; }
 .student-cell__name {
-  font-weight: 600; color: var(--text); font-size: 0.82rem; white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; max-width: 140px;
+  font-weight: 600; color: var(--text); font-size: 0.8rem; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 105px;
 }
 
 /* Skill Box Cell */
@@ -708,8 +716,8 @@ async function copyTableToClipboard() {
   display: inline-flex; gap: 1px; background: var(--bg-secondary); padding: 1px; border-radius: 5px; border: 1px solid var(--border);
 }
 .teacher-pill {
-  width: 22px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
-  background: transparent; border: none; border-radius: 3px; font-size: 0.72rem; font-weight: 700;
+  width: 18px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; border-radius: 3px; font-size: 0.68rem; font-weight: 700;
   color: var(--text-secondary); cursor: pointer; transition: all 0.12s ease;
 }
 .teacher-pill:hover { background: var(--surface-hover, rgba(0, 0, 0, 0.08)); color: var(--text); }

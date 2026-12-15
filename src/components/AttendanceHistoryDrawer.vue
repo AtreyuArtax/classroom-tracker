@@ -21,7 +21,7 @@
                 <History :size="18" class="header-icon" />
                 <h3 id="history-drawer-title" class="header-title">Attendance History</h3>
                 <span class="header-class-tag">
-                  {{ classRecord?.name }}<span v-if="classRecord?.periodNumber"> · P{{ classRecord.periodNumber }}</span>
+                  {{ classRecord?.name }}<span v-if="classRecord?.classType !== 'elementary' && classRecord?.periodNumber"> · P{{ classRecord.periodNumber }}</span>
                 </span>
                 <span class="header-badge-readonly">
                   <Lock :size="10" /> Read-Only

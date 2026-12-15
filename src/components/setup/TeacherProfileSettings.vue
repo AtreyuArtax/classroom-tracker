@@ -16,7 +16,7 @@
       </label>
       <label class="setup__label">
         School Name
-        <input v-model="localSchoolName" class="setup__input" placeholder="e.g. Maple High School" @blur="saveSchoolName" />
+        <input v-model="localSchoolName" class="setup__input" :placeholder="teachingMode === 'elementary' ? 'e.g. Maple Elementary School' : 'e.g. Maple High School'" @blur="saveSchoolName" />
       </label>
       <label class="setup__label">
         School Email
@@ -56,6 +56,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useClassroom } from '../../composables/useClassroom.js'
+import { teachingMode } from '../../composables/useClassroomState.js'
 
 const {
   teacherName,

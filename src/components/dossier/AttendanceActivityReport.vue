@@ -102,7 +102,7 @@
 
         <!-- Slot 6: Semester Insights & Report Legend -->
         <div class="month-box summary-panel-box">
-          <h4 class="month-title summary-panel-title">Semester Insights &amp; Guide</h4>
+          <h4 class="month-title summary-panel-title">{{ isElementary ? 'Attendance Insights & Guide' : 'Semester Insights & Guide' }}</h4>
           <div class="summary-panel-content">
             <!-- Dynamic Pattern Insights -->
             <div class="insights-container">
@@ -186,6 +186,7 @@ const events = ref([])
 const loading = ref(true)
 
 const student = computed(() => students.value[props.studentId] || {})
+const isElementary = computed(() => activeClass.value?.classType === 'elementary')
 
 // Determined semester range
 const termRange = computed(() => {

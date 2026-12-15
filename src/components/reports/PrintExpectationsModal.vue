@@ -205,7 +205,23 @@ const formattedDate = computed(() => {
 })
 
 const unitsData = computed(() => {
-  if (!props.reportClass?.gradebookUnits) return []
+  const rawUnits = props.reportClass?.gradebookUnits || []
+  const flatExps = props.reportClass?.expectations || props.reportClass?.curriculumExpectations || []
+  const hasUnitExpectations = Array.isArray(rawUnits) && rawUnits.some(u => !u.archived && u.expectations && u.expectations.length > 0)
+  if (!hasUnitExpectations && flatExps.length === 0) return []
+
+  const effectiveUnits = hasUnitExpectations
+    ? rawUnits
+    : Object.values(flatExps.reduce((acc, exp) => {
+        if (!exp?.code) return acc
+        const strandCode = exp.strand || exp.code.charAt(0).toUpperCase()
+        const uId = exp.unitId || `strand-${strandCode}`
+        if (!acc[uId]) {
+          acc[uId] = { unitId: uId, name: exp.strandName || `Strand ${strandCode}`, expectations: [] }
+        }
+        acc[uId].expectations.push(exp)
+        return acc
+      }, {}))
 
   const expScores = {}
   const expAssessmentCounts = {}
@@ -277,7 +293,7 @@ const unitsData = computed(() => {
     })
   }
 
-  return props.reportClass.gradebookUnits
+  return effectiveUnits
     .filter(u => !u.archived && u.expectations && u.expectations.length > 0)
     .map(u => {
       const expectations = (u.expectations || [])

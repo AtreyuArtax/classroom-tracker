@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/AttendanceActivityReport.vue": {
-    "mtime": 1791308728.2530313,
-    "ast_hash": "a967bd45fdb90fec6e505b51b59cb7a3",
+    "mtime": 1797351764.766615,
+    "ast_hash": "5da6b88effc8d97aeb7696e0219260de",
     "semantic_hash": ""
   },
   "src/components/dossier/DossierCategoryGrid.vue": {
@@ -180,13 +180,13 @@
     "semantic_hash": ""
   },
   "src/components/dossier/Student360.vue": {
-    "mtime": 1795462199.2410367,
-    "ast_hash": "acec855556ec6b80e56ae8c720a11433",
+    "mtime": 1797350822.9161355,
+    "ast_hash": "8a6ebaa7cfcd1dc4656613489051a108",
     "semantic_hash": ""
   },
   "src/components/dossier/Student360Header.vue": {
-    "mtime": 1790649825.7845132,
-    "ast_hash": "c37a249e9b456ebf82370b734805394e",
+    "mtime": 1797350511.3276563,
+    "ast_hash": "5388e3d9e20509b13f4276c42b5a045c",
     "semantic_hash": ""
   },
   "src/components/dossier/StudentGradeTrend.vue": {
@@ -345,8 +345,8 @@
     "semantic_hash": ""
   },
   "src/views/Reports.vue": {
-    "mtime": 1796907337.5482047,
-    "ast_hash": "eb8e3f4ceced3a73ee947074825e8d81",
+    "mtime": 1797350456.6990237,
+    "ast_hash": "ce055230916076164d70ae2655fc1aff",
     "semantic_hash": ""
   },
   "src/views/ScanStation.vue": {
@@ -470,8 +470,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/Student360PrintModal.vue": {
-    "mtime": 1795461783.9268444,
-    "ast_hash": "5095ae360c658ab76bcbc0c699c1cd29",
+    "mtime": 1797351753.3053093,
+    "ast_hash": "df87964ea530a43991fbc1d49f2b2a07",
     "semantic_hash": ""
   },
   "src/components/dossier/Student360ProfileTab.vue": {
@@ -480,8 +480,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsBatchPrintModal.vue": {
-    "mtime": 1796228039.387668,
-    "ast_hash": "d0999215cbf6c788b21838437566d072",
+    "mtime": 1797351764.753136,
+    "ast_hash": "8b1ca7544531a68b510a6365fe4e9672",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsClassOverview.vue": {
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsPrintHub.vue": {
-    "mtime": 1791555518.3201365,
-    "ast_hash": "077b99a685104df18aeb2873c72a6495",
+    "mtime": 1797351753.3366063,
+    "ast_hash": "44f29daf0c8cf8852aa590c02771fe9f",
     "semantic_hash": ""
   },
   "src/components/reports/StudentRiskScatterPlot.vue": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/PrintExpectationsModal.vue": {
-    "mtime": 1796228037.0935452,
-    "ast_hash": "e5b11d6a727ea283813846afff18de69",
+    "mtime": 1797351107.9651654,
+    "ast_hash": "da6bcef26edb79a747bb31b397dcfe69",
     "semantic_hash": ""
   },
   "src/components/reports/PrintCalendarModal.vue": {
@@ -575,8 +575,8 @@
     "semantic_hash": ""
   },
   "src/components/grades/GradesGridSBAR.vue": {
-    "mtime": 1796228011.3595157,
-    "ast_hash": "32d3313ecb722a228622b06680038583",
+    "mtime": 1797350475.2223783,
+    "ast_hash": "dc109f503e4a4bc77cd7bf966aa09702",
     "semantic_hash": ""
   },
   "src/db/gradebook/gradeCalcSBAR.js": {
@@ -590,8 +590,8 @@
     "semantic_hash": ""
   },
   "src/components/grades/GradesAnalyticsPanelSBAR.vue": {
-    "mtime": 1796907337.5170553,
-    "ast_hash": "a06314835d3b745adc7a9dc3a621c795",
+    "mtime": 1797350456.6774738,
+    "ast_hash": "f4775bb31253521b7d303b7e671464a1",
     "semantic_hash": ""
   },
   "src/components/setup/ElementarySubjectManager.vue": {
@@ -745,8 +745,8 @@
     "semantic_hash": ""
   },
   "src/composables/usePrintOptions.js": {
-    "mtime": 1796228034.3430235,
-    "ast_hash": "cb563dbe9063d1843ad080684c51ec6e",
+    "mtime": 1797351107.9796357,
+    "ast_hash": "44143280086b262bdc4ac102a7d22310",
     "semantic_hash": ""
   },
   "new_expectations/ontario-sch3u-success-criteria.json": {
@@ -790,13 +790,13 @@
     "semantic_hash": ""
   },
   "src/components/dossier/SBarProgressReport.vue": {
-    "mtime": 1795461824.9118009,
-    "ast_hash": "166d769033eada17cc296f44bdf65bad",
+    "mtime": 1797351743.1881685,
+    "ast_hash": "946ceb60257d642a9868bd17a7c37a4d",
     "semantic_hash": ""
   },
   "src/composables/useSBarPrintOptions.js": {
-    "mtime": 1788313659.7246149,
-    "ast_hash": "7f83579038dda3670d5832818f5f6fda",
+    "mtime": 1797351753.3264806,
+    "ast_hash": "0c5fa696d5e3a67adfd15b4975f6d097",
     "semantic_hash": ""
   },
   "src/data/curriculum/ontario/elementary/grade-7/ontario-g7-arts.json": {
@@ -1025,8 +1025,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsLearningSkills.vue": {
-    "mtime": 1795005342.0146441,
-    "ast_hash": "c73e413bd59ae90a04034ee5404d25f9",
+    "mtime": 1797350737.5884733,
+    "ast_hash": "37969407eb2dcf0b07e484471853c4eb",
     "semantic_hash": ""
   },
   "src/db/learningSkillsService.js": {
@@ -1210,13 +1210,13 @@
     "semantic_hash": ""
   },
   "src/components/setup/CurriculumLibraryManager.vue": {
-    "mtime": 1790256180.8084004,
-    "ast_hash": "cfadf66973edbf21838bab710a5b81bf",
+    "mtime": 1797350511.2588108,
+    "ast_hash": "91405224262441069c1f951a6477b1b5",
     "semantic_hash": ""
   },
   "src/components/setup/ExpectationWeightBadge.vue": {
-    "mtime": 1788795756.8380005,
-    "ast_hash": "403aa212035dc1fabd00fc17cb3c1ef7",
+    "mtime": 1797350511.356699,
+    "ast_hash": "e9b9af55b920be222ebb4714a6e6d159",
     "semantic_hash": ""
   },
   "src/composables/useCurriculumLibrary.js": {
@@ -1335,8 +1335,8 @@
     "semantic_hash": ""
   },
   "src/components/AttendanceHistoryDrawer.vue": {
-    "mtime": 1791308920.646082,
-    "ast_hash": "3ec7bd20623f7e3f1d56b883bee15dca",
+    "mtime": 1797350511.277636,
+    "ast_hash": "dbd4cc4176e39116a15cb4d889c81b86",
     "semantic_hash": ""
   },
   "src/test_attendance_history.js": {
@@ -1565,8 +1565,8 @@
     "semantic_hash": ""
   },
   "src/components/setup/TeacherProfileSettings.vue": {
-    "mtime": 1791148362.5009978,
-    "ast_hash": "28ba47a476580cb2b6c08b6e1b4ab65d",
+    "mtime": 1797350518.5589004,
+    "ast_hash": "edfd33e9d1929a10e679612b80ac1246",
     "semantic_hash": ""
   },
   "src/composables/useClassDeletion.js": {
@@ -1895,8 +1895,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentCourseSummaryCard.vue": {
-    "mtime": 1795462217.3853996,
-    "ast_hash": "d310815f84e111bfdd6295009239138a",
+    "mtime": 1797350532.3000524,
+    "ast_hash": "3056b3f0b8b5deca3a894384096de648",
     "semantic_hash": ""
   },
   "src/utils/studentSummaryGenerator.js": {

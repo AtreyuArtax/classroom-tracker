@@ -45,14 +45,7 @@
                 <select v-model="printConfig.expectationScope" class="setup__input" style="margin-top: 4px; padding: 6px 10px; font-size: 0.85rem;">
                   <option value="assessed">Assessed Expectations Only (Recommended)</option>
                   <option value="overall">Overall Expectations / Success Criteria</option>
-                  <option value="all">All Course Expectations</option>
-                </select>
-              </label>
-              <label class="setup__label" style="margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">
-                Layout Density
-                <select v-model="printConfig.layoutColumns" class="setup__input" style="margin-top: 4px; padding: 6px 10px; font-size: 0.85rem;">
-                  <option value="2">2-Column Grid (Compact)</option>
-                  <option value="1">Single Column (Full Width)</option>
+                  <option value="all">{{ isElementary ? 'All Subject Expectations' : 'All Course Expectations' }}</option>
                 </select>
               </label>
               <label class="print-modal__option">
@@ -121,7 +114,7 @@
 
           <div v-else class="print-modal__options" style="margin-top: 1rem;">
              <div class="print-modal__section-title">Report Content</div>
-             <p class="setup__hint">The Attendance & Activity report generates a visual 5-month grid for the current semester based on your School Calendar settings.</p>
+             <p class="setup__hint">The Attendance &amp; Activity report generates a visual 5-month grid for the {{ isElementary ? 'current school year' : 'current semester' }} based on your School Calendar settings.</p>
           </div>
 
           <div class="config-section-header" style="margin-top: 1.5rem;">
@@ -218,6 +211,8 @@ const isSystemPrinting = ref(false)
 const effectiveClass = computed(() => {
   return getEffectiveClassRecord(activeClassRecord.value, activeSubjectId.value)
 })
+
+const isElementary = computed(() => effectiveClass.value?.classType === 'elementary')
 
 const isSBAR = computed(() => {
   const fw = effectiveClass.value?.gradingFramework
@@ -371,16 +366,19 @@ async function triggerPrint() {
 
 .email-config-modal-body--with-preview {
   display: grid;
-  grid-template-columns: 350px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 20px;
-  height: min(720px, 75vh);
+  height: min(760px, 78vh);
   overflow: hidden;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 820px) {
   .email-config-modal-body--with-preview {
     grid-template-columns: 1fr;
     overflow-y: auto;
+  }
+  .email-config-modal-body--with-preview .reports__print-preview-area {
+    min-height: 440px;
   }
 }
 

@@ -46,14 +46,7 @@
                   <select v-model="printConfig.expectationScope" class="setup__input" style="margin-top: 4px; padding: 6px 10px; font-size: 0.85rem;">
                     <option value="assessed">Assessed Expectations Only (Recommended)</option>
                     <option value="overall">Overall Expectations / Success Criteria</option>
-                    <option value="all">All Course Expectations</option>
-                  </select>
-                </label>
-                <label class="setup__label" style="margin-bottom: 8px; font-weight: 600; font-size: 0.85rem;">
-                  Layout Density
-                  <select v-model="printConfig.layoutColumns" class="setup__input" style="margin-top: 4px; padding: 6px 10px; font-size: 0.85rem;">
-                    <option value="2">2-Column Grid (Compact)</option>
-                    <option value="1">Single Column (Full Width)</option>
+                    <option value="all">{{ isElementary ? 'All Subject Expectations' : 'All Course Expectations' }}</option>
                   </select>
                 </label>
                 <label class="print-modal__option">
@@ -124,13 +117,25 @@
           <!-- Live Preview Section -->
           <div v-if="showPreview" class="reports__print-preview-area">
             <header class="preview-banner">
-              <Activity :size="14" /> LIVE PREVIEW (First Student)
+              <span style="display: inline-flex; align-items: center; gap: 6px;">
+                <Activity :size="14" /> LIVE PREVIEW
+              </span>
+              <select
+                v-if="filteredBatchStudents.length > 0"
+                v-model="previewStudentId"
+                class="preview-student-select"
+                aria-label="Preview student"
+              >
+                <option v-for="s in filteredBatchStudents" :key="s.studentId" :value="s.studentId">
+                  {{ s.lastName }}, {{ s.firstName }}
+                </option>
+              </select>
             </header>
             <div class="preview-content">
               <div class="preview-content-wrapper">
                 <ProgressReport 
-                  v-if="filteredBatchStudents.length > 0"
-                  :student-id="filteredBatchStudents[0].studentId" 
+                  v-if="previewStudentId"
+                  :student-id="previewStudentId" 
                   :class-id="sidebarClassId" 
                   :config="printConfig" 
                   :is-batch="false"
@@ -209,6 +214,21 @@ const filteredBatchStudents = computed(() => {
 
 const showPreview = ref(false)
 const isSystemPrinting = ref(false)
+const selectedPreviewStudentId = ref(null)
+
+const previewStudentId = computed({
+  get: () => {
+    const list = filteredBatchStudents.value
+    if (!list.length) return null
+    if (selectedPreviewStudentId.value && list.some(s => s.studentId === selectedPreviewStudentId.value)) {
+      return selectedPreviewStudentId.value
+    }
+    return list[0].studentId
+  },
+  set: (val) => {
+    selectedPreviewStudentId.value = val
+  }
+})
 
 watch(isSystemPrinting, (newValue) => {
   if (newValue) {
@@ -358,10 +378,13 @@ async function triggerBatchPrint() {
   padding: 20px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 820px) {
   .reports__modal-body--with-preview {
     grid-template-columns: 1fr;
     overflow-y: auto;
+  }
+  .reports__modal-body--with-preview .reports__print-preview-area {
+    min-height: 440px;
   }
 }
 
@@ -443,14 +466,26 @@ async function triggerBatchPrint() {
 .preview-banner {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
   background: var(--surface);
-  padding: 8px 14px;
+  padding: 6px 14px;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--primary);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.preview-student-select {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
 }
 
 .preview-content {

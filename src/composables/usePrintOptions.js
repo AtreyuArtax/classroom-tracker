@@ -79,10 +79,14 @@ export function usePrintOptions(classRecordRef, initialCohortRef = 'all') {
     const parts = []
 
     if (cls.name) parts.push(cls.name)
-    if (cls.courseCode && (!cls.courseSections || cls.courseSections.length <= 1)) {
-      parts.push(cls.courseCode)
+    if (cls.classType === 'elementary') {
+      if (cls.activeSubjectName) parts.push(cls.activeSubjectName)
+    } else {
+      if (cls.courseCode && cls.courseCode !== cls.name && (!cls.courseSections || cls.courseSections.length <= 1)) {
+        parts.push(cls.courseCode)
+      }
+      if (cls.periodNumber) parts.push(`Period ${cls.periodNumber}`)
     }
-    if (cls.periodNumber) parts.push(`Period ${cls.periodNumber}`)
 
     if (selectedCohort.value && selectedCohort.value !== 'all') {
       parts.push(`${cohortTypeLabel.value}: ${selectedCohort.value}`)

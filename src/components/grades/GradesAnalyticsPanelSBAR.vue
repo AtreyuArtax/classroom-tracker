@@ -439,6 +439,7 @@ import {
   LinearScale
 } from 'chart.js'
 import { Bar } from 'vue-chartjs'
+import { formatLocalDisplay } from '../../utils/dates.js'
 import {
   activeClassRecord,
   assessments,
@@ -972,7 +973,7 @@ const sbarAssessmentRows = computed(() => {
     return {
       assessmentId: a.assessmentId,
       title: a.title || a.name || 'Untitled Assessment',
-      date: a.date ? new Date(a.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '',
+      date: a.date ? formatLocalDisplay(a.date) : '',
       type: a.assessmentType || 'product',
       purpose: a.isFormative || a.purpose === 'formative' ? 'formative' : 'summative',
       expectations: exps,

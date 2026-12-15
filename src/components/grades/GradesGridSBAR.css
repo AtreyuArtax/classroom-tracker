@@ -361,12 +361,16 @@
 }
 
 .strand-group-header {
-  padding: 6px 8px !important;
+  padding: 6px 12px !important;
   max-width: 0;
   overflow: hidden;
+  text-align: left !important;
 }
 
 .strand-group-title {
+  display: inline-block;
+  position: sticky;
+  left: 260px;
   font-size: 0.775rem;
   font-weight: 700;
   white-space: nowrap;

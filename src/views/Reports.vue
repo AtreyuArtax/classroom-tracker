@@ -215,7 +215,7 @@
     <PrintExpectationsModal
       v-if="showPrintExpectationsModal"
       :show="showPrintExpectationsModal"
-      :report-class="reportClass"
+      :report-class="effectiveReportClass || reportClass"
       :assessments="assessmentsList"
       :class-grades="classGrades"
       :grade-map="gradeMap"
