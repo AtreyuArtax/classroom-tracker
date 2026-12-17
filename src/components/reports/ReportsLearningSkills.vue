@@ -677,7 +677,7 @@ async function copyTableToClipboard() {
 .student-cell__info { display: flex; flex-direction: column; min-width: 0; }
 .student-cell__name {
   font-weight: 600; color: var(--text); font-size: 0.8rem; white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; max-width: 105px;
+  text-overflow: ellipsis; max-width: 155px;
 }
 
 /* Skill Box Cell */

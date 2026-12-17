@@ -1168,7 +1168,7 @@ body.dark-theme .duty-metric__emergency-badge--alert {
 .duty-bar-wrap {
   position: relative;
   width: 100%;
-  margin: 4px 0 2px 0;
+  margin: 20px 0 2px 0;
 }
 
 .duty-bar-track {

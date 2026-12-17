@@ -1,7 +1,7 @@
-# Graph Report - classroom-tracker  (2026-12-15)
+# Graph Report - classroom-tracker  (2026-12-17)
 
 ## Corpus Check
-- 387 files · ~735,619 words
+- 387 files · ~736,797 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `274cc902`
+- Built from commit: `7f00b9c3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -116,6 +116,7 @@
 - [[_COMMUNITY_Community 158|Community 158]]
 - [[_COMMUNITY_Community 159|Community 159]]
 - [[_COMMUNITY_Community 160|Community 160]]
+- [[_COMMUNITY_Community 161|Community 161]]
 - [[_COMMUNITY_Community 162|Community 162]]
 - [[_COMMUNITY_Community 163|Community 163]]
 - [[_COMMUNITY_Community 164|Community 164]]
@@ -136,6 +137,7 @@
 - [[_COMMUNITY_Community 181|Community 181]]
 - [[_COMMUNITY_Community 182|Community 182]]
 - [[_COMMUNITY_Community 184|Community 184]]
+- [[_COMMUNITY_Community 185|Community 185]]
 - [[_COMMUNITY_Community 186|Community 186]]
 - [[_COMMUNITY_Community 187|Community 187]]
 - [[_COMMUNITY_Community 188|Community 188]]
@@ -148,7 +150,6 @@
 - [[_COMMUNITY_Community 198|Community 198]]
 - [[_COMMUNITY_Community 199|Community 199]]
 - [[_COMMUNITY_Community 202|Community 202]]
-- [[_COMMUNITY_Community 204|Community 204]]
 - [[_COMMUNITY_Community 205|Community 205]]
 - [[_COMMUNITY_Community 206|Community 206]]
 - [[_COMMUNITY_Community 207|Community 207]]
@@ -156,7 +157,6 @@
 - [[_COMMUNITY_Community 210|Community 210]]
 - [[_COMMUNITY_Community 211|Community 211]]
 - [[_COMMUNITY_Community 213|Community 213]]
-- [[_COMMUNITY_Community 222|Community 222]]
 - [[_COMMUNITY_Community 223|Community 223]]
 - [[_COMMUNITY_Community 226|Community 226]]
 - [[_COMMUNITY_Community 227|Community 227]]
@@ -204,7 +204,7 @@ Nodes (22): csvContent, csvPath, groupKeys, groups, matchP2T1, matchP4, matchT1,
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05
-Nodes (45): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, isSyncActive(), syncHealth, activeSyncWarning, AddAssessmentModal (+37 more)
+Nodes (41): isSyncActive(), syncHealth, activeSyncWarning, AddAssessmentModal, checkSyncStatus(), { clear: clearUndo }, { computeSuggestedClass }, currentComponent (+33 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.08
@@ -381,8 +381,8 @@ Cohesion: 0.05
 Nodes (43): activeDates, classResults, consecLatePattern, consecPattern, customPattern, customWindowPattern, dowPattern, eightAbsEvents (+35 more)
 
 ### Community 64 - "Community 64"
-Cohesion: 0.17
-Nodes (22): customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations(), findMatchingClassesForPreset(), getCourseBlueprints(), getMergedCurriculumPresets(), initCurriculumLibrary() (+14 more)
+Cohesion: 0.16
+Nodes (22): curriculumEditorDirty, curriculumEditorDiscardHandler, curriculumEditorSaveHandler, curriculumEditorTitle, customPresets, diffClassAgainstMaster(), exportClassExpectationsToMaster(), extractMasterExpectations() (+14 more)
 
 ### Community 72 - "Community 72"
 Cohesion: 0.18
@@ -410,7 +410,7 @@ Nodes (13): codeOptions(), itemsFor(), studentList, students, buildActionItems()
 
 ### Community 88 - "Community 88"
 Cohesion: 0.33
-Nodes (7): computeSuggestedClass(), getAllClasses(), hasBeenDismissedToday(), init(), loadDismissedSuggestions(), _reloadClasses(), _sortAndSplitClasses()
+Nodes (11): colLettersToIndex(), decodeXmlEntities(), extractRowsFromWorksheet(), normalizeLearningSkillLevel(), parseCsvRows(), parseLearningSkillsCsv(), parseLearningSkillsRows(), parseLearningSkillsWorkbook() (+3 more)
 
 ### Community 91 - "Community 91"
 Cohesion: 0.20
@@ -541,8 +541,8 @@ Cohesion: 0.35
 Nodes (9): getTermRange(), formatDateShort(), getAvailableBoardCalendars(), getBoardCalendar(), getNodeCalendarFiles(), formatLocalDisplay(), isSameSchoolYear(), getSchoolYearCalendarPace() (+1 more)
 
 ### Community 153 - "Community 153"
-Cohesion: 0.33
-Nodes (11): colLettersToIndex(), decodeXmlEntities(), extractRowsFromWorksheet(), normalizeLearningSkillLevel(), parseCsvRows(), parseLearningSkillsCsv(), parseLearningSkillsRows(), parseLearningSkillsWorkbook() (+3 more)
+Cohesion: 0.44
+Nodes (6): formatExcelDateIfSerial(), cleanOptionText(), normalizeConfidence(), normalizeHelpSeeking(), parseStudentInfoRows(), sanitizeTextField()
 
 ### Community 155 - "Community 155"
 Cohesion: 0.25
@@ -553,8 +553,8 @@ Cohesion: 0.20
 Nodes (9): atRiskData, emptyRes, highRes, highStudentData, lowercaseFormStudent, lowercaseRes, parentRes, teacherRes (+1 more)
 
 ### Community 158 - "Community 158"
-Cohesion: 0.44
-Nodes (6): formatExcelDateIfSerial(), cleanOptionText(), normalizeConfidence(), normalizeHelpSeeking(), parseStudentInfoRows(), sanitizeTextField()
+Cohesion: 0.33
+Nodes (7): computeSuggestedClass(), getAllClasses(), hasBeenDismissedToday(), init(), loadDismissedSuggestions(), _reloadClasses(), _sortAndSplitClasses()
 
 ### Community 159 - "Community 159"
 Cohesion: 0.25
@@ -563,6 +563,10 @@ Nodes (9): emit, handleEsc(), onBackdropClick(), props, close(), currentStudentI
 ### Community 160 - "Community 160"
 Cohesion: 0.33
 Nodes (6): c1, c2, c3, getFrontSeatStatus(), isFrontPreference(), isSeatInGrid()
+
+### Community 161 - "Community 161"
+Cohesion: 0.67
+Nodes (3): title, description, type
 
 ### Community 162 - "Community 162"
 Cohesion: 0.10
@@ -623,8 +627,8 @@ Cohesion: 0.40
 Nodes (4): elemClass, mockClass, mockStudent, storage
 
 ### Community 174 - "Community 174"
-Cohesion: 0.13
-Nodes (15): deriveOverallPreset(), getMasterPreset(), curriculumPresets, findElementaryPresets(), getPresetsByPanel(), elemBlueprints, expectedCodes, g8Sci (+7 more)
+Cohesion: 0.12
+Nodes (17): deriveOverallPreset(), getMasterPreset(), resolveSubjectPreset(), curriculumPresets, findElementaryPreset(), findElementaryPresets(), getPresetsByPanel(), elemBlueprints (+9 more)
 
 ### Community 177 - "Community 177"
 Cohesion: 0.67
@@ -645,6 +649,10 @@ Nodes (12): addClassMode, classError, createNewClass(), emit, isCsvHelpOpen, isD
 ### Community 182 - "Community 182"
 Cohesion: 0.11
 Nodes (21): handleRfidAttendanceScan(), logAttendanceEvent(), markAllPresentToday(), masterTimestamp, { push: pushUndo }, reconcileStaleTrips(), syncLateActiveState(), syncStudentState() (+13 more)
+
+### Community 185 - "Community 185"
+Cohesion: 0.15
+Nodes (16): initializeRfidAttendance(), _activateClass(), archiveClass(), checkResize(), clearAllClassRfids(), computeWeeklyStats(), confirmResize(), createClass() (+8 more)
 
 ### Community 186 - "Community 186"
 Cohesion: 0.32
@@ -694,10 +702,6 @@ Nodes (20): jumpToPrevSchoolDayFrom(), map, meetingDates, prevDay, resultCapped,
 Cohesion: 0.03
 Nodes (59): activeGrowthDisplay, activeHabitDisplay, activeLevel, activeStrengthDisplay, activeStudent, activeStudentMark, allTermsSkillsMap, autoEvidence (+51 more)
 
-### Community 204 - "Community 204"
-Cohesion: 0.15
-Nodes (16): initializeRfidAttendance(), _activateClass(), archiveClass(), checkResize(), clearAllClassRfids(), computeWeeklyStats(), confirmResize(), createClass() (+8 more)
-
 ### Community 205 - "Community 205"
 Cohesion: 0.09
 Nodes (36): runAllTests(), runTest(), aliciaOverall, ast1, ast2, ast3, bobOverall, decayingRes (+28 more)
@@ -722,17 +726,13 @@ Nodes (8): DAY_NAMES, detectClassAttendancePatterns(), detectStudentAttendancePa
 Cohesion: 0.19
 Nodes (12): activeSchoolYear, availableSchoolYears, duties, dutySettings, isLoading, clearAllData(), getCurrentSchoolYear(), getCurrentSemester() (+4 more)
 
-### Community 222 - "Community 222"
-Cohesion: 0.67
-Nodes (3): title, description, type
-
 ### Community 223 - "Community 223"
 Cohesion: 0.67
 Nodes (3): copyAndNext(), copyCurrentComment(), selectStudent()
 
 ### Community 226 - "Community 226"
-Cohesion: 0.60
-Nodes (4): main(), mockStorage, runAsyncTest(), runTest()
+Cohesion: 0.38
+Nodes (6): resetMasterPreset(), deleteCustomCurriculumPreset(), main(), mockStorage, runAsyncTest(), runTest()
 
 ### Community 227 - "Community 227"
 Cohesion: 0.50
@@ -746,7 +746,7 @@ Nodes (3): emit, props, getPreviewSubCohorts()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `getDB()` connect `Community 190` to `Community 0`, `Community 1`, `Community 3`, `Community 9`, `Community 21`, `Community 23`, `Community 26`, `Community 35`, `Community 165`, `Community 182`, `Community 64`, `Community 197`, `Community 199`, `Community 204`, `Community 81`, `Community 211`, `Community 85`, `Community 94`, `Community 109`, `Community 112`?**
+- **Why does `getDB()` connect `Community 190` to `Community 0`, `Community 1`, `Community 3`, `Community 9`, `Community 21`, `Community 23`, `Community 26`, `Community 35`, `Community 165`, `Community 182`, `Community 185`, `Community 64`, `Community 197`, `Community 199`, `Community 81`, `Community 211`, `Community 85`, `Community 94`, `Community 226`, `Community 109`, `Community 112`?**
   _High betweenness centrality (0.095) - this node is a cross-community bridge._
 - **Why does `openDB()` connect `Community 94` to `Community 5`, `Community 190`, `Community 15`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._

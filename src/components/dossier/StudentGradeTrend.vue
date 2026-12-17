@@ -232,7 +232,7 @@ const minYValue = computed(() => {
 const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
-  animation: props.isPrint ? false : { duration: 1000 },
+  animation: props.isPrint ? false : { duration: 250 },
   layout: {
     padding: {
       bottom: props.isPrint ? 10 : 4,

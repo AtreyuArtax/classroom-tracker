@@ -124,8 +124,7 @@ export function buildFollowUpItems({
     } else if (testAbs) {
       push(id, `${testAbs.reason} · ${count} total`, 'high', 180 + count, 'attendance')
     } else if (dow) {
-      const reason = count > dow.count ? `${dow.reason} · ${count} total` : dow.reason
-      push(id, reason, count >= 5 ? 'high' : 'medium', (count >= 5 ? 150 : 80) + count, 'attendance')
+      push(id, dow.reason, count >= 5 ? 'high' : 'medium', (count >= 5 ? 150 : 80) + count, 'attendance')
     } else if (count >= 8 && thresholds.enableWindowTier2 !== false) {
       push(id, `${count} absences`, 'high', 120 + count, 'attendance')
     } else if (count >= 5 && thresholds.enableWindowTier1 !== false) {

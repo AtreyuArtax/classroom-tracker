@@ -520,12 +520,6 @@ function onDrop(evt) {
   transition: all 0.15s ease;
 }
 
-.desk-tile--empty:hover {
-  background: var(--surface);
-  border-color: var(--primary);
-  opacity: 0.9;
-}
-
 .desk-tile--drop-target {
   outline:    2px dashed var(--primary);
   background: var(--primary-light);
@@ -991,35 +985,35 @@ function onDrop(evt) {
 
 
 
-/* Bottom dots tooltip placements (bottom edge, opens upward) */
+/* Bottom dots tooltip placements (opens downward below tile edge so it never covers student name) */
 .desk-tile__badge-tooltip--bottom-left {
-  top: auto;
-  bottom: calc(100% + 4px);
+  top: calc(100% + 5px);
+  bottom: auto;
   left: 0;
-  transform: translateY(-2px) scale(0.96);
+  transform: translateY(2px) scale(0.96);
 }
 .desk-tile__badge-tooltip--bottom-left::after {
-  top: 100%;
-  bottom: auto;
+  top: auto;
+  bottom: 100%;
   left: 4px;
-  border-width: 3px 3px 0 3px;
-  border-color: var(--tooltip-bg, #0f172a) transparent transparent transparent;
+  border-width: 0 3px 3px 3px;
+  border-color: transparent transparent var(--tooltip-bg, #0f172a) transparent;
 }
 
 .desk-tile__badge-tooltip--bottom-right {
-  top: auto;
-  bottom: calc(100% + 4px);
-  left: auto;
-  right: 0;
-  transform: translateY(-2px) scale(0.96);
-}
-.desk-tile__badge-tooltip--bottom-right::after {
-  top: 100%;
+  top: calc(100% + 5px);
   bottom: auto;
   left: auto;
+  right: 0;
+  transform: translateY(2px) scale(0.96);
+}
+.desk-tile__badge-tooltip--bottom-right::after {
+  top: auto;
+  bottom: 100%;
+  left: auto;
   right: 4px;
-  border-width: 3px 3px 0 3px;
-  border-color: var(--tooltip-bg, #0f172a) transparent transparent transparent;
+  border-width: 0 3px 3px 3px;
+  border-color: transparent transparent var(--tooltip-bg, #0f172a) transparent;
 }
 
 /* Edge column clamping */

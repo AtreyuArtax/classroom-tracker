@@ -198,10 +198,7 @@
                 v-for="pe in visiblePendingEmails"
                 :key="'pending-' + pe.studentId"
                 class="reports__followup-item reports__followup-item--pending"
-                role="button"
-                tabindex="0"
                 @click="openFromQueue(pe.studentId)"
-                @keydown.enter="openFromQueue(pe.studentId)"
               >
                 <div class="reports__followup-info">
                   <div class="reports__followup-row">
@@ -244,10 +241,7 @@
                   `reports__followup-item--${item.severity}`,
                   { 'reports__followup-item--flip-up': idx >= Math.max(0, evaluatedActionItems.active.length - 3) }
                 ]"
-                role="button"
-                tabindex="0"
                 @click="openFromQueue(item.studentId)"
-                @keydown.enter="openFromQueue(item.studentId)"
               >
                 <div class="reports__followup-info">
                   <div class="reports__followup-row">

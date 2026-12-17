@@ -78,8 +78,8 @@ async function onUndo() {
 }
 
 .undo-btn--dashboard {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-secondary);

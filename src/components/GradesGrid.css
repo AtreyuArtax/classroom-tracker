@@ -124,6 +124,10 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-secondary, #64748b);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .grades__grid-container-outer {
@@ -333,11 +337,13 @@
 .grades__assessment-pts {
   font-weight: 700;
   color: var(--text);
+  flex-shrink: 0;
 }
 
 .grades__assessment-sep {
   color: var(--text-secondary);
   opacity: 0.4;
+  flex-shrink: 0;
 }
 
 .grades__assessment-unit {

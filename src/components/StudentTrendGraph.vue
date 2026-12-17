@@ -136,6 +136,7 @@ const barChartData = computed(() => ({
 const barChartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
+  animation: { duration: 250 },
   plugins: {
     legend: { display: false },
     tooltip: {
@@ -194,6 +195,7 @@ const lineChartData = computed(() => ({
 const lineChartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
+  animation: { duration: 250 },
   plugins: {
     legend: { display: false },
     tooltip: {

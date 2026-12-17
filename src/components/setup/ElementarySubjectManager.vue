@@ -1,5 +1,5 @@
 <template>
-  <div class="elementary-subjects">
+  <div id="sec-elem-subjects" class="elementary-subjects">
     <div class="elementary-subjects__header">
       <div>
         <h3 class="elementary-subjects__title">Elementary Subjects &amp; Frameworks</h3>

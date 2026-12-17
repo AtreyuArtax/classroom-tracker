@@ -32,11 +32,13 @@
           v-if="activeClass"
           class="dashboard__test-day-btn"
           :class="{ 'dashboard__test-day-btn--active': isTestDay }"
+          :aria-pressed="isTestDay"
           @click="toggleTestDay"
-          :title="isTestDay ? 'Deactivate Test Day' : 'Activate Test Day'"
+          :title="isTestDay ? 'Test Day Active for this class — attendance, lates & hall departures are tagged. Click to turn off.' : 'Activate Test Day for this class'"
         >
-          <component :is="isTestDay ? CalendarCheck : Calendar" :size="20" />
-          <span class="dashboard__test-day-label">Test Day</span>
+          <span v-if="isTestDay" class="dashboard__test-day-pulse" aria-hidden="true" />
+          <component :is="isTestDay ? CalendarCheck : Calendar" :size="17" />
+          <span class="dashboard__test-day-label">{{ isTestDay ? 'Test Day · ON' : 'Test Day' }}</span>
         </button>
 
         <!-- Attendance History Button -->
@@ -47,7 +49,7 @@
           @click="isHistoryOpen = !isHistoryOpen"
           title="View Attendance History"
         >
-          <History :size="20" />
+          <History :size="17" />
           <span class="dashboard__history-label">History</span>
         </button>
 
@@ -59,7 +61,7 @@
           :class="{ 'dashboard__qr-btn--active': isScannerOpen }"
           title="Toggle Student Kiosk Scanner"
         >
-          <Scan :size="20" />
+          <Scan :size="17" />
           <span class="dashboard__qr-label">Scanner</span>
         </button>
 
@@ -87,21 +89,17 @@
     <div class="dashboard__content">
 
       <!-- Grid fills all remaining space -->
-      <section class="dashboard__grid-area" aria-label="Seating chart">
-        <!-- Test Day Active Banner -->
-        <div v-if="activeClass && isTestDay" class="dashboard__test-day-banner">
-          <div class="dashboard__test-day-banner-content">
-            <CalendarCheck :size="16" class="dashboard__test-day-banner-icon" />
-            <span class="dashboard__test-day-banner-text">
-              <strong>Test Day Active</strong> — Attendance, lates, hall departures & incidents are tagged for evaluation analytics.
-            </span>
-          </div>
-          <button class="dashboard__test-day-banner-dismiss" @click="toggleTestDay" title="Turn off Test Day">
-            Turn Off
-          </button>
-        </div>
-
+      <section
+        class="dashboard__grid-area"
+        :class="{ 'dashboard__grid-area--test-day': activeClass && isTestDay }"
+        aria-label="Seating chart"
+      >
         <SeatingGrid v-if="activeClass" />
+        <div v-if="activeClass" class="dashboard__room-front" aria-hidden="true">
+          <span class="dashboard__room-front-line" />
+          <span class="dashboard__room-front-label">Front of Room</span>
+          <span class="dashboard__room-front-line" />
+        </div>
         <div v-else-if="classList.length === 0" class="dashboard__getting-started">
           <div class="dashboard__getting-started-card">
             <!-- Returning User / Device Restore Callout -->
@@ -551,15 +549,16 @@ watch(profileStudent, (student) => {
   align-items:     center;
   justify-content: center;
   gap:             6px;
-  padding:         6px 12px;
+  padding:         0 12px;
   background:      var(--bg-secondary);
   border:          1px solid var(--border);
   border-radius:   var(--radius-md);
-  font-size:       0.85rem;
+  font-size:       0.84rem;
   font-weight:     600;
   color:           var(--text);
   cursor:          pointer;
-  min-height:      36px;
+  height:          36px;
+  box-sizing:      border-box;
   transition:      all 0.15s ease;
 }
 
@@ -568,9 +567,31 @@ watch(profileStudent, (student) => {
 }
 
 .dashboard__test-day-btn--active {
-  background:   #ff9500;
-  border-color: #ff9500;
-  color:        #fff;
+  background:   #d97706;
+  border-color: #b45309;
+  color:        #ffffff;
+  box-shadow:   0 0 0 2px rgba(245, 158, 11, 0.25), 0 2px 6px rgba(217, 119, 6, 0.28);
+}
+
+.dashboard__test-day-btn--active:hover {
+  background:   #b45309;
+  border-color: #92400e;
+}
+
+.dashboard__test-day-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fef3c7;
+  box-shadow: 0 0 0 0 rgba(254, 243, 199, 0.8);
+  animation: test-day-pulse 1.8s infinite ease-out;
+  flex-shrink: 0;
+}
+
+@keyframes test-day-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(254, 243, 199, 0.85); }
+  70%  { box-shadow: 0 0 0 6px rgba(254, 243, 199, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(254, 243, 199, 0); }
 }
 
 /* Attendance History Button */
@@ -579,15 +600,16 @@ watch(profileStudent, (student) => {
   align-items:     center;
   justify-content: center;
   gap:             6px;
-  padding:         6px 12px;
+  padding:         0 12px;
   background:      var(--bg-secondary);
   border:          1px solid var(--border);
   border-radius:   var(--radius-md);
-  font-size:       0.85rem;
+  font-size:       0.84rem;
   font-weight:     600;
   color:           var(--text);
   cursor:          pointer;
-  min-height:      36px;
+  height:          36px;
+  box-sizing:      border-box;
   transition:      all 0.15s ease;
 }
 
@@ -659,8 +681,45 @@ watch(profileStudent, (student) => {
   display:        flex;
   flex-direction: column;
   overflow:       hidden;
-  padding:        8px;
+  padding:        8px 8px 4px 8px;
   min-height:     0;
+  border-top:     3px solid transparent;
+  transition:     border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard__grid-area--test-day {
+  border-top-color: #f59e0b;
+  background:       rgba(245, 158, 11, 0.045);
+  box-shadow:       inset 0 0 0 1.5px rgba(245, 158, 11, 0.28);
+}
+
+/* ── Subtle Bottom Room Orientation Cue ─────────────────────────── */
+.dashboard__room-front {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px 16px 2px 16px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.dashboard__room-front-line {
+  flex: 1;
+  max-width: 180px;
+  height: 1px;
+  background: var(--border);
+  opacity: 0.7;
+}
+
+.dashboard__room-front-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.6;
 }
 
 /* ── Test Day Active Banner ────────────────────────────────────────── */

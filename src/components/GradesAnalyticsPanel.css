@@ -621,18 +621,18 @@
 
 .category-card__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 4px;
+  gap: 6px;
 }
 
 .category-card__name {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .category-card__weight-badge {
@@ -776,16 +776,19 @@
 .type-category-group {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 6px;
 }
 
 .type-pill {
   font-size: 0.62rem;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 1px 4px;
+  padding: 2px 5px;
   border-radius: 4px;
   border: 1px solid transparent;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .type-pill--product { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
 .type-pill--observation { background: rgba(6, 182, 212, 0.1); color: #0891b2; }
@@ -795,11 +798,12 @@
 .category-chip {
   font-size: 0.68rem;
   font-weight: 500;
-  padding: 1px 5px;
+  padding: 2px 6px;
   border-radius: 6px;
   background: var(--bg-secondary);
   color: var(--text-secondary);
   border: 1px solid var(--border);
+  white-space: nowrap;
 }
 
 .td-date {

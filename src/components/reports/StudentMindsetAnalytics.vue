@@ -96,10 +96,10 @@
             <div class="mindset-axis-y" style="left: 50%;"></div>
 
             <!-- Axis Corner Guides -->
-            <span class="mindset-axis-guide mindset-axis-guide--y-top">Actual: 100%</span>
-            <span class="mindset-axis-guide mindset-axis-guide--y-bottom">Actual: 50%</span>
-            <span class="mindset-axis-guide mindset-axis-guide--x-left">Goal: 50%</span>
-            <span class="mindset-axis-guide mindset-axis-guide--x-right">Goal: 100%</span>
+            <span class="mindset-axis-guide mindset-axis-guide--y-top" style="left: 50%;">Actual: 100%</span>
+            <span class="mindset-axis-guide mindset-axis-guide--y-bottom" style="left: 50%;">Actual: 50%</span>
+            <span class="mindset-axis-guide mindset-axis-guide--x-left" style="bottom: 50%;">Goal: 50%</span>
+            <span class="mindset-axis-guide mindset-axis-guide--x-right" style="bottom: 50%;">Goal: 100%</span>
           </template>
 
           <!-- ── LENS 2: Day 1 Mindset (Confidence vs Goal) ── -->
@@ -127,10 +127,10 @@
             <div class="mindset-axis-y" style="left: 45%;"></div>
 
             <!-- Axis Corner Guides -->
-            <span class="mindset-axis-guide mindset-axis-guide--y-top">Target: 100%</span>
-            <span class="mindset-axis-guide mindset-axis-guide--y-bottom">Target: 50%</span>
-            <span class="mindset-axis-guide mindset-axis-guide--x-left">Conf: 1 (Low)</span>
-            <span class="mindset-axis-guide mindset-axis-guide--x-right">Conf: 5 (High)</span>
+            <span class="mindset-axis-guide mindset-axis-guide--y-top" style="left: 45%;">Target: 100%</span>
+            <span class="mindset-axis-guide mindset-axis-guide--y-bottom" style="left: 45%;">Target: 50%</span>
+            <span class="mindset-axis-guide mindset-axis-guide--x-left" style="bottom: 52%;">Conf: 1 (Low)</span>
+            <span class="mindset-axis-guide mindset-axis-guide--x-right" style="bottom: 52%;">Conf: 5 (High)</span>
           </template>
 
           <!-- Student Dots (Smoothly animated positions) -->
@@ -970,54 +970,129 @@ const activeStudentPoints = computed(() => {
   const isActualLens = lensMode.value === 'actualVsGoal'
   const list = rawStudentsList.value
 
-  const points = list.map(item => ({
-    ...item,
-    xPercent: isActualLens ? item.actualGoalX : item.day1X,
-    yPercent: isActualLens ? item.actualGoalY : item.day1Y
-  }))
+  if (isActualLens) {
+    // Lens 1 (Progress vs. Goal):
+    // Keep Y (Actual Grade) truthful and resolve collisions HORIZONTALLY within each goal band
+    // so students who are close to their goal stay accurately positioned near the parity line.
+    const points = list.map(item => {
+      const isHighGoal = item.progressQuadrant === 'achieving' || item.progressQuadrant === 'aspirationGap'
+      const isHighActual = item.progressQuadrant === 'achieving' || item.progressQuadrant === 'surpriseAchievers'
+      // Keep dots clear of top/bottom quadrant headers and axis labels
+      const trueY = Math.max(12, Math.min(86, item.actualGoalY))
+      const clampedY = isHighActual ? Math.max(52.5, trueY) : Math.min(47.5, trueY)
+      const baseX = isHighGoal ? Math.max(53, item.actualGoalX) : Math.min(47, item.actualGoalX)
+      return {
+        ...item,
+        baseX,
+        xPercent: baseX,
+        yPercent: clampedY,
+        isHighGoal,
+        isHighActual
+      }
+    })
 
-  const minDistance = 4.8
-  const iterations = 15
+    // Group by discrete goal bucket (baseX) and spread colliding dots horizontally (beeswarm)
+    const minDx = 5.2
+    const minDy = 7.2
+    const maxBandOffset = 7.5
+    const iterations = 18
 
-  for (let iter = 0; iter < iterations; iter++) {
-    for (let i = 0; i < points.length; i++) {
-      for (let j = i + 1; j < points.length; j++) {
-        const p1 = points[i]
-        const p2 = points[j]
-        let dx = p2.xPercent - p1.xPercent
-        let dy = p2.yPercent - p1.yPercent
-        let dist = Math.hypot(dx, dy)
+    for (let iter = 0; iter < iterations; iter++) {
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          const p1 = points[i]
+          const p2 = points[j]
+          const dy = Math.abs(p2.yPercent - p1.yPercent)
+          if (dy >= minDy) continue
 
-        if (dist === 0) {
-          dx = (i % 2 === 0 ? 1 : -1) * 0.2
-          dy = (j % 2 === 0 ? 1 : -1) * 0.2
-          dist = Math.hypot(dx, dy)
-        }
-
-        if (dist < minDistance) {
-          const overlap = (minDistance - dist) / 2
-          const nx = dx / dist
-          const ny = dy / dist
-          p1.xPercent -= nx * overlap
-          p1.yPercent -= ny * overlap
-          p2.xPercent += nx * overlap
-          p2.yPercent += ny * overlap
+          let dx = p2.xPercent - p1.xPercent
+          const absDx = Math.abs(dx)
+          if (absDx < minDx) {
+            const dir = dx === 0 ? ((i + j) % 2 === 0 ? 1 : -1) : Math.sign(dx)
+            const push = (minDx - absDx) / 2
+            p1.xPercent -= dir * push
+            p2.xPercent += dir * push
+          }
         }
       }
+
+      // Clamp each point within its goal band and strictly inside its quadrant
+      points.forEach(p => {
+        const bandMin = Math.max(p.isHighGoal ? 53 : 7, p.baseX - maxBandOffset)
+        const bandMax = Math.min(p.isHighGoal ? 93 : 47, p.baseX + maxBandOffset)
+        p.xPercent = Math.max(bandMin, Math.min(bandMax, p.xPercent))
+      })
     }
 
-    // Keep within boundaries [7%, 93%]
-    points.forEach(p => {
-      p.xPercent = Math.max(7, Math.min(93, p.xPercent))
-      p.yPercent = Math.max(8, Math.min(92, p.yPercent))
+    return points.map(item => {
+      const clusterMembers = points.filter(other => {
+        const dx = (other.xPercent - item.xPercent) / 1.2
+        const dy = other.yPercent - item.yPercent
+        return Math.hypot(dx, dy) <= 6.2
+      })
+      return {
+        ...item,
+        xPercent: Number(item.xPercent.toFixed(1)),
+        yPercent: Number(item.yPercent.toFixed(1)),
+        clusterMembers
+      }
     })
   }
+
+  // Lens 2 (Day 1 Mindset): Both X (Confidence 1-5) and Y (Target Goal) are discrete.
+  // Arrange students sharing the exact same (Confidence, Goal) cell into a tight horizontal-first grid
+  // strictly clamped inside their quadrant so no dot drifts across a divider.
+  const cellGroups = new Map()
+  list.forEach(item => {
+    const key = `${Math.round(item.day1X)}_${Math.round(item.day1Y)}`
+    if (!cellGroups.has(key)) cellGroups.set(key, [])
+    cellGroups.get(key).push(item)
+  })
+
+  const points = []
+  cellGroups.forEach(group => {
+    const count = group.length
+    const cols = count <= 3 ? count : Math.min(4, Math.ceil(Math.sqrt(count * 1.5)))
+    const rows = Math.ceil(count / cols)
+    const stepX = 5.0
+    const stepY = 7.0
+
+    const halfSpanX = ((cols - 1) / 2) * stepX
+    const halfSpanY = ((rows - 1) / 2) * stepY
+
+    group.forEach((item, idx) => {
+      const col = idx % cols
+      const row = Math.floor(idx / cols)
+      const offsetX = (col - (cols - 1) / 2) * stepX
+      const offsetY = (row - (rows - 1) / 2) * stepY
+
+      const isHighGoal = item.day1Quadrant === 'green' || item.day1Quadrant === 'amber'
+      const isHighConf = item.day1Quadrant === 'green' || item.day1Quadrant === 'purple'
+
+      const minX = isHighConf ? 48.5 : 7
+      const maxX = isHighConf ? 93 : 41.5
+      const minY = isHighGoal ? 55.5 : 13
+      const maxY = isHighGoal ? 85 : 48.5
+
+      const centerX = Math.max(minX + halfSpanX, Math.min(maxX - halfSpanX, item.day1X))
+      const centerY = Math.max(minY + halfSpanY, Math.min(maxY - halfSpanY, item.day1Y))
+
+      const xPercent = Math.max(minX, Math.min(maxX, centerX + offsetX))
+      const yPercent = Math.max(minY, Math.min(maxY, centerY + offsetY))
+
+      points.push({
+        ...item,
+        xPercent,
+        yPercent
+      })
+    })
+  })
 
   // Attach cluster members for multi-student popovers
   return points.map(item => {
     const clusterMembers = points.filter(other => {
       const dist = Math.hypot(other.xPercent - item.xPercent, other.yPercent - item.yPercent)
-      return dist <= 5.5
+      return dist <= 6.5
     })
     return {
       ...item,
@@ -1473,20 +1548,24 @@ const seatingHistogram = computed(() => {
 /* Axis Guides */
 .mindset-axis-guide {
   position: absolute;
-  font-size: 0.675rem;
+  font-size: 0.64rem;
   font-weight: 700;
   color: var(--text-secondary);
-  opacity: 0.75;
+  opacity: 0.85;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
-.mindset-axis-guide--y-top    { top: 8px; left: calc(50% + 6px); }
-.mindset-axis-guide--y-bottom { bottom: 8px; left: calc(50% + 6px); }
-.mindset-axis-guide--x-left   { bottom: calc(50% + 5px); left: 10px; }
-.mindset-axis-guide--x-right  { bottom: calc(50% + 5px); right: 10px; }
+.mindset-axis-guide--y-top    { top: 4px; transform: translateX(-50%); }
+.mindset-axis-guide--y-bottom { bottom: 4px; transform: translateX(-50%); }
+.mindset-axis-guide--x-left   { left: 6px; transform: translateY(50%); }
+.mindset-axis-guide--x-right  { right: 6px; transform: translateY(50%); }
 
 /* Student Dots */
 .mindset-dot {

@@ -1129,6 +1129,7 @@ const bucketChartOptions = computed(() => {
   return {
     responsive: true,
     maintainAspectRatio: false,
+    animation: { duration: 250 },
     plugins: {
       legend: { display: false },
       tooltip: {

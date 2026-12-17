@@ -11,6 +11,12 @@
         <span class="class-switcher__label" :title="activeClass?.name">
           {{ activeClass?.name ?? 'No class selected' }}
         </span>
+        <span
+          v-if="activeClass && activeClass.classType !== 'elementary' && activeClass.periodNumber != null"
+          class="class-switcher__trigger-period"
+        >
+          P{{ activeClass.periodNumber }}
+        </span>
         <ChevronDown :size="14" class="class-switcher__chevron" :class="{ 'class-switcher__chevron--open': isOpen }" aria-hidden="true" />
       </button>
 
@@ -64,6 +70,9 @@
     <div v-else-if="activeClass && activeClass?.classType !== 'elementary'" class="class-switcher">
       <div class="class-switcher__trigger class-switcher__trigger--static" :title="activeClass.name">
         <span class="class-switcher__label">{{ activeClass.name }}</span>
+        <span v-if="activeClass.periodNumber != null" class="class-switcher__trigger-period">
+          P{{ activeClass.periodNumber }}
+        </span>
       </div>
     </div>
 
@@ -111,7 +120,7 @@
  *  Navigation directive — uses emitted event; App.vue owns currentView
  */
 
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { ChevronDown } from 'lucide-vue-next'
 import SubjectIcon from './SubjectIcon.vue'
 import { useClassroom } from '../composables/useClassroom.js'
@@ -130,6 +139,20 @@ const {
 
 const emit  = defineEmits(['navigate'])
 const isOpen = ref(false)
+
+function handleKeydown(e) {
+  if (e.key === 'Escape' && isOpen.value) {
+    isOpen.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 
 const activeClassSubjects = computed(() => {
   if (!activeClass.value || activeClass.value.classType !== 'elementary') return []
@@ -193,9 +216,9 @@ async function acceptSuggestion() {
 <style scoped>
 .class-switcher {
   position: relative;
-  width: 180px;
+  width: auto;
   min-width: 140px;
-  max-width: 220px;
+  max-width: 250px;
   flex-shrink: 0;
 }
 
@@ -238,8 +261,8 @@ async function acceptSuggestion() {
   background:      var(--bg-secondary);
   box-shadow:      none;
   cursor:          pointer;
-  min-height:      32px;
-  height:          32px;
+  min-height:      36px;
+  height:          36px;
   width:           100%;
   max-width:       100%;
   min-width:       0;
@@ -270,12 +293,25 @@ async function acceptSuggestion() {
   font-size:     0.84rem;
   font-weight:   600;
   color:         var(--text);
-  flex:          1;
+  flex:          0 1 auto;
   min-width:     0;
   overflow:      hidden;
   text-overflow: ellipsis;
   white-space:   nowrap;
   text-align:    left;
+}
+
+.class-switcher__trigger-period {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.2;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .class-switcher__chevron {
@@ -284,6 +320,7 @@ async function acceptSuggestion() {
   line-height: 1;
   display:     flex;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .class-switcher__chevron--open {
@@ -495,9 +532,9 @@ async function acceptSuggestion() {
 .subject-switcher {
   display: inline-flex;
   align-items: center;
-  width: 135px;
-  min-width: 110px;
-  max-width: 160px;
+  width: 155px;
+  min-width: 120px;
+  max-width: 185px;
   flex-shrink: 0;
 }
 
@@ -509,7 +546,7 @@ async function acceptSuggestion() {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 0 8px 0 8px;
-  height: 32px;
+  height: 36px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -528,18 +565,21 @@ async function acceptSuggestion() {
 }
 
 .subject-switcher__select {
-  appearance: none;
-  -webkit-appearance: none;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
   background: transparent;
+  background-image: none !important;
   border: none;
   color: var(--text);
   font-size: 0.81rem;
   font-weight: 600;
-  padding-right: 18px;
+  padding-right: 22px;
   cursor: pointer;
   outline: none;
   width: 100%;
   max-width: 100%;
+  min-width: 0;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;

@@ -5,7 +5,22 @@
     close-on-backdrop
     @close="close"
   >
-    <div class="radial-ring" :style="ringStyle">
+    <div class="radial-wrapper">
+      <!-- Clicked student identity pill -->
+      <div v-if="targetStudent" class="radial-student-pill" @click.stop>
+        <StudentAvatar
+          :student-id="targetStudent.studentId"
+          :first-name="targetStudentRecord?.firstName || ''"
+          :last-name="targetStudentRecord?.lastName || ''"
+          size="sm"
+          shape="circle"
+        />
+        <span class="radial-student-pill__name">
+          {{ targetStudentFullName }}
+        </span>
+      </div>
+
+      <div class="radial-ring" :style="ringStyle">
 
       <!-- Sector buttons (behavior codes only) -->
       <button
@@ -61,6 +76,7 @@
         <component :is="centreGoesBack ? ChevronLeft : X" :size="18" />
       </button>
 
+      </div>
     </div>
   </BaseModal>
 </template>
@@ -78,6 +94,7 @@ import { resolveIcon }  from '../utils/icons.js'
 import { useRadial }    from '../composables/useRadial.js'
 import { useClassroom } from '../composables/useClassroom.js'
 import BaseModal from './BaseModal.vue'
+import StudentAvatar from './photos/StudentAvatar.vue'
 
 // ─── composables ──────────────────────────────────────────────────────────────
 
@@ -93,7 +110,19 @@ const {
   handleProfileTap,
 } = useRadial()
 
-const { logStandardEvent, logToggleEvent, logAttendanceEvent, behaviorCodes, studentWeeklyStats, thresholds } = useClassroom()
+const { students, logStandardEvent, logToggleEvent, logAttendanceEvent, behaviorCodes, studentWeeklyStats, thresholds } = useClassroom()
+
+const targetStudentRecord = computed(() => {
+  const id = targetStudent.value?.studentId
+  if (!id) return null
+  return students.value?.[id] || targetStudent.value
+})
+
+const targetStudentFullName = computed(() => {
+  const s = targetStudentRecord.value
+  if (!s) return ''
+  return `${s.firstName || ''} ${s.lastName || ''}`.trim() || s.name || ''
+})
 
 function getWashroomAlert(item) {
   if (item?.codeKey !== 'w' && item?.type !== 'toggle') return null
@@ -215,6 +244,36 @@ function onProfileTap() {
 </script>
 
 <style scoped>
+/* ── Wrapper & Student Identity Pill ─────────────────────────────── */
+.radial-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  z-index: 1;
+}
+
+.radial-student-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: var(--surface, rgba(255, 255, 255, 0.96));
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  color: var(--text, #1c1c1e);
+  animation: ring-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.radial-student-pill__name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
 /* ── Ring container ──────────────────────────────────────────────── */
 .radial-ring {
   position: relative;

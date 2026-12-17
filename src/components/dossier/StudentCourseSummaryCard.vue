@@ -37,13 +37,10 @@
             </div>
           </div>
           <p v-if="!isExpanded" class="summary-card__headline-preview">
-            {{ summary.headline }}
-            <span
+            {{ summary.headline }}<span
               v-if="summary.mindsetMeta && (summary.mindsetMeta.day1Label || summary.mindsetMeta.isSilentStruggler)"
               class="summary-card__mindset-inline"
-            >
-              · {{ summary.mindsetMeta.day1Label }}<template v-if="summary.mindsetMeta.isSilentStruggler"> · <strong class="mindset-inline-flag">Silent Struggler</strong></template>
-            </span>
+            > · {{ summary.mindsetMeta.day1Label }}<template v-if="summary.mindsetMeta.isSilentStruggler"> · <strong class="mindset-inline-flag">Silent Struggler</strong></template></span>
           </p>
         </div>
       </div>

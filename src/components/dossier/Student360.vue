@@ -136,7 +136,7 @@
             <div class="summary-chip__content">
               <span class="summary-chip__primary">
                 <strong>{{ washroomCount }}</strong> Out of Class
-                <span v-if="attendanceAverages.washroomTotal > 0" class="summary-chip__highlight">· {{ attendanceAverages.washroomTotal }}m</span>
+                <span v-if="attendanceAverages.washroomTotal > 0" class="summary-chip__highlight">· {{ Math.round(attendanceAverages.washroomTotal) }}m</span>
               </span>
               <span class="summary-chip__secondary">
                 <template v-if="washroomCount > 0">{{ attendanceAverages.washroomAvgPerVisit }}m avg · {{ attendanceAverages.washroomAvg }}/wk</template>
@@ -1101,7 +1101,7 @@ onUnmounted(() => {
 }
 
 .summary-chip__primary {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;

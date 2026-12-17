@@ -70,13 +70,13 @@
     "semantic_hash": ""
   },
   "src/components/ClassSwitcher.vue": {
-    "mtime": 1788313659.664045,
-    "ast_hash": "fe1f960f68a66b07e0d536778117a0f5",
+    "mtime": 1797530963.9773989,
+    "ast_hash": "8517e486b5fe81a776ca63ec536cf585",
     "semantic_hash": ""
   },
   "src/components/DeskTile.vue": {
-    "mtime": 1793235638.9139047,
-    "ast_hash": "8f9919007cdca213285457e62a789c2d",
+    "mtime": 1797530964.0058713,
+    "ast_hash": "b9f2ccb7e53994f8b01457e7bdb32804",
     "semantic_hash": ""
   },
   "src/components/EventNoteModal.vue": {
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "src/components/RadialMenu.vue": {
-    "mtime": 1793210304.498316,
-    "ast_hash": "e013fc2c2a27f0bed125771958ec53d8",
+    "mtime": 1797531296.7798915,
+    "ast_hash": "1fd5412d9dd914f2551e332196f5b9a9",
     "semantic_hash": ""
   },
   "src/components/SeatingGrid.vue": {
@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "src/components/StudentTrendGraph.vue": {
-    "mtime": 1790560857.5781298,
-    "ast_hash": "06b2fe83e833b8ecf1fd7ec3f0cfeeeb",
+    "mtime": 1797523987.9758153,
+    "ast_hash": "bac229592e7eac82d9768c2eeacacd65",
     "semantic_hash": ""
   },
   "src/components/TestDayWarning.vue": {
@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "src/components/UndoButton.vue": {
-    "mtime": 1788313659.6740901,
-    "ast_hash": "b5dc945c2d4f69934e1614889a5f0ced",
+    "mtime": 1797530963.9905565,
+    "ast_hash": "57fac300df83a1ad718a2533c9d7e6d7",
     "semantic_hash": ""
   },
   "src/components/YearSemesterSelector.vue": {
@@ -180,18 +180,18 @@
     "semantic_hash": ""
   },
   "src/components/dossier/Student360.vue": {
-    "mtime": 1797350822.9161355,
-    "ast_hash": "8a6ebaa7cfcd1dc4656613489051a108",
+    "mtime": 1797524105.570547,
+    "ast_hash": "74cca167ad51ea1fe65d453da0001932",
     "semantic_hash": ""
   },
   "src/components/dossier/Student360Header.vue": {
-    "mtime": 1797350511.3276563,
-    "ast_hash": "5388e3d9e20509b13f4276c42b5a045c",
+    "mtime": 1797524069.1898131,
+    "ast_hash": "ffcac2b21b295350a09ede08021291bc",
     "semantic_hash": ""
   },
   "src/components/dossier/StudentGradeTrend.vue": {
-    "mtime": 1795025209.2175827,
-    "ast_hash": "6175b932b6b9d7d1177c4464d706026e",
+    "mtime": 1797523987.9674273,
+    "ast_hash": "c3b7986aa07f47f74fa273433b05f775",
     "semantic_hash": ""
   },
   "src/components/dossier/StudentStatCard.vue": {
@@ -335,13 +335,13 @@
     "semantic_hash": ""
   },
   "src/views/Dashboard.vue": {
-    "mtime": 1792644286.3258946,
-    "ast_hash": "87c0981567511d3cde97b570a1534d81",
+    "mtime": 1797530963.9613755,
+    "ast_hash": "50509fc8f478e6b94d57ed7039311fa6",
     "semantic_hash": ""
   },
   "src/views/Grades.vue": {
-    "mtime": 1796907337.5412102,
-    "ast_hash": "da3ed4865f1868d19b1751b29865f096",
+    "mtime": 1797523987.996024,
+    "ast_hash": "bdc8ae3872a13069554f58ad5d51b695",
     "semantic_hash": ""
   },
   "src/views/Reports.vue": {
@@ -385,13 +385,13 @@
     "semantic_hash": ""
   },
   "src/components/GradesAnalyticsPanel.vue": {
-    "mtime": 1796907328.423081,
-    "ast_hash": "bd7668c44bf8f502c364700a5adf786f",
+    "mtime": 1797523987.9839625,
+    "ast_hash": "ad0d20f27cb8c27d22359cd7311dd637",
     "semantic_hash": ""
   },
   "src/components/GradesGrid.vue": {
-    "mtime": 1795013091.805309,
-    "ast_hash": "f9ab52fa1b13155dfc3c835093bb8936",
+    "mtime": 1797524153.6347218,
+    "ast_hash": "bf8cf43c7c478e2304d3137a385c6e1e",
     "semantic_hash": ""
   },
   "src/components/dossier/StudentAcademicsTab.vue": {
@@ -480,13 +480,13 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsBatchPrintModal.vue": {
-    "mtime": 1797351764.753136,
-    "ast_hash": "8b1ca7544531a68b510a6365fe4e9672",
+    "mtime": 1797351779.0029876,
+    "ast_hash": "276426bd6f3cdff62626023863d257de",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsClassOverview.vue": {
-    "mtime": 1793638588.371813,
-    "ast_hash": "0852280aaa52e59e52f254179824571b",
+    "mtime": 1797524105.544548,
+    "ast_hash": "93efb00ff9d7a791992b5e7e0a0413f0",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsExportMenu.vue": {
@@ -515,13 +515,13 @@
     "semantic_hash": ""
   },
   "src/components/setup/SetupQuickJumpNav.vue": {
-    "mtime": 1793210387.1026227,
-    "ast_hash": "dab22f83d16bc89dde6404fa8d1c0b0b",
+    "mtime": 1797525721.4334831,
+    "ast_hash": "45423f6141a78eb572c2243a646bb761",
     "semantic_hash": ""
   },
   "src/components/reports/ExpectationMasteryHeatmap.vue": {
-    "mtime": 1794582928.9928477,
-    "ast_hash": "6c63b706981ef087044ec8a060d7c51e",
+    "mtime": 1797524013.4928882,
+    "ast_hash": "71ee131e3b532ab8d4b5c96e2fc56630",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsPrintHub.vue": {
@@ -590,13 +590,13 @@
     "semantic_hash": ""
   },
   "src/components/grades/GradesAnalyticsPanelSBAR.vue": {
-    "mtime": 1797350456.6774738,
-    "ast_hash": "f4775bb31253521b7d303b7e671464a1",
+    "mtime": 1797523987.9901237,
+    "ast_hash": "7a08a8da92c5539a3d44b85afdb07af9",
     "semantic_hash": ""
   },
   "src/components/setup/ElementarySubjectManager.vue": {
-    "mtime": 1790175742.045531,
-    "ast_hash": "d26071f47287c9132346f23feec9425c",
+    "mtime": 1797524193.4619608,
+    "ast_hash": "a816340cd055f417587ab7ffffc1b22a",
     "semantic_hash": ""
   },
   "src/utils/elementarySubjects.js": {
@@ -1025,8 +1025,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsLearningSkills.vue": {
-    "mtime": 1797350737.5884733,
-    "ast_hash": "37969407eb2dcf0b07e484471853c4eb",
+    "mtime": 1797524193.473581,
+    "ast_hash": "e5cdc523d2b7fb0a2624fa1d95091c79",
     "semantic_hash": ""
   },
   "src/db/learningSkillsService.js": {
@@ -1155,8 +1155,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/StudentMindsetAnalytics.vue": {
-    "mtime": 1793645341.4482517,
-    "ast_hash": "8d044e21b91f603ae4073992e1d780bb",
+    "mtime": 1797524308.8213544,
+    "ast_hash": "683f3c10a443446f7424c665e2874ac4",
     "semantic_hash": ""
   },
   "src/test_mission_critical_audit.js": {
@@ -1195,8 +1195,8 @@
     "semantic_hash": ""
   },
   "src/utils/attendancePatterns.js": {
-    "mtime": 1792695392.415807,
-    "ast_hash": "e9f05f0b3359cc92c62de69c1d515f94",
+    "mtime": 1797525405.7734997,
+    "ast_hash": "1aa5d5422e3b25d770ea5c061f340cc5",
     "semantic_hash": ""
   },
   "src/components/grades/GradesExpectationStudentModal.vue": {
@@ -1485,13 +1485,13 @@
     "semantic_hash": ""
   },
   "src/utils/actionAlerts.js": {
-    "mtime": 1793234258.7151122,
-    "ast_hash": "a15f44a2524744184aa0f7c5dd5b5b87",
+    "mtime": 1797525055.5796733,
+    "ast_hash": "4c68f139e2a3cd8c65303599ef5eb78d",
     "semantic_hash": ""
   },
   "src/utils/dossierActivityFeed.js": {
-    "mtime": 1795025210.6790943,
-    "ast_hash": "e577fa79c226166f927a9a957ccf71da",
+    "mtime": 1797524069.2017667,
+    "ast_hash": "ddc711574de8118cc0706d7f82157c1c",
     "semantic_hash": ""
   },
   "src/test_email_formatter.js": {
@@ -1630,8 +1630,8 @@
     "semantic_hash": ""
   },
   "src/utils/studentRiskMath.js": {
-    "mtime": 1793234345.415026,
-    "ast_hash": "fdaea21eafebcfcd42e37e073fa9bfdf",
+    "mtime": 1797523979.0815563,
+    "ast_hash": "9997ea9d157f402af95c2968ad658473",
     "semantic_hash": ""
   },
   "src/test_assessment_sorting.js": {
@@ -1880,8 +1880,8 @@
     "semantic_hash": ""
   },
   "src/views/Duties.vue": {
-    "mtime": 1793016146.9767056,
-    "ast_hash": "0218286bd684a3fd35f2ddfd66bdd5bd",
+    "mtime": 1797524193.4351804,
+    "ast_hash": "fcf63e016906920ac6dc93f408afb97a",
     "semantic_hash": ""
   },
   "src/components/setup/SeatingDisplaySettings.vue": {
@@ -1895,8 +1895,8 @@
     "semantic_hash": ""
   },
   "src/components/dossier/StudentCourseSummaryCard.vue": {
-    "mtime": 1797350532.3000524,
-    "ast_hash": "3056b3f0b8b5deca3a894384096de648",
+    "mtime": 1797524069.2327788,
+    "ast_hash": "6d53be26efb772eb50408b59eb6fda26",
     "semantic_hash": ""
   },
   "src/utils/studentSummaryGenerator.js": {

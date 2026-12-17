@@ -45,11 +45,6 @@
           </div>
         </div>
 
-        <!-- Algorithm Engine Badge -->
-        <div class="sbar-analytics__algo-badge" :title="`SBAR Calculation Engine: ${algorithmFullLabel}`">
-          <Zap :size="12" class="algo-icon" />
-          <span class="algo-val">{{ algorithmShortLabel }}</span>
-        </div>
       </div>
     </div>
 
@@ -725,6 +720,7 @@ const chartData = computed(() => {
 const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
+  animation: { duration: 250 },
   plugins: {
     legend: { display: false },
     tooltip: {

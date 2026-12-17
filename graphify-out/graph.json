@@ -4037,7 +4037,7 @@
       "label": "isActiveToggle()",
       "file_type": "code",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L173",
+      "source_location": "L202",
       "_origin": "ast",
       "id": "components_radialmenu_isactivetoggle",
       "community": 31,
@@ -4047,7 +4047,7 @@
       "label": "getActiveToggleClass()",
       "file_type": "code",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L177",
+      "source_location": "L206",
       "_origin": "ast",
       "id": "components_radialmenu_getactivetoggleclass",
       "community": 31,
@@ -4057,7 +4057,7 @@
       "label": "onItemTap()",
       "file_type": "code",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L195",
+      "source_location": "L224",
       "_origin": "ast",
       "id": "components_radialmenu_onitemtap",
       "community": 31,
@@ -4067,7 +4067,7 @@
       "label": "onProfileTap()",
       "file_type": "code",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L212",
+      "source_location": "L241",
       "_origin": "ast",
       "id": "components_radialmenu_onprofiletap",
       "community": 31,
@@ -5047,7 +5047,7 @@
       "label": "if()",
       "file_type": "code",
       "source_file": "src/components/dossier/StudentCourseSummaryCard.vue",
-      "source_location": "L218",
+      "source_location": "L215",
       "_origin": "ast",
       "id": "dossier_studentcoursesummarycard_if",
       "community": 224,
@@ -8170,7 +8170,7 @@
       "source_location": "L342",
       "_origin": "ast",
       "id": "setup_classmanagerpanel_onarchiveclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "onarchiveclass()"
     },
     {
@@ -10080,7 +10080,7 @@
       "source_location": "L347",
       "_origin": "ast",
       "id": "composables_useattendancetracker_initializerfidattendance",
-      "community": 204,
+      "community": 185,
       "norm_label": "initializerfidattendance()"
     },
     {
@@ -10260,7 +10260,7 @@
       "source_location": "L186",
       "_origin": "ast",
       "id": "composables_useclassroom_computeweeklystats",
-      "community": 204,
+      "community": 185,
       "norm_label": "computeweeklystats()"
     },
     {
@@ -10300,7 +10300,7 @@
       "source_location": "L287",
       "_origin": "ast",
       "id": "composables_useclassroom_computesuggestedclass",
-      "community": 88,
+      "community": 158,
       "norm_label": "computesuggestedclass()"
     },
     {
@@ -10360,7 +10360,7 @@
       "source_location": "L440",
       "_origin": "ast",
       "id": "composables_useclassroom_loaddismissedsuggestions",
-      "community": 88,
+      "community": 158,
       "norm_label": "loaddismissedsuggestions()"
     },
     {
@@ -10380,7 +10380,7 @@
       "source_location": "L459",
       "_origin": "ast",
       "id": "composables_useclassroom_hasbeendismissedtoday",
-      "community": 88,
+      "community": 158,
       "norm_label": "hasbeendismissedtoday()"
     },
     {
@@ -10450,7 +10450,7 @@
       "source_location": "L571",
       "_origin": "ast",
       "id": "composables_useclassroom_init",
-      "community": 88,
+      "community": 158,
       "norm_label": "init()"
     },
     {
@@ -10470,7 +10470,7 @@
       "source_location": "L786",
       "_origin": "ast",
       "id": "composables_useclassroom_createclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "createclass()"
     },
     {
@@ -10480,7 +10480,7 @@
       "source_location": "L855",
       "_origin": "ast",
       "id": "composables_useclassroom_updateactiveclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "updateactiveclass()"
     },
     {
@@ -10510,7 +10510,7 @@
       "source_location": "L1015",
       "_origin": "ast",
       "id": "composables_useclassroom_sortandsplitclasses",
-      "community": 88,
+      "community": 158,
       "norm_label": "_sortandsplitclasses()"
     },
     {
@@ -10520,7 +10520,7 @@
       "source_location": "L1036",
       "_origin": "ast",
       "id": "composables_useclassroom_reloadclasses",
-      "community": 88,
+      "community": 158,
       "norm_label": "_reloadclasses()"
     },
     {
@@ -10530,7 +10530,7 @@
       "source_location": "L1080",
       "_origin": "ast",
       "id": "composables_useclassroom_getattendanceondate",
-      "community": 204,
+      "community": 185,
       "norm_label": "getattendanceondate()"
     },
     {
@@ -10610,7 +10610,7 @@
       "source_location": "L1508",
       "_origin": "ast",
       "id": "composables_useclassroom_clearallclassrfids",
-      "community": 204,
+      "community": 185,
       "norm_label": "clearallclassrfids()"
     },
     {
@@ -10650,7 +10650,7 @@
       "source_location": "L1548",
       "_origin": "ast",
       "id": "composables_useclassroom_geteventsbystudent",
-      "community": 204,
+      "community": 185,
       "norm_label": "geteventsbystudent()"
     },
     {
@@ -10660,7 +10660,7 @@
       "source_location": "L1552",
       "_origin": "ast",
       "id": "composables_useclassroom_geteventsbyclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "geteventsbyclass()"
     },
     {
@@ -10680,7 +10680,7 @@
       "source_location": "L1560",
       "_origin": "ast",
       "id": "composables_useclassroom_saveclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "saveclass()"
     },
     {
@@ -10690,7 +10690,7 @@
       "source_location": "L1569",
       "_origin": "ast",
       "id": "composables_useclassroom_getallclasses",
-      "community": 88,
+      "community": 158,
       "norm_label": "getallclasses()"
     },
     {
@@ -10700,7 +10700,7 @@
       "source_location": "L1576",
       "_origin": "ast",
       "id": "composables_useclassroom_removeevent",
-      "community": 204,
+      "community": 185,
       "norm_label": "removeevent()"
     },
     {
@@ -10710,7 +10710,7 @@
       "source_location": "L1638",
       "_origin": "ast",
       "id": "composables_useclassroom_checkresize",
-      "community": 204,
+      "community": 185,
       "norm_label": "checkresize()"
     },
     {
@@ -10720,7 +10720,7 @@
       "source_location": "L1655",
       "_origin": "ast",
       "id": "composables_useclassroom_confirmresize",
-      "community": 204,
+      "community": 185,
       "norm_label": "confirmresize()"
     },
     {
@@ -10800,7 +10800,7 @@
       "source_location": "L1729",
       "_origin": "ast",
       "id": "composables_useclassroom_updateattendanceconfig",
-      "community": 204,
+      "community": 185,
       "norm_label": "updateattendanceconfig()"
     },
     {
@@ -10850,7 +10850,7 @@
       "source_location": "L1828",
       "_origin": "ast",
       "id": "composables_useclassroom_archiveclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "archiveclass()"
     },
     {
@@ -10880,7 +10880,7 @@
       "source_location": "L1870",
       "_origin": "ast",
       "id": "composables_useclassroom_activateclass",
-      "community": 204,
+      "community": 185,
       "norm_label": "_activateclass()"
     },
     {
@@ -11290,7 +11290,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "composables_usecurriculumeditorstate",
-      "community": 3,
+      "community": 64,
       "norm_label": "usecurriculumeditorstate.js"
     },
     {
@@ -11300,7 +11300,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "composables_usecurriculumeditorstate_curriculumeditordirty",
-      "community": 3,
+      "community": 64,
       "norm_label": "curriculumeditordirty"
     },
     {
@@ -11310,7 +11310,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "composables_usecurriculumeditorstate_curriculumeditortitle",
-      "community": 3,
+      "community": 64,
       "norm_label": "curriculumeditortitle"
     },
     {
@@ -11320,7 +11320,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "composables_usecurriculumeditorstate_curriculumeditorsavehandler",
-      "community": 3,
+      "community": 64,
       "norm_label": "curriculumeditorsavehandler"
     },
     {
@@ -11330,7 +11330,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "composables_usecurriculumeditorstate_curriculumeditordiscardhandler",
-      "community": 3,
+      "community": 64,
       "norm_label": "curriculumeditordiscardhandler"
     },
     {
@@ -11460,7 +11460,7 @@
       "source_location": "L380",
       "_origin": "ast",
       "id": "composables_usecurriculumlibrary_resetmasterpreset",
-      "community": 64,
+      "community": 226,
       "norm_label": "resetmasterpreset()"
     },
     {
@@ -11470,7 +11470,7 @@
       "source_location": "L395",
       "_origin": "ast",
       "id": "composables_usecurriculumlibrary_resolvesubjectpreset",
-      "community": 64,
+      "community": 174,
       "norm_label": "resolvesubjectpreset()"
     },
     {
@@ -14110,7 +14110,7 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "curriculum_index_findelementarypreset",
-      "community": 64,
+      "community": 174,
       "norm_label": "findelementarypreset()"
     },
     {
@@ -14240,7 +14240,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "curriculum_schema_properties_title",
-      "community": 222,
+      "community": 161,
       "norm_label": "title"
     },
     {
@@ -14250,7 +14250,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "curriculum_schema_title_type",
-      "community": 222,
+      "community": 161,
       "norm_label": "type"
     },
     {
@@ -14260,7 +14260,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "curriculum_schema_title_description",
-      "community": 222,
+      "community": 161,
       "norm_label": "description"
     },
     {
@@ -16560,7 +16560,7 @@
       "source_location": "L786",
       "_origin": "ast",
       "id": "db_settingsservice_deletecustomcurriculumpreset",
-      "community": 64,
+      "community": 226,
       "norm_label": "deletecustomcurriculumpreset()"
     },
     {
@@ -18600,7 +18600,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_test_data_pipelines_audit",
-      "community": 158,
+      "community": 153,
       "norm_label": "test_data_pipelines_audit.js"
     },
     {
@@ -18610,7 +18610,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_test_data_pipelines_audit_test",
-      "community": 158,
+      "community": 153,
       "norm_label": "test()"
     },
     {
@@ -18620,7 +18620,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "src_test_data_pipelines_audit_parsecsvlinecustom",
-      "community": 158,
+      "community": 153,
       "norm_label": "parsecsvlinecustom()"
     },
     {
@@ -24217,7 +24217,7 @@
       "label": "buildMissingSummary()",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L198",
+      "source_location": "L197",
       "_origin": "ast",
       "id": "utils_actionalerts_buildmissingsummary",
       "community": 87,
@@ -24227,7 +24227,7 @@
       "label": "buildActionItems()",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L245",
+      "source_location": "L244",
       "_origin": "ast",
       "id": "utils_actionalerts_buildactionitems",
       "community": 87,
@@ -24237,7 +24237,7 @@
       "label": "countEventsSince()",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L332",
+      "source_location": "L331",
       "_origin": "ast",
       "id": "utils_actionalerts_counteventssince",
       "community": 87,
@@ -24247,7 +24247,7 @@
       "label": "evaluateActionItems()",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L354",
+      "source_location": "L353",
       "_origin": "ast",
       "id": "utils_actionalerts_evaluateactionitems",
       "community": 87,
@@ -24257,7 +24257,7 @@
       "label": "suggestEmailContent()",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L389",
+      "source_location": "L388",
       "_origin": "ast",
       "id": "utils_actionalerts_suggestemailcontent",
       "community": 15,
@@ -24267,7 +24267,7 @@
       "label": "CONTENT_LABELS",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L401",
+      "source_location": "L400",
       "_origin": "ast",
       "id": "utils_actionalerts_content_labels",
       "community": 87,
@@ -24277,7 +24277,7 @@
       "label": "buildContactNote()",
       "file_type": "code",
       "source_file": "src/utils/actionAlerts.js",
-      "source_location": "L410",
+      "source_location": "L409",
       "_origin": "ast",
       "id": "utils_actionalerts_buildcontactnote",
       "community": 87,
@@ -24377,7 +24377,7 @@
       "label": "detectClassAttendancePatterns()",
       "file_type": "code",
       "source_file": "src/utils/attendancePatterns.js",
-      "source_location": "L334",
+      "source_location": "L338",
       "_origin": "ast",
       "id": "utils_attendancepatterns_detectclassattendancepatterns",
       "community": 210,
@@ -26390,7 +26390,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser",
-      "community": 153,
+      "community": 88,
       "norm_label": "learningskillscsvparser.js"
     },
     {
@@ -26400,7 +26400,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_normalizelearningskilllevel",
-      "community": 153,
+      "community": 88,
       "norm_label": "normalizelearningskilllevel()"
     },
     {
@@ -26410,7 +26410,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_parsecsvrows",
-      "community": 153,
+      "community": 88,
       "norm_label": "parsecsvrows()"
     },
     {
@@ -26420,7 +26420,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_decodexmlentities",
-      "community": 153,
+      "community": 88,
       "norm_label": "decodexmlentities()"
     },
     {
@@ -26430,7 +26430,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_colletterstoindex",
-      "community": 153,
+      "community": 88,
       "norm_label": "colletterstoindex()"
     },
     {
@@ -26440,7 +26440,7 @@
       "source_location": "L132",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_stripdocpropsfromxlsx",
-      "community": 153,
+      "community": 88,
       "norm_label": "stripdocpropsfromxlsx()"
     },
     {
@@ -26450,7 +26450,7 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_extractrowsfromworksheet",
-      "community": 153,
+      "community": 88,
       "norm_label": "extractrowsfromworksheet()"
     },
     {
@@ -26460,7 +26460,7 @@
       "source_location": "L186",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_formatexceldateifserial",
-      "community": 158,
+      "community": 153,
       "norm_label": "formatexceldateifserial()"
     },
     {
@@ -26470,7 +26470,7 @@
       "source_location": "L205",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_parsexlsxdirectlyfromzip",
-      "community": 153,
+      "community": 88,
       "norm_label": "parsexlsxdirectlyfromzip()"
     },
     {
@@ -26480,7 +26480,7 @@
       "source_location": "L305",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_parsexlsxtorows",
-      "community": 153,
+      "community": 88,
       "norm_label": "parsexlsxtorows()"
     },
     {
@@ -26490,7 +26490,7 @@
       "source_location": "L351",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_parselearningskillsrows",
-      "community": 153,
+      "community": 88,
       "norm_label": "parselearningskillsrows()"
     },
     {
@@ -26500,7 +26500,7 @@
       "source_location": "L621",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_parselearningskillscsv",
-      "community": 153,
+      "community": 88,
       "norm_label": "parselearningskillscsv()"
     },
     {
@@ -26510,7 +26510,7 @@
       "source_location": "L629",
       "_origin": "ast",
       "id": "utils_learningskillscsvparser_parselearningskillsworkbook",
-      "community": 153,
+      "community": 88,
       "norm_label": "parselearningskillsworkbook()"
     },
     {
@@ -27260,7 +27260,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "utils_studentinfocsvparser",
-      "community": 158,
+      "community": 153,
       "norm_label": "studentinfocsvparser.js"
     },
     {
@@ -27270,7 +27270,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "utils_studentinfocsvparser_normalizeconfidence",
-      "community": 158,
+      "community": 153,
       "norm_label": "normalizeconfidence()"
     },
     {
@@ -27280,7 +27280,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "utils_studentinfocsvparser_sanitizetextfield",
-      "community": 158,
+      "community": 153,
       "norm_label": "sanitizetextfield()"
     },
     {
@@ -27290,7 +27290,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "utils_studentinfocsvparser_cleanoptiontext",
-      "community": 158,
+      "community": 153,
       "norm_label": "cleanoptiontext()"
     },
     {
@@ -27300,7 +27300,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "utils_studentinfocsvparser_normalizehelpseeking",
-      "community": 158,
+      "community": 153,
       "norm_label": "normalizehelpseeking()"
     },
     {
@@ -27310,7 +27310,7 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "utils_studentinfocsvparser_parsestudentinforows",
-      "community": 158,
+      "community": 153,
       "norm_label": "parsestudentinforows()"
     },
     {
@@ -34939,7 +34939,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L132",
+      "source_location": "L208",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "components_radialmenu",
@@ -34949,7 +34949,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L128",
+      "source_location": "L204",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "components_radialmenu",
@@ -34959,7 +34959,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L137",
+      "source_location": "L226",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "components_radialmenu",
@@ -34980,7 +34980,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/RadialMenu.vue",
-      "source_location": "L129",
+      "source_location": "L205",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "components_radialmenu_isactivetoggle",
@@ -35570,9 +35570,9 @@
       "source_file": "src/components/dossier/AttendanceActivityReport.vue",
       "source_location": "L433",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dossier_attendanceactivityreport",
-      "target": "dossier_attendanceactivityreport_if",
-      "confidence_score": 1.0
+      "target": "dossier_attendanceactivityreport_if"
     },
     {
       "relation": "imports_from",
@@ -36912,9 +36912,9 @@
       "source_file": "src/components/dossier/Student360PrintModal.vue",
       "source_location": "L215",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dossier_student360printmodal",
-      "target": "dossier_student360printmodal_iselementary",
-      "confidence_score": 1.0
+      "target": "dossier_student360printmodal_iselementary"
     },
     {
       "relation": "contains",
@@ -81924,5 +81924,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "274cc9020e4e6a6d71ca2a68fe73ccabafeeab90"
+  "built_at_commit": "7f00b9c35e49b40c8aeded81bcfcada9bcd908af"
 }

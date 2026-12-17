@@ -182,7 +182,7 @@
                   </div>
                 </template>
                 <template v-else>
-                  Avg: <span class="grades__avg-value">{{ formatGrade(overallClassAvg) }}</span>
+                  Avg: <span class="grades__avg-value">{{ formatGrade(analyticsMode && classAnalytics?.mean != null ? classAnalytics.mean : overallClassAvg) }}</span>
                 </template>
               </div>
 

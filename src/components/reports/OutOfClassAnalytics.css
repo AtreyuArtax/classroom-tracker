@@ -420,8 +420,8 @@
   white-space: nowrap;
 }
 
-.ooc-axis-label--y { right: 6px; top: -16px; }
-.ooc-axis-label--x { bottom: 6px; left: 6px; }
+.ooc-axis-label--y { right: 8px; top: -18px; }
+.ooc-axis-label--x { bottom: 40px; left: 0; transform: translateX(-50%); }
 
 /* Student Scatter Dots */
 .ooc-dot {
@@ -658,13 +658,11 @@
 }
 
 .ooc-matrix-summary-card .label {
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   color: var(--text-secondary);
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1;
+  white-space: normal;
+  line-height: 1.15;
 }
 
 .ooc-matrix-summary-card--red    .count { color: var(--color-danger); }

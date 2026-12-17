@@ -1,17 +1,56 @@
 <template>
   <aside ref="asideRef" v-if="sections.length > 1 || (activeTab === 'active' && filteredClassList.length > 0)" class="setup-toc">
     <div v-if="activeTab === 'active' && filteredClassList.length > 0" class="setup-toc__class-picker">
-      <label for="setup-class-selector" class="setup-toc__picker-label">CONFIGURING</label>
-      <select
-        id="setup-class-selector"
-        class="setup-toc__picker-select"
-        :value="activeClass?.classId"
-        @change="e => switchClass(e.target.value)"
-      >
-        <option v-for="cls in filteredClassList" :key="cls.classId" :value="cls.classId">
-          {{ cls.classType === 'elementary' ? cls.name : `${cls.name} (P${cls.periodNumber})` }}
-        </option>
-      </select>
+      <span class="setup-toc__picker-label">CONFIGURING</span>
+      <div class="setup-toc__picker-wrap">
+        <button
+          type="button"
+          class="setup-toc__picker-trigger"
+          :aria-expanded="isPickerOpen"
+          aria-haspopup="listbox"
+          @click="isPickerOpen = !isPickerOpen"
+        >
+          <span class="setup-toc__picker-name" :title="activeClass?.name">
+            {{ activeClass?.name ?? 'Select class' }}
+          </span>
+          <span
+            v-if="activeClass && activeClass.classType !== 'elementary' && activeClass.periodNumber != null"
+            class="setup-toc__picker-period"
+          >
+            P{{ activeClass.periodNumber }}
+          </span>
+          <ChevronDown
+            :size="14"
+            class="setup-toc__picker-chevron"
+            :class="{ 'setup-toc__picker-chevron--open': isPickerOpen }"
+            aria-hidden="true"
+          />
+        </button>
+
+        <div
+          v-if="isPickerOpen"
+          class="setup-toc__picker-menu"
+          role="listbox"
+          aria-label="Select class to configure"
+        >
+          <button
+            v-for="cls in filteredClassList"
+            :key="cls.classId"
+            type="button"
+            class="setup-toc__picker-option"
+            :class="{ 'setup-toc__picker-option--active': cls.classId === activeClass?.classId }"
+            role="option"
+            :aria-selected="cls.classId === activeClass?.classId"
+            @click="selectPickerClass(cls.classId)"
+          >
+            <span class="setup-toc__picker-option-name">{{ cls.name }}</span>
+            <span v-if="cls.classType === 'elementary'" class="setup-toc__picker-period">Elem</span>
+            <span v-else-if="cls.periodNumber != null" class="setup-toc__picker-period">P{{ cls.periodNumber }}</span>
+          </button>
+        </div>
+
+        <div v-if="isPickerOpen" class="setup-toc__picker-backdrop" @click="isPickerOpen = false" />
+      </div>
     </div>
 
     <div class="setup-toc__header">
@@ -44,7 +83,7 @@
 
 <script setup>
 import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
-import { ListFilter } from 'lucide-vue-next'
+import { ListFilter, ChevronDown } from 'lucide-vue-next'
 import { useClassroom } from '../../composables/useClassroom.js'
 
 const props = defineProps({
@@ -52,6 +91,20 @@ const props = defineProps({
 })
 
 const { activeClass, filteredClassList, switchClass } = useClassroom()
+const isPickerOpen = ref(false)
+
+async function selectPickerClass(classId) {
+  isPickerOpen.value = false
+  if (classId !== activeClass.value?.classId) {
+    await switchClass(classId)
+  }
+}
+
+function handlePickerKeydown(e) {
+  if (e.key === 'Escape' && isPickerOpen.value) {
+    isPickerOpen.value = false
+  }
+}
 
 const KNOWN_TAB_SECTIONS = {
   active: [
@@ -264,6 +317,7 @@ watch(() => props.activeTab, (newTab) => {
 }, { immediate: true })
 
 onMounted(() => {
+  window.addEventListener('keydown', handlePickerKeydown)
   nextTick(updateSections)
 
   const mainEl = document.querySelector('.setup')
@@ -278,6 +332,7 @@ onMounted(() => {
 onUnmounted(() => {
   clearProgrammaticScrollLock()
   unbindScrollListeners()
+  window.removeEventListener('keydown', handlePickerKeydown)
   if (observer) observer.disconnect()
   if (mutationObserver) mutationObserver.disconnect()
 })
@@ -285,8 +340,8 @@ onUnmounted(() => {
 
 <style scoped>
 .setup-toc {
-  width: 210px;
-  min-width: 210px;
+  width: 235px;
+  min-width: 235px;
   flex-shrink: 0;
   position: sticky;
   top: 16px;
@@ -317,23 +372,123 @@ onUnmounted(() => {
   text-transform: uppercase;
 }
 
-.setup-toc__picker-select {
+.setup-toc__picker-wrap {
+  position: relative;
   width: 100%;
-  padding: 8px 10px;
+}
+
+.setup-toc__picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-secondary);
   color: var(--text);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.setup-toc__picker-select:focus {
+.setup-toc__picker-trigger:hover {
+  border-color: var(--primary);
+}
+
+.setup-toc__picker-trigger:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.setup-toc__picker-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.setup-toc__picker-period {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.2;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.setup-toc__picker-chevron {
+  color: var(--text-secondary);
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.setup-toc__picker-chevron--open {
+  transform: rotate(180deg);
+}
+
+.setup-toc__picker-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 500;
+  overflow: hidden;
+}
+
+.setup-toc__picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.setup-toc__picker-option:hover {
+  background: var(--bg-secondary);
+}
+
+.setup-toc__picker-option--active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.setup-toc__picker-option-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup-toc__picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 499;
 }
 
 .setup-toc__header {
@@ -407,9 +562,8 @@ onUnmounted(() => {
 }
 
 .setup-toc__label {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .setup-toc__skeleton {

@@ -382,6 +382,10 @@
   .stat-ribbon__item {
     border-bottom: 1px solid var(--border);
   }
+  .stat-ribbon__item:last-child {
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
 }
 
 /* Analytics Card */

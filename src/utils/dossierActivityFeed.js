@@ -103,7 +103,7 @@ export function buildRecentActivityFeed({ assessments = [], events = [], behavio
         title: noteText,
         type: 'event',
         category: cat,
-        value: isParentContact ? 'Contacted' : isTestDayAbsence ? 'Missed Test' : isPositive ? 'Praise' : isRedirect ? 'Redirect' : 'Logged',
+        value: isParentContact ? 'Contacted' : isTestDayAbsence ? 'Test-Day Absence' : isPositive ? 'Praise' : isRedirect ? 'Redirect' : 'Logged',
         subText: null,
         isFormative: false,
         isFailing: isTestDayAbsence

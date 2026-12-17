@@ -44,7 +44,7 @@
           >
             <span class="grid-chip__dot" :style="{ background: selectedUnitId === u.unitId ? '#fff' : getUnitColor(u.unitId) }"></span>
             <span class="grid-chip__label">{{ formatUnitPillLabel(u.name) }}</span>
-            <span v-if="getUnitAssessmentCount(u.unitId, u.name) > 0" class="grid-chip__badge">{{ getUnitAssessmentCount(u.unitId, u.name) }}</span>
+            <span class="grid-chip__badge">{{ getUnitAssessmentCount(u.unitId, u.name) }}</span>
           </button>
 
           <!-- Admin Filter Chip -->

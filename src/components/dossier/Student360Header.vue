@@ -168,7 +168,7 @@
             :title="`Student missed ${attendanceStats.testDayAbsences} test/evaluation day${attendanceStats.testDayAbsences > 1 ? 's' : ''}`"
           >
             <CalendarX :size="11" />
-            {{ attendanceStats.testDayAbsences }} Missed Test{{ attendanceStats.testDayAbsences > 1 ? 's' : '' }}
+            {{ attendanceStats.testDayAbsences }} Test-Day Absence{{ attendanceStats.testDayAbsences > 1 ? 's' : '' }}
           </span>
         </div>
       </div>

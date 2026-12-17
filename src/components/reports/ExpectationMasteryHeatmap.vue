@@ -90,7 +90,7 @@
           </div>
 
           <div class="unit-header-right">
-            <span class="expectation-heatmap__unit-badge">{{ unit.expectations.length }} Expectations</span>
+            <span class="expectation-heatmap__unit-badge">{{ unit.expectations.length }} {{ unit.expectations.length === 1 ? 'Expectation' : 'Expectations' }}</span>
             <ChevronUp v-if="!collapsedUnits.has(unit.unitId)" :size="16" class="chevron-icon" />
             <ChevronDown v-else :size="16" class="chevron-icon" />
           </div>
@@ -476,13 +476,15 @@ const filteredUnitsWithExpectations = computed(() => {
 })
 
 const strugglingCount = computed(() => {
-  let count = 0
+  const seen = new Set()
   unitsWithExpectations.value.forEach(unit => {
     unit.expectations.forEach(exp => {
-      if (exp.average !== null && exp.average < 65) count++
+      if (exp.average !== null && exp.average < 65) {
+        seen.add(exp.code || exp.expectationId || `${unit.unitId}_${exp.description}`)
+      }
     })
   })
-  return count
+  return seen.size
 })
 
 function toggleUnitCollapse(unitId) {
@@ -735,6 +737,8 @@ function getHeatColor(avg) {
   border: 1px solid var(--border);
   padding: 2px 8px;
   border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .chevron-icon {

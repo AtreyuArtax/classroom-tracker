@@ -259,7 +259,7 @@ export function detectStudentAttendancePatterns(studentId, studentEvents = [], a
           total: totalWeekdayAbsences,
           percentage: pct,
           severity: 'warning',
-          reason: `Recurring ${DAY_NAMES[dow]} absences (${count} missed · ${pct}%)`,
+          reason: `${count} of ${totalWeekdayAbsences} absences on ${DAY_NAMES[dow]}s (${pct}%)`,
           sortVal: 80 + count
         })
       }
@@ -272,14 +272,18 @@ export function detectStudentAttendancePatterns(studentId, studentEvents = [], a
 
   if (totalLateCount >= opts.chronicLateCountThreshold || totalLateMinutes >= opts.chronicLateMinutesThreshold) {
     const isSevere = totalLateCount >= 8 || totalLateMinutes >= 90
+    const isFrequent = totalLateCount >= opts.chronicLateCountThreshold
+    const label = isFrequent
+      ? 'Frequent lates'
+      : (totalLateCount === 1 ? 'Extended late' : 'Extended lates')
     patterns.push({
       type: 'chronic_late',
       lateCount: totalLateCount,
       lateMinutes: totalLateMinutes,
       severity: isSevere ? 'danger' : 'warning',
       reason: totalLateMinutes > 0
-        ? `Frequent lates (${totalLateCount} lates · ${totalLateMinutes}m lost)`
-        : `Frequent lates (${totalLateCount} lates)`,
+        ? `${label} (${totalLateCount} ${totalLateCount === 1 ? 'late' : 'lates'} · ${totalLateMinutes}m lost)`
+        : `${label} (${totalLateCount} ${totalLateCount === 1 ? 'late' : 'lates'})`,
       sortVal: 60 + totalLateCount
     })
   }

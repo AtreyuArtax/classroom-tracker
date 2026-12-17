@@ -495,7 +495,7 @@ export function calculateStudentRiskMatrix({
         // Students without lost time risk MUST stay strictly on the right of the divider
         p.xPercent = Math.max(AXIS_DIVIDER_X + 1.5, Math.min(92, p.xPercent))
       }
-      p.yPercent = Math.max(7, Math.min(91, p.yPercent))
+      p.yPercent = Math.max(11, Math.min(82, p.yPercent))
     })
   }
 
