@@ -485,8 +485,8 @@
     "semantic_hash": ""
   },
   "src/components/reports/ReportsClassOverview.vue": {
-    "mtime": 1797524105.544548,
-    "ast_hash": "93efb00ff9d7a791992b5e7e0a0413f0",
+    "mtime": 1797618539.0723104,
+    "ast_hash": "0f455bb748a1a790cff9153478a7537e",
     "semantic_hash": ""
   },
   "src/components/reports/ReportsExportMenu.vue": {
@@ -1932,6 +1932,11 @@
   "src/test_cohort_filtering.js": {
     "mtime": 1796228054.5329635,
     "ast_hash": "568d7fcca4e058af08ce010aefdf2bbb",
+    "semantic_hash": ""
+  },
+  "src/components/reports/AbsenceAnalytics.vue": {
+    "mtime": 1797618531.4831643,
+    "ast_hash": "90dfb9a5042918cc486a39fa817955db",
     "semantic_hash": ""
   }
 }

@@ -1,16 +1,16 @@
-# Graph Report - classroom-tracker  (2026-12-17)
+# Graph Report - classroom-tracker  (2026-12-18)
 
 ## Corpus Check
-- 387 files · ~736,797 words
+- 388 files · ~737,983 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2868 nodes · 5072 edges · 221 communities (204 shown, 17 thin omitted)
+- 2869 nodes · 5072 edges · 222 communities (205 shown, 17 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7f00b9c3`
+- Built from commit: `e9fa3fbe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -188,7 +188,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (221 total, 17 thin omitted)
+## Communities (222 total, 17 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.04
@@ -747,7 +747,7 @@ Nodes (3): emit, props, getPreviewSubCohorts()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `getDB()` connect `Community 190` to `Community 0`, `Community 1`, `Community 3`, `Community 9`, `Community 21`, `Community 23`, `Community 26`, `Community 35`, `Community 165`, `Community 182`, `Community 185`, `Community 64`, `Community 197`, `Community 199`, `Community 81`, `Community 211`, `Community 85`, `Community 94`, `Community 226`, `Community 109`, `Community 112`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Why does `openDB()` connect `Community 94` to `Community 5`, `Community 190`, `Community 15`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Why does `PrecacheController` connect `Community 12` to `Community 5`?**

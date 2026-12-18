@@ -325,7 +325,7 @@
             :class="{ 'reports__visual-tab-btn--active': activeVisualTab === 'risk' }"
             @click="activeVisualTab = 'risk'"
           >
-            <BarChart2 :size="14" /> Risk Scatter Matrix
+            <BarChart2 :size="14" /> Risk Matrix
           </button>
           <button 
             v-if="totalExpectationsCount > 0"
@@ -333,7 +333,7 @@
             :class="{ 'reports__visual-tab-btn--active': activeVisualTab === 'expectations' }"
             @click="activeVisualTab = 'expectations'"
           >
-            <BookOpen :size="14" /> Expectation Mastery ({{ assessedExpectationsCount }}/{{ totalExpectationsCount }})
+            <BookOpen :size="14" /> Expectations ({{ assessedExpectationsCount }}/{{ totalExpectationsCount }})
           </button>
           <button 
             class="reports__visual-tab-btn"
@@ -341,6 +341,13 @@
             @click="activeVisualTab = 'washroom'"
           >
             <DoorOpen :size="14" /> Out of Class
+          </button>
+          <button 
+            class="reports__visual-tab-btn"
+            :class="{ 'reports__visual-tab-btn--active': activeVisualTab === 'absences' }"
+            @click="activeVisualTab = 'absences'"
+          >
+            <UserX :size="14" /> Absences
           </button>
           <button 
             v-if="hasAnySurveyResponses"
@@ -385,6 +392,17 @@
             :selected-period="selectedPeriod"
             :aggregates="aggregates"
             :report-class="reportClass"
+            @select-student="$emit('select-student', $event)"
+          />
+        </div>
+
+        <!-- Tab 4: Absences & Lates Stack-Rank -->
+        <div v-else-if="activeVisualTab === 'absences'" class="reports__visual-pane">
+          <AbsenceAnalytics
+            :sidebar-students="sidebarStudents"
+            :all-class-events="allClassEvents"
+            :period-events="periodEvents"
+            :selected-period="selectedPeriod"
             @select-student="$emit('select-student', $event)"
           />
         </div>
@@ -485,12 +503,13 @@ import {
   UserCheck, Toilet, Activity, AlertTriangle, Check, 
   GraduationCap, Target, BookOpen, BarChart2,
   CheckCircle2, RotateCcw,
-  ClipboardCheck, DoorOpen, Star, Sparkles, Mail, X
+  ClipboardCheck, DoorOpen, Star, Sparkles, Mail, X, UserX
 } from 'lucide-vue-next'
 import { Bar } from 'vue-chartjs'
 import ExpectationMasteryHeatmap from './ExpectationMasteryHeatmap.vue'
 import StudentRiskScatterPlot from './StudentRiskScatterPlot.vue'
 import OutOfClassAnalytics from './OutOfClassAnalytics.vue'
+import AbsenceAnalytics from './AbsenceAnalytics.vue'
 import StudentMindsetAnalytics from './StudentMindsetAnalytics.vue'
 import ReportsMissingTasksModal from './ReportsMissingTasksModal.vue'
 import ReportsPositiveModal from './ReportsPositiveModal.vue'

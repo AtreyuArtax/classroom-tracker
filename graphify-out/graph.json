@@ -6204,6 +6204,16 @@
       "norm_label": "handleclick()"
     },
     {
+      "label": "AbsenceAnalytics.vue",
+      "file_type": "code",
+      "source_file": "src/components/reports/AbsenceAnalytics.vue",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "reports_absenceanalytics",
+      "community": 123,
+      "norm_label": "absenceanalytics.vue"
+    },
+    {
       "label": "CommentLlmSettingsModal.vue",
       "file_type": "code",
       "source_file": "src/components/reports/CommentLlmSettingsModal.vue",
@@ -81924,5 +81934,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "7f00b9c35e49b40c8aeded81bcfcada9bcd908af"
+  "built_at_commit": "e9fa3fbef09d1111a3190252a53c3db104af46ac"
 }
